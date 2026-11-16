@@ -30,7 +30,8 @@ no cloud account, so nothing could be hosted. Every report below states what was
 | `backend/app/services/explanation_service.py` + schema | `other_contributions_inr`: the top-8 list under-counted the estimate by ₹978.56 |
 | `frontend/Dockerfile`, `frontend/nginx.conf` | **CI referenced `frontend/Dockerfile`, which did not exist** — the `docker` CI job could not have passed |
 | `deploy/docker-compose.prod.yml`, `deploy/Caddyfile` | Production stack: API + nginx SPA + Caddy TLS edge, managed DB by DSN |
-| `deploy/bootstrap-host.sh` | Idempotent host bootstrap (Docker, ufw, log caps, directories) |
+| `deploy/bootstrap-host.sh` | Idempotent host bootstrap: Docker CE from Docker's official apt repo with **pinned versions, held** and the signing key pinned by SHA-256 (the `curl \| sh` installer is gone), ufw, log caps, directories |
+| `deploy/Caddyfile.local`, `deploy/docker-compose.local.yml` | Run the same production stack on a **local host** (`localhost`, Caddy internal CA, no HSTS) without a domain or cloud account |
 | `deploy/.env.production.example` | Production variable contract, no values |
 | `qa/start_staging.sh` | `free_port` aborted the whole script under `pipefail` when a port was free — the runtime could not start on a clean host |
 | `.gitignore` | `.env.production` / `.env.staging` now ignored |

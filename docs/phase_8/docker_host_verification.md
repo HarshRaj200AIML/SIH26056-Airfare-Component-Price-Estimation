@@ -52,7 +52,10 @@ Phase 7 recorded, now with the exact failing syscalls.
 | Production stack fails closed without `API_IMAGE` / `APP_DOMAIN` | ✅ `required variable API_IMAGE is missing a value: set API_IMAGE to the released backend image…` |
 | Backend image spec: non-root, healthcheck, pinned base | ✅ reviewed (`USER airfare`, uid 10001, `HEALTHCHECK /ready`) |
 | Frontend image | ✅ **new file created** — CI referenced `frontend/Dockerfile`, which did not exist |
-| Bootstrap script syntax | ✅ `bash -n deploy/bootstrap-host.sh` |
+| Bootstrap script syntax | ✅ `bash -n deploy/bootstrap-host.sh`; refuses to run as non-root (exit 1, clear message) |
+| Pinned Docker versions actually published | ✅ all five pins found verbatim in Docker's `noble/stable` `Packages` index |
+| Repository key pin | ✅ `DOCKER_GPG_SHA256` equals the SHA-256 of the published `download.docker.com/linux/ubuntu/gpg` |
+| Local-host compose (prod + local override) | ✅ `docker compose config` → 121 lines, `Caddyfile.local` mounted, `APP_DOMAIN=localhost` |
 | Image build / container start / volume persistence / restart / graceful shutdown | ⛔ **NOT RUN — BLOCKED** |
 
 ## 4. Reproduction commands (for a Docker-enabled host)

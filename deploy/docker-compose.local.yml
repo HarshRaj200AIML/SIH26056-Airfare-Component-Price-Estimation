@@ -1,0 +1,26 @@
+# Local-host override: run the production stack on this machine instead of a cloud VPS.
+#
+#   cp deploy/.env.production.example deploy/.env.production   # APP_DOMAIN=localhost, API_KEY=...
+#   docker compose -f deploy/docker-compose.prod.yml -f deploy/docker-compose.local.yml up -d --build
+#   curl -k https://localhost/ready
+#
+# Differences from production: Caddy uses its internal CA (no ACME), HSTS is dropped, logs stay
+# human-readable, and the database is still whatever DATABASE_URL points at — a local PostgreSQL 16
+# container or an existing server. Nothing else changes: same image, same proxy, same headers.
+name: sih26056-prod
+
+services:
+  api:
+    environment:
+      LOG_JSON: "false"
+      # A local run is still a production-mode run: ENVIRONMENT stays "production", so the API still
+      # refuses to start without API_KEY. Set it in .env.production.
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://localhost,https://127.0.0.1}
+
+  edge:
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config

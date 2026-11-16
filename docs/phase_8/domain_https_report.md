@@ -48,7 +48,30 @@ curl -sS https://airfare.example.com/ | grep -c 'http://'    # expect 0 absolute
 6. Only after step 5 passes should HSTS `preload` be considered; the current policy deliberately omits
    `preload` because it is hard to undo and requires submission.
 
-## 4. CORS in the HTTPS deployment
+## 4. Local host mode (no domain, no cloud account)
+
+The production stack runs unchanged on a developer machine or an on-prem box, with an
+internal-CA certificate instead of Let's Encrypt:
+
+```bash
+cp deploy/.env.production.example deploy/.env.production
+# APP_DOMAIN=localhost, CORS_ORIGINS=https://localhost, API_KEY=<openssl rand -hex 32>,
+# DATABASE_URL=postgresql+psycopg2://…?sslmode=require (or a local PostgreSQL 16)
+docker compose -f deploy/docker-compose.prod.yml -f deploy/docker-compose.local.yml \
+  --env-file deploy/.env.production up -d --build
+curl -k https://localhost/ready
+```
+
+What changes: `deploy/Caddyfile.local` serves `localhost, 127.0.0.1` with `tls internal`, drops HSTS
+(it would pin a certificate the browser does not trust) and keeps every other header; the override also
+switches logs to readable output. What does **not** change: the API image, the nginx SPA/`/api` proxy,
+`ENVIRONMENT=production`, and therefore the API-key requirement. The browser warns about the local CA on
+first visit — trust `…/caddy/pki/authorities/local/root.crt` if a clean padlock is wanted.
+
+This is how the stack can be exercised end-to-end on a local host; it is still **not** a public
+deployment, and the reports treat it as local evidence only.
+
+## 5. CORS in the HTTPS deployment
 
 Because the frontend and API share one origin through nginx (`/api` → `api:8000`), browsers make
 same-origin requests and never trigger CORS. `CORS_ORIGINS` is therefore only needed for direct API
