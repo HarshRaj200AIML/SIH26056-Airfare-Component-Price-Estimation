@@ -1,0 +1,42 @@
+=== ruff ===
+UP017 [*] Use `datetime.UTC` alias
+   --> backend/tests/test_postgres_integration.py:173:34
+    |
+171 |     assert created.tzinfo is not None
+172 |     assert stored.tzinfo is not None
+173 |     assert stored.utcoffset() == timezone.utc.utcoffset(None)
+    |                                  ^^^^^^^^^^^^
+help: Convert to `datetime.UTC` alias
+    |
+19  | import sys
+    - from datetime import timezone
+20  + from datetime import timezone, UTC
+21  | from pathlib import Path
+--------------------------------------------------------------------------------
+172 |     assert stored.tzinfo is not None
+    -     assert stored.utcoffset() == timezone.utc.utcoffset(None)
+173 +     assert stored.utcoffset() == UTC.utcoffset(None)
+174 |
+    |
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> qa/api_contract.py:26:1
+   |
+24 | from concurrent.futures import ThreadPoolExecutor
+25 | from pathlib import Path
+26 | from typing import Any, Callable
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+27 |
+28 | import httpx
+   |
+help: Import from `collections.abc`
+   |
+25 | from pathlib import Path
+   - from typing import Any, Callable
+26 + from typing import Any
+27 + from collections.abc import Callable
+28 |
+   |
+
+Found 2 errors.
+[*] 2 fixable with `--fix`.

@@ -1,0 +1,42 @@
+{
+  "tuned": true,
+  "search": "RandomizedSearchCV",
+  "n_iter": 4,
+  "cv_folds": null,
+  "search_rows": 60000,
+  "best_params": {
+    "model__alpha": 100.0
+  },
+  "cv_mae_mean": 4628.5331,
+  "cv_seconds": 47.31,
+  "cv_results": [
+    {
+      "params": {
+        "model__alpha": 0.1
+      },
+      "mean_test_score": -4741.925191523812,
+      "std_test_score": 104.70404381634854
+    },
+    {
+      "params": {
+        "model__alpha": 1.0
+      },
+      "mean_test_score": -4737.755062960999,
+      "std_test_score": 104.33023667266205
+    },
+    {
+      "params": {
+        "model__alpha": 10.0
+      },
+      "mean_test_score": -4707.052003439307,
+      "std_test_score": 93.09857310692055
+    },
+    {
+      "params": {
+        "model__alpha": 100.0
+      },
+      "mean_test_score": -4628.533075881981,
+      "std_test_score": 43.86115301213922
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "checks": [
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "route": "/",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "route": "/predict",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "route": "/results",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "route": "/explain",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "route": "/history",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "route": "/model",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "route": "/status",
+      "overflowPx": 0,
+      "offending": [
+        "table.w-full.min-w-[560px]",
+        "thead.",
+        "tr.border-y.border-line"
+      ]
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "route": "/",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "route": "/predict",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "route": "/results",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "route": "/explain",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "route": "/history",
+      "overflowPx": 0,
+      "offending": [
+        "table.w-full.border-collapse",
+        "thead.",
+        "tr.border-y.border-line"
+      ]
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "route": "/model",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "route": "/status",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "route": "/",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "route": "/predict",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "route": "/results",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "route": "/explain",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "route": "/history",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "route": "/model",
+      "overflowPx": 0,
+      "offending": []
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "route": "/status",
+      "overflowPx": 0,
+      "offending": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "model": "lightgbm",
+  "family": "boosting",
+  "target_transform": "identity",
+  "n_features_in": 20,
+  "n_features_out": 75,
+  "fit_seconds": 3.18,
+  "predict_seconds_test": 0.2022,
+  "predict_ms_per_1000_rows": 4.49,
+  "validation": {
+    "n": 45004,
+    "mae": 2774.4971,
+    "rmse": 5171.3857,
+    "r2": 0.950458,
+    "mape_pct": 17.8495,
+    "mdape_pct": 12.7124,
+    "p90_abs_error": 7362.4081,
+    "bias_mean_error": -458.4354
+  },
+  "test": {
+    "n": 45033,
+    "mae": 2596.2194,
+    "rmse": 4605.7093,
+    "r2": 0.955727,
+    "mape_pct": 18.5252,
+    "mdape_pct": 13.2565,
+    "p90_abs_error": 7507.1508,
+    "bias_mean_error": 336.7637
+  },
+  "params": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.05,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 300,
+    "n_jobs": -1,
+    "num_leaves": 63,
+    "objective": null,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbose": -1,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.9
+  },
+  "search": {
+    "tuned": true,
+    "search": "RandomizedSearchCV",
+    "n_iter": 3,
+    "cv_folds": null,
+    "search_rows": 40000,
+    "best_params": {
+      "model__num_leaves": 63,
+      "model__n_estimators": 300,
+      "model__min_child_samples": 20,
+      "model__learning_rate": 0.05,
+      "model__feature_fraction": 0.9,
+      "model__bagging_fraction": 0.9
+    },
+    "cv_mae_mean": 2762.4693,
+    "cv_seconds": 18.99
+  },
+  "seed": 42,
+  "train_rows": 210116,
+  "audit": {
+    "n_features": 20,
+    "numeric": 13,
+    "categorical": 7,
+    "missing": [],
+    "excluded_documented": {
+      "flight": "1,561-value identifier and the split grouping key; would memorise services",
+      "route": "identical to route_id",
+      "route_unordered": "deterministic function of route_id",
+      "duration_hours": "duration_minutes / 60",
+      "booking_window_category": "binned days_left (redundant)",
+      "lead_time_group": "coarser binning of days_left (redundant)",
+      "is_same_city": "constant 0",
+      "itinerary_group_id": "grouping key used by CV/splits",
+      "row_id": "bookkeeping",
+      "split": "bookkeeping"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+=== pip-audit ===
+Found 8 known vulnerabilities in 3 packages
+Name    Version ID              Fix Versions
+------- ------- --------------- ------------
+pyarrow 21.0.0  PYSEC-2026-113  23.0.1
+pyarrow 21.0.0  PYSEC-2026-113  23.0.1
+pytest  8.4.2   PYSEC-2026-1845 9.0.3
+pytest  8.4.2   PYSEC-2026-1845 9.0.3
+black   25.12.0 PYSEC-2026-2121 26.3.1
+black   25.12.0 PYSEC-2026-2121 26.3.1
+black   25.12.0 PYSEC-2026-2120 26.3.0
+black   25.12.0 CVE-2026-114134 26.10.1

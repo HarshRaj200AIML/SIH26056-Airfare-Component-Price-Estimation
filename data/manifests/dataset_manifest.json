@@ -1,0 +1,49 @@
+{
+  "dataset_name": "kaggle_flight_price_prediction_2022",
+  "role": "primary",
+  "source_url": "https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction",
+  "canonical_file": "Clean_Dataset.csv",
+  "download_url_used": "https://huggingface.co/spaces/Srinika/flight_price_prediction/resolve/main/Dataset.csv",
+  "secondary_mirror_checked": "https://raw.githubusercontent.com/neelsathwara1/Flight-Price-Prediction/Study/Clean_Dataset.csv",
+  "source_owner": "Shubham Bathwal",
+  "acquisition_date": "2026-11-15T08:10:32Z",
+  "licence": "CC0: Public Domain",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_status": "verified_on_canonical_page",
+  "file_name": "kaggle_flight_price_prediction_2022.csv",
+  "file_size": 24683279,
+  "sha256": "c27377aa4451d4427794523f3292dd2c2dc312f29c6d880aef4df1dcf1aaf7a3",
+  "row_count": 300153,
+  "column_count": 12,
+  "columns": [
+    "Unnamed: 0",
+    "airline",
+    "flight",
+    "source_city",
+    "departure_time",
+    "stops",
+    "arrival_time",
+    "destination_city",
+    "class",
+    "duration",
+    "days_left",
+    "price"
+  ],
+  "data_period": "2022-02-11 to 2022-03-31 (collection window per dataset description; no per-row date column)",
+  "target_column": "price",
+  "row_count_reported_by_publisher": 300261,
+  "row_count_difference_vs_publisher": -108,
+  "limitations": [
+    {
+      "No per-row travel date (departure_date) column": "calendar features cannot be trained from this corpus."
+    },
+    "No booking timestamp; days_left is source-provided and its capture date is not independently observable.",
+    "Time of day is binned into 6 slots, not exact clock times.",
+    "City-level routes only (6 Indian metros); no airport-level granularity.",
+    {
+      "Scraped from a single OTA over 50 days": "single market, single period."
+    }
+  ],
+  "redistribution": "permitted (CC0)",
+  "immutable_raw_copy": "data/raw/kaggle_flight_price_prediction_2022.csv"
+}

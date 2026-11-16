@@ -1,0 +1,157 @@
+=== docker evidence ===
+Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+Client:
+ Version:    29.1.3
+ Context:    default
+ Debug Mode: false
+ Plugins:
+--- docker compose config ---
+no configuration file provided: not found
+--- docker compose build ---
+no configuration file provided: not found
+--- rootless / privileges ---
+uid=76412635(fb48c703b46fb31f49f94f0502) gid=1001(freebuff) groups=1001(freebuff)
+NoNewPrivs:	1
+srw-rw---- 1 root docker 0 Nov  8 23:23 /var/run/docker.sock
+--- docker/compose inventory ---
+ls: cannot access 'Dockerfile*': No such file or directory
+ls: cannot access 'docker-compose*': No such file or directory
+ls: cannot access 'compose*': No such file or directory
+ls: cannot access 'frontend/Dockerfile*': No such file or directory
+.dockerignore
+backend/Dockerfile
+./backend/docker-compose.yml
+--- docker info (server) ---
+Server:
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+--- docker ps ---
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+--- sudo availability ---
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
+--- backend/docker-compose.yml ---
+# Phase 4 stack: FastAPI + PostgreSQL.
+#
+#   cp backend/.env.example backend/.env      # then set POSTGRES_PASSWORD etc.
+#   docker compose --env-file backend/.env -f backend/docker-compose.yml up --build
+#
+# No credentials are hardcoded: POSTGRES_PASSWORD is required (`:?` fails fast if unset).
+name: airfare-sih26056
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-airfare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set (see backend/.env.example)}
+      POSTGRES_DB: ${POSTGRES_DB:-airfare}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-airfare} -d ${POSTGRES_DB:-airfare}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_JSON: ${LOG_JSON:-true}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-airfare}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-airfare}
+      PERSISTENCE_ENABLED: ${PERSISTENCE_ENABLED:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      API_KEY: ${API_KEY:-}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+      MAX_REQUEST_BYTES: ${MAX_REQUEST_BYTES:-32768}
+      EXPECTED_MODEL_VERSION: ${EXPECTED_MODEL_VERSION:-phase3-v1.0.0}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  pgdata:
+    driver: local
+--- docker compose config (from backend/) ---
+error while interpolating services.db.environment.POSTGRES_PASSWORD: required variable POSTGRES_PASSWORD is missing a value: POSTGRES_PASSWORD must be set (see backend/.env.example)
+--- docker compose build ---
+time="2026-11-15T20:01:06Z" level=warning msg="The \"POSTGRES_PASSWORD\" variable is not set. Defaulting to a blank string."
+error while interpolating services.db.environment.POSTGRES_PASSWORD: required variable POSTGRES_PASSWORD is missing a value: POSTGRES_PASSWORD must be set (see backend/.env.example)
+--- docker compose up -d ---
+error while interpolating services.db.environment.POSTGRES_PASSWORD: required variable POSTGRES_PASSWORD is missing a value: POSTGRES_PASSWORD must be set (see backend/.env.example)
+--- docker compose config (POSTGRES_PASSWORD provided) ---
+name: airfare-sih26056
+services:
+  api:
+    build:
+      context: /workspace/chats/48c703b46fb31f49f94f0502
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+        required: true
+    environment:
+      API_KEY: ""
+      CORS_ORIGINS: http://localhost:3000
+      DATABASE_URL: postgresql+psycopg2://airfare:phase6-local-check@db:5432/airfare
+      ENVIRONMENT: production
+      EXPECTED_MODEL_VERSION: phase3-v1.0.0
+      LOG_JSON: "true"
+      LOG_LEVEL: INFO
+      MAX_REQUEST_BYTES: "32768"
+      PERSISTENCE_ENABLED: "true"
+      RATE_LIMIT_PER_MINUTE: "120"
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:8000/ready
+      timeout: 5s
+      interval: 30s
+      retries: 3
+      start_period: 25s
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 8000
+        published: "8000"
+        protocol: tcp
+    restart: unless-stopped
+  db:
+    environment:
+      POSTGRES_DB: airfare
+      POSTGRES_PASSWORD: phase6-local-check
+      POSTGRES_USER: airfare
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U airfare -d airfare
+      timeout: 5s
+      interval: 10s
+exit: 0
+--- docker compose build (daemon expected to refuse) ---
+permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "http://%2Fvar%2Frun%2Fdocker.sock/_ping": dial unix /var/run/docker.sock: connect: permission denied
+
+--- docker compose up -d ---
+unable to get image 'airfare-sih26056-api': permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get "http://%2Fvar%2Frun%2Fdocker.sock/v1.51/images/airfare-sih26056-api/json": dial unix /var/run/docker.sock: connect: permission denied
+--- docker build backend image directly ---
+ERROR: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "http://%2Fvar%2Frun%2Fdocker.sock/_ping": dial unix /var/run/docker.sock: connect: permission denied

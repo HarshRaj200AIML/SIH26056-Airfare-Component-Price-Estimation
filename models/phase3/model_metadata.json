@@ -1,0 +1,84 @@
+{
+  "model_version": "phase3-v1.0.0",
+  "selected_model_key": "random_forest",
+  "display_name": "Random Forest",
+  "family": "bagging",
+  "target_transform": "identity",
+  "algorithm_detail": "random_forest",
+  "training": {
+    "train_rows": 210116,
+    "validation_rows": 45004,
+    "test_rows": 45033,
+    "features": 20,
+    "split_strategy": "group-disjoint (whole itineraries) 70/15/15, seed 42",
+    "cv": "GroupKFold(3) by itinerary_group_id",
+    "target": "price"
+  },
+  "selection": {
+    "rule": "lowest validation MAE, tie-break validation RMSE; test reported but not used to choose",
+    "notes": [
+      "validation winner (random_forest) differs from test winner (random_forest_log1p); the validation winner is kept per protocol, and the disagreement is reported as a stability signal rather than resolved by peeking at test",
+      "validation MAE gap to runner-up (lightgbm): 0.05%",
+      "runner-up is within 2% on validation MAE and trains faster \u2014 noted for deployment trade-off, not applied automatically"
+    ]
+  },
+  "timings": {
+    "fit_seconds": 102.5,
+    "predict_ms_per_1000_rows": 5.866
+  },
+  "metrics": {
+    "validation": {
+      "n": 45004,
+      "mae": 2773.1972,
+      "rmse": 5270.3738,
+      "r2": 0.948543,
+      "mape_pct": 17.1025,
+      "mdape_pct": 12.0289,
+      "p90_abs_error": 7634.734,
+      "bias_mean_error": -442.7263
+    },
+    "test": {
+      "n": 45033,
+      "mae": 2613.2787,
+      "rmse": 4739.3159,
+      "r2": 0.953121,
+      "mape_pct": 17.6457,
+      "mdape_pct": 11.7669,
+      "p90_abs_error": 7186.82,
+      "bias_mean_error": 297.7814
+    }
+  },
+  "params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 12,
+    "max_features": 0.4,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "limitations": [
+    "No departure date in the source corpus: no calendar/seasonal effects, no chronological validation.",
+    "No booking timestamp: days_left is used exactly as published.",
+    "Group-disjoint but not time-based evaluation; no forward-in-time generalisation is claimed.",
+    "Single market (6 Indian metros) and a single 2022 collection window.",
+    "305 itineraries show different fares at identical published conditions: an irreducible noise floor."
+  ],
+  "artifacts": {
+    "pipeline": "models/phase3/best_model.joblib",
+    "feature_schema": "models/phase3/feature_schema.json",
+    "metrics": "models/phase3/model_metrics.json",
+    "comparison": "reports/phase3/model_comparison.csv"
+  }
+}

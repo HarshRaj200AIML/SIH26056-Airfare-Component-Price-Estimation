@@ -1,0 +1,125 @@
+{
+  "available": true,
+  "explainer": "TreeExplainer",
+  "sample_rows": 2000,
+  "top_source_features": [
+    {
+      "feature": "class",
+      "mean_abs_shap": 17847.19378259513,
+      "share_pct": 65.3
+    },
+    {
+      "feature": "airline",
+      "mean_abs_shap": 1996.8771122780631,
+      "share_pct": 7.31
+    },
+    {
+      "feature": "days_left",
+      "mean_abs_shap": 1551.775500567686,
+      "share_pct": 5.68
+    },
+    {
+      "feature": "is_low_cost",
+      "mean_abs_shap": 1408.9200919762736,
+      "share_pct": 5.15
+    },
+    {
+      "feature": "duration_minutes",
+      "mean_abs_shap": 952.5910461423389,
+      "share_pct": 3.49
+    },
+    {
+      "feature": "route_id",
+      "mean_abs_shap": 769.9383600700914,
+      "share_pct": 2.82
+    },
+    {
+      "feature": "destination_city",
+      "mean_abs_shap": 668.1824514203187,
+      "share_pct": 2.44
+    },
+    {
+      "feature": "source_city",
+      "mean_abs_shap": 611.2026720438056,
+      "share_pct": 2.24
+    },
+    {
+      "feature": "total_stops",
+      "mean_abs_shap": 435.16060164836585,
+      "share_pct": 1.59
+    },
+    {
+      "feature": "is_nonstop",
+      "mean_abs_shap": 392.5516297521476,
+      "share_pct": 1.44
+    }
+  ],
+  "example_prediction": {
+    "row_index_in_sample": 1741,
+    "actual_fare": 89979.0,
+    "predicted_fare": 84474.25456477447,
+    "top_contributions": [
+      {
+        "feature": "cat__class_Business",
+        "source_feature": "class",
+        "shap_value_inr": 20004.42,
+        "input_value": "Business"
+      },
+      {
+        "feature": "cat__class_Economy",
+        "source_feature": "class",
+        "shap_value_inr": 15528.53,
+        "input_value": "Business"
+      },
+      {
+        "feature": "num__total_stops",
+        "source_feature": "total_stops",
+        "shap_value_inr": 6963.2,
+        "input_value": "2"
+      },
+      {
+        "feature": "cat__airline_Vistara",
+        "source_feature": "airline",
+        "shap_value_inr": 4093.84,
+        "input_value": "Vistara"
+      },
+      {
+        "feature": "cat__route_id_Delhi-Kolkata",
+        "source_feature": "route_id",
+        "shap_value_inr": 3227.33,
+        "input_value": "Delhi-Kolkata"
+      },
+      {
+        "feature": "num__duration_minutes",
+        "source_feature": "duration_minutes",
+        "shap_value_inr": 3119.33,
+        "input_value": "990"
+      },
+      {
+        "feature": "num__is_low_cost",
+        "source_feature": "is_low_cost",
+        "shap_value_inr": 1997.71,
+        "input_value": "0"
+      },
+      {
+        "feature": "cat__airline_Air India",
+        "source_feature": "airline",
+        "shap_value_inr": 1892.92,
+        "input_value": "Vistara"
+      },
+      {
+        "feature": "num__duration_per_stop",
+        "source_feature": "duration_per_stop",
+        "shap_value_inr": 1563.43,
+        "input_value": "330.0"
+      },
+      {
+        "feature": "cat__destination_city_Kolkata",
+        "source_feature": "destination_city",
+        "shap_value_inr": 1388.92,
+        "input_value": "Kolkata"
+      }
+    ]
+  },
+  "caveat": "SHAP explains the model's output for these inputs. It is not causal: airline, cabin and booking window are correlated with unobserved demand and inventory."
+}

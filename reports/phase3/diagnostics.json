@@ -1,0 +1,40 @@
+{
+  "selected": "random_forest",
+  "test_metrics": {
+    "n": 45033,
+    "mae": 2613.2787,
+    "rmse": 4739.3159,
+    "r2": 0.953121,
+    "mape_pct": 17.6457,
+    "mdape_pct": 11.7669,
+    "p90_abs_error": 7186.82,
+    "bias_mean_error": 297.7814
+  },
+  "fig_actual_vs_pred": "/workspace/chats/48c703b46fb31f49f94f0502/reports/phase3/figures/actual_vs_predicted.png",
+  "fig_residuals": "/workspace/chats/48c703b46fb31f49f94f0502/reports/phase3/figures/residual_distribution.png",
+  "fig_resid_vs_pred": "/workspace/chats/48c703b46fb31f49f94f0502/reports/phase3/figures/residual_vs_predicted.png",
+  "fig_error_groups": "/workspace/chats/48c703b46fb31f49f94f0502/reports/phase3/figures/error_by_group.png",
+  "bias_by_cabin": [
+    {
+      "group": "Business",
+      "n": 13426,
+      "bias": 956.84,
+      "median_actual": 52287.0,
+      "median_predicted": 53754.67
+    },
+    {
+      "group": "Economy",
+      "n": 31607,
+      "bias": 17.83,
+      "median_actual": 5372.0,
+      "median_predicted": 5655.69
+    }
+  ],
+  "fig_error_booking_window": "/workspace/chats/48c703b46fb31f49f94f0502/reports/phase3/figures/error_by_booking_window.png",
+  "fig_model_comparison": "/workspace/chats/48c703b46fb31f49f94f0502/reports/phase3/figures/model_comparison.png",
+  "fig_cv": "/workspace/chats/48c703b46fb31f49f94f0502/reports/phase3/figures/cv_distribution.png",
+  "error_share_top1pct": 8.37,
+  "median_abs_error": 1098.4,
+  "share_within_10pct": 44.83,
+  "share_within_20pct": 66.71
+}

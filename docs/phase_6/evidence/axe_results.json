@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-11-15T19:39:54.716Z",
+  "engine": "axe-core",
+  "standard": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "runs": [
+    {
+      "page": "dashboard",
+      "route": "/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 13
+        }
+      ],
+      "passes": 21,
+      "ruleCount": 22
+    },
+    {
+      "page": "predict",
+      "route": "/predict",
+      "violations": [],
+      "incomplete": [],
+      "passes": 29,
+      "ruleCount": 29
+    },
+    {
+      "page": "results",
+      "route": "/results",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 4
+        }
+      ],
+      "passes": 25,
+      "ruleCount": 26
+    },
+    {
+      "page": "explain",
+      "route": "/explain",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 17
+        }
+      ],
+      "passes": 26,
+      "ruleCount": 27
+    },
+    {
+      "page": "history",
+      "route": "/history",
+      "violations": [],
+      "incomplete": [],
+      "passes": 25,
+      "ruleCount": 25
+    },
+    {
+      "page": "model",
+      "route": "/model",
+      "violations": [],
+      "incomplete": [],
+      "passes": 24,
+      "ruleCount": 24
+    },
+    {
+      "page": "status",
+      "route": "/status",
+      "violations": [],
+      "incomplete": [],
+      "passes": 23,
+      "ruleCount": 23
+    }
+  ]
+}

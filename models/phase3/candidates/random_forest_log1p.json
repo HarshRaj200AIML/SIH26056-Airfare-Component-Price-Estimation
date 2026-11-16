@@ -1,0 +1,81 @@
+{
+  "model": "random_forest",
+  "family": "bagging",
+  "target_transform": "log1p",
+  "n_features_in": 20,
+  "n_features_out": 75,
+  "fit_seconds": 455.12,
+  "predict_seconds_test": 0.3563,
+  "predict_ms_per_1000_rows": 7.913,
+  "validation": {
+    "n": 45004,
+    "mae": 2873.3978,
+    "rmse": 5565.6425,
+    "r2": 0.942616,
+    "mape_pct": 15.5981,
+    "mdape_pct": 11.2354,
+    "p90_abs_error": 8095.2082,
+    "bias_mean_error": -674.3642
+  },
+  "test": {
+    "n": 45033,
+    "mae": 2565.874,
+    "rmse": 4814.9016,
+    "r2": 0.951614,
+    "mape_pct": 15.0005,
+    "mdape_pct": 10.7311,
+    "p90_abs_error": 7819.6131,
+    "bias_mean_error": 51.7348
+  },
+  "params": {
+    "estimator__bootstrap": true,
+    "estimator__ccp_alpha": 0.0,
+    "estimator__criterion": "squared_error",
+    "estimator__max_depth": 20,
+    "estimator__max_features": 0.5,
+    "estimator__max_leaf_nodes": null,
+    "estimator__max_samples": null,
+    "estimator__min_impurity_decrease": 0.0,
+    "estimator__min_samples_leaf": 4,
+    "estimator__min_samples_split": 2,
+    "estimator__min_weight_fraction_leaf": 0.0,
+    "estimator__monotonic_cst": null,
+    "estimator__n_estimators": 120,
+    "estimator__n_jobs": 2,
+    "estimator__oob_score": false,
+    "estimator__random_state": 42,
+    "estimator__verbose": 0,
+    "estimator__warm_start": false,
+    "estimator": "RandomForestRegressor(max_depth=20, max_features=0.5, min_samples_leaf=4,\n                      n_estimators=120, n_jobs=2, random_state=42)"
+  },
+  "search": {
+    "tuned": false
+  },
+  "seed": 42,
+  "train_rows": 210116,
+  "audit": {
+    "n_features": 20,
+    "numeric": 13,
+    "categorical": 7,
+    "missing": [],
+    "excluded_documented": {
+      "flight": "1,561-value identifier and the split grouping key; would memorise services",
+      "route": "identical to route_id",
+      "route_unordered": "deterministic function of route_id",
+      "duration_hours": "duration_minutes / 60",
+      "booking_window_category": "binned days_left (redundant)",
+      "lead_time_group": "coarser binning of days_left (redundant)",
+      "is_same_city": "constant 0",
+      "itinerary_group_id": "grouping key used by CV/splits",
+      "row_id": "bookkeeping",
+      "split": "bookkeeping"
+    }
+  },
+  "cv_mae_mean": 2775.7318,
+  "cv_mae_std": 61.7701,
+  "cv_folds": [
+    2688.547,
+    2814.5902,
+    2824.0583
+  ]
+}

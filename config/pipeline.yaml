@@ -1,0 +1,68 @@
+# Phase 2 pipeline configuration.
+# Paths are relative to the repository root. No secret belongs in this file.
+project:
+  name: airfare-price-estimation-sih26056
+  problem_statement: SIH26056
+  phase: 2
+  random_seed: 42
+
+paths:
+  raw_dir: data/raw
+  external_dir: data/external
+  interim_dir: data/interim
+  processed_dir: data/processed
+  features_dir: data/features
+  manifests_dir: data/manifests
+  splits_dir: data/splits
+  reports_dir: reports
+  figures_dir: reports/figures
+  docs_dir: docs
+
+datasets:
+  # Primary corpus: Kaggle "Flight Price Prediction" (owner: Shubham Bathwal).
+  # Canonical page license: CC0: Public Domain. Retrieved via a public mirror;
+  # both mirrors used were byte-identical (see dataset_manifest.json).
+  primary:
+    dataset_name: kaggle_flight_price_prediction_2022
+    canonical_url: https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction
+    canonical_file: Clean_Dataset.csv
+    source_owner: Shubham Bathwal
+    licence: "CC0: Public Domain"
+    licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+    mirror_url: https://huggingface.co/spaces/Srinika/flight_price_prediction/resolve/main/Dataset.csv
+    secondary_mirror_url: https://raw.githubusercontent.com/neelsathwara1/Flight-Price-Prediction/Study/Clean_Dataset.csv
+    data_period: "2022-02-11 to 2022-03-31 (collection window per dataset description; no per-row date column)"
+    file_name: kaggle_flight_price_prediction_2022.csv
+    target_column: price
+    expected_row_count_reported: 300261
+    limitations:
+      - No per-row travel date (departure_date) column: calendar features cannot be trained from this corpus.
+      - No booking timestamp; days_left is source-provided and its capture date is not independently observable.
+      - Time of day is binned into 6 slots, not exact clock times.
+      - City-level routes only (6 Indian metros); no airport-level granularity.
+      - Scraped from a single OTA over 50 days: single market, single period.
+
+cleaning:
+  # Fare plausibility bounds in INR. Rows outside are flagged, never silently dropped.
+  min_fare_inr: 500
+  max_fare_inr: 200000
+  min_duration_hours: 0.5
+  max_duration_hours: 60.0
+  drop_exact_duplicates: true
+
+quality:
+  # Thresholds used for the quality scorecard. Exceeding a threshold raises an issue.
+  max_missing_pct_warn: 5.0
+  max_missing_pct_error: 30.0
+  max_exact_duplicate_pct_warn: 1.0
+  max_invalid_fare_pct_error: 0.5
+  min_booking_window_distinct_values: 10
+
+split:
+  # Phase 1 protocol: 70/15/15 chronological on departure_date.
+  # The primary corpus has no departure_date, so the strategy falls back to a
+  # group-disjoint deterministic split by itinerary and the fallback is reported.
+  ratios: [0.70, 0.15, 0.15]
+  strategy: auto            # auto | chronological | group_random
+  group_keys: [flight, source_city, destination_city, class]
+  date_column: departure_date

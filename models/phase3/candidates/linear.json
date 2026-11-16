@@ -1,0 +1,67 @@
+{
+  "model": "linear",
+  "family": "baseline",
+  "target_transform": "identity",
+  "n_features_in": 20,
+  "n_features_out": 75,
+  "fit_seconds": 1.66,
+  "predict_seconds_test": 0.1242,
+  "predict_ms_per_1000_rows": 2.758,
+  "validation": {
+    "n": 45004,
+    "mae": 4570.6503,
+    "rmse": 6879.7395,
+    "r2": 0.91232,
+    "mape_pct": 46.2047,
+    "mdape_pct": 26.1724,
+    "p90_abs_error": 9968.9088,
+    "bias_mean_error": -541.7488
+  },
+  "test": {
+    "n": 45033,
+    "mae": 4683.6418,
+    "rmse": 6799.2643,
+    "r2": 0.903512,
+    "mape_pct": 49.6726,
+    "mdape_pct": 29.3591,
+    "p90_abs_error": 10690.7419,
+    "bias_mean_error": 461.4192
+  },
+  "params": {
+    "copy_X": true,
+    "fit_intercept": true,
+    "n_jobs": null,
+    "positive": false,
+    "tol": 1e-06
+  },
+  "search": {
+    "tuned": false
+  },
+  "seed": 42,
+  "train_rows": 210116,
+  "audit": {
+    "n_features": 20,
+    "numeric": 13,
+    "categorical": 7,
+    "missing": [],
+    "excluded_documented": {
+      "flight": "1,561-value identifier and the split grouping key; would memorise services",
+      "route": "identical to route_id",
+      "route_unordered": "deterministic function of route_id",
+      "duration_hours": "duration_minutes / 60",
+      "booking_window_category": "binned days_left (redundant)",
+      "lead_time_group": "coarser binning of days_left (redundant)",
+      "is_same_city": "constant 0",
+      "itinerary_group_id": "grouping key used by CV/splits",
+      "row_id": "bookkeeping",
+      "split": "bookkeeping"
+    }
+  },
+  "cv_mae_mean": 4652.1784,
+  "cv_mae_std": 106.5789,
+  "cv_folds": [
+    4737.4138,
+    4717.2166,
+    4501.9048
+  ]
+}

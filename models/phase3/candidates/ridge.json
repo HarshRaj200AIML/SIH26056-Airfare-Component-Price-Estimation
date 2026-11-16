@@ -1,0 +1,72 @@
+{
+  "model": "ridge",
+  "family": "baseline",
+  "target_transform": "identity",
+  "n_features_in": 20,
+  "n_features_out": 75,
+  "fit_seconds": 1.82,
+  "predict_seconds_test": 0.1304,
+  "predict_ms_per_1000_rows": 2.896,
+  "validation": {
+    "n": 45004,
+    "mae": 4571.1459,
+    "rmse": 6880.808,
+    "r2": 0.912292,
+    "mape_pct": 46.1767,
+    "mdape_pct": 26.1791,
+    "p90_abs_error": 9964.4878,
+    "bias_mean_error": -543.3175
+  },
+  "test": {
+    "n": 45033,
+    "mae": 4680.8713,
+    "rmse": 6794.5681,
+    "r2": 0.903645,
+    "mape_pct": 49.6545,
+    "mdape_pct": 29.3149,
+    "p90_abs_error": 10686.4342,
+    "bias_mean_error": 461.7349
+  },
+  "params": {
+    "alpha": 100.0,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": null,
+    "positive": false,
+    "random_state": 42,
+    "solver": "auto",
+    "tol": 0.0001
+  },
+  "search": {
+    "tuned": true,
+    "search": "RandomizedSearchCV",
+    "n_iter": 4,
+    "cv_folds": null,
+    "search_rows": 60000,
+    "best_params": {
+      "model__alpha": 100.0
+    },
+    "cv_mae_mean": 4739.4269,
+    "cv_seconds": 4.4
+  },
+  "seed": 42,
+  "train_rows": 210116,
+  "audit": {
+    "n_features": 20,
+    "numeric": 13,
+    "categorical": 7,
+    "missing": [],
+    "excluded_documented": {
+      "flight": "1,561-value identifier and the split grouping key; would memorise services",
+      "route": "identical to route_id",
+      "route_unordered": "deterministic function of route_id",
+      "duration_hours": "duration_minutes / 60",
+      "booking_window_category": "binned days_left (redundant)",
+      "lead_time_group": "coarser binning of days_left (redundant)",
+      "is_same_city": "constant 0",
+      "itinerary_group_id": "grouping key used by CV/splits",
+      "row_id": "bookkeeping",
+      "split": "bookkeeping"
+    }
+  }
+}

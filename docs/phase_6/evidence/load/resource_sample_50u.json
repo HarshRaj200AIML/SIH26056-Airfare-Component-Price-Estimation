@@ -1,0 +1,8 @@
+{
+  "wall_s": 20.4,
+  "cpu_seconds": 19.0,
+  "cpu_pct_one_core": 93,
+  "rss_start_mib": 352,
+  "rss_end_mib": 352,
+  "users": 50
+}

@@ -1,0 +1,70 @@
+# --- Secrets & environment ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- Data (never commit corpora; see data/PROVENANCE.md) ---
+data/raw/
+data/interim/
+data/processed/
+*.csv
+*.parquet
+*.xlsx
+!tests/fixtures/*.csv
+
+# --- Model artefacts (metrics/cards are committed, binaries are not) ---
+models/**/*.joblib
+models/**/*.pkl
+models/**/*.cbm
+models/**/*.onnx
+models/**/*.bin
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# --- Node / frontend ---
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Phase 2 data layers (all regenerable; manifests are committed) ---
+data/external/
+data/features/
+data/splits/
+reports/data_quality/*.csv
+reports/eda/*.csv
+reports/leakage/*.csv
+data/interim/
+
+# --- Phase 4: local SQLite databases and tool caches ---
+*.db
+*.db-journal
+.ruff_cache/
+
+# --- Phase 5: frontend ---
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local

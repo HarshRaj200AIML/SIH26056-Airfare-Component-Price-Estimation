@@ -1,0 +1,81 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "ready_status": 200,
+  "health": {
+    "endpoint": "GET /health",
+    "requests": 30,
+    "successful": 30,
+    "mean_ms": 1.31,
+    "p50_ms": 1.26,
+    "p95_ms": 1.46,
+    "max_ms": 2.06,
+    "requests_per_second": 764.76
+  },
+  "predict_sequential": {
+    "endpoint": "POST /api/v1/predict (sequential)",
+    "requests": 200,
+    "successful": 200,
+    "mean_ms": 37.89,
+    "p50_ms": 35.38,
+    "p95_ms": 50.12,
+    "max_ms": 124.26,
+    "requests_per_second": 26.39
+  },
+  "predict_concurrent": {
+    "endpoint": "POST /api/v1/predict (8 concurrent clients)",
+    "requests": 160,
+    "successful": 160,
+    "mean_ms": 223.38,
+    "p50_ms": 215.13,
+    "p95_ms": 323.98,
+    "max_ms": 341.82,
+    "requests_per_second": 23.41
+  },
+  "explain_cold": {
+    "endpoint": "POST /api/v1/predict/explain (cold)",
+    "requests": 5,
+    "successful": 5,
+    "mean_ms": 275.48,
+    "p50_ms": 152.75,
+    "p95_ms": 768.45,
+    "max_ms": 768.45,
+    "requests_per_second": 3.63
+  },
+  "explain_warm": {
+    "endpoint": "POST /api/v1/predict/explain (cached)",
+    "requests": 30,
+    "successful": 30,
+    "mean_ms": 34.4,
+    "p50_ms": 31.57,
+    "p95_ms": 48.39,
+    "max_ms": 66.5,
+    "requests_per_second": 29.07
+  },
+  "history": {
+    "endpoint": "GET /api/v1/predictions?limit=50",
+    "requests": 30,
+    "successful": 30,
+    "mean_ms": 4.74,
+    "p50_ms": 3.32,
+    "p95_ms": 5.65,
+    "max_ms": 42.52,
+    "requests_per_second": 210.76
+  },
+  "model_info": {
+    "endpoint": "GET /api/v1/model-info",
+    "requests": 30,
+    "successful": 30,
+    "mean_ms": 1.7,
+    "p50_ms": 1.67,
+    "p95_ms": 1.82,
+    "max_ms": 3.03,
+    "requests_per_second": 586.6
+  },
+  "sample_prediction": {
+    "fare": 3390.58,
+    "lower": 1519.43,
+    "upper": 5261.73,
+    "persisted": true
+  },
+  "history_total": 902
+}

@@ -1,0 +1,75 @@
+{
+  "model": "catboost",
+  "family": "boosting",
+  "target_transform": "identity",
+  "n_features_in": 20,
+  "n_features_out": 75,
+  "fit_seconds": 4.5,
+  "predict_seconds_test": 0.1366,
+  "predict_ms_per_1000_rows": 3.033,
+  "validation": {
+    "n": 45004,
+    "mae": 2822.6201,
+    "rmse": 5177.8547,
+    "r2": 0.950334,
+    "mape_pct": 18.192,
+    "mdape_pct": 13.3123,
+    "p90_abs_error": 7579.0194,
+    "bias_mean_error": -498.5795
+  },
+  "test": {
+    "n": 45033,
+    "mae": 2660.3712,
+    "rmse": 4741.3391,
+    "r2": 0.953081,
+    "mape_pct": 18.7508,
+    "mdape_pct": 13.0498,
+    "p90_abs_error": 7456.5012,
+    "bias_mean_error": 380.5902
+  },
+  "params": {
+    "iterations": 400,
+    "learning_rate": 0.1,
+    "depth": 6,
+    "l2_leaf_reg": 3,
+    "loss_function": "RMSE",
+    "random_seed": 42,
+    "verbose": 0,
+    "allow_writing_files": false
+  },
+  "search": {
+    "tuned": true,
+    "search": "RandomizedSearchCV",
+    "n_iter": 2,
+    "cv_folds": null,
+    "search_rows": 30000,
+    "best_params": {
+      "model__learning_rate": 0.1,
+      "model__l2_leaf_reg": 3,
+      "model__iterations": 400,
+      "model__depth": 6
+    },
+    "cv_mae_mean": 2820.853,
+    "cv_seconds": 5.74
+  },
+  "seed": 42,
+  "train_rows": 210116,
+  "audit": {
+    "n_features": 20,
+    "numeric": 13,
+    "categorical": 7,
+    "missing": [],
+    "excluded_documented": {
+      "flight": "1,561-value identifier and the split grouping key; would memorise services",
+      "route": "identical to route_id",
+      "route_unordered": "deterministic function of route_id",
+      "duration_hours": "duration_minutes / 60",
+      "booking_window_category": "binned days_left (redundant)",
+      "lead_time_group": "coarser binning of days_left (redundant)",
+      "is_same_city": "constant 0",
+      "itinerary_group_id": "grouping key used by CV/splits",
+      "row_id": "bookkeeping",
+      "split": "bookkeeping"
+    }
+  }
+}

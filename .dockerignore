@@ -1,0 +1,19 @@
+# Authoritative ignore file: the image build context is the repository root.
+.git
+.gitignore
+.venv
+.pytest_cache
+.ruff_cache
+**/__pycache__
+**/*.pyc
+data
+notebooks
+reports
+docs
+backend/tests
+backend/.env
+backend/*.db
+*.db
+.env
+.env.*
+!.env.example

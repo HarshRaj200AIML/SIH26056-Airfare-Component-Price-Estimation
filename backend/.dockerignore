@@ -1,0 +1,9 @@
+# Kept for the documented backend layout. Docker resolves .dockerignore from the *build context*
+# root (the repository root here), so ../../../.dockerignore is the file actually applied.
+**/__pycache__
+**/*.pyc
+tests
+.env
+*.db
+.pytest_cache
+.ruff_cache

@@ -1,0 +1,146 @@
+name: CI
+
+# Verification only. Nothing here deploys: a release is a deliberate, separate step.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+
+jobs:
+  backend:
+    name: Backend lint + tests (SQLite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff bandit pip-audit pytest-cov
+      - name: Ruff
+        run: ruff check backend qa
+      - name: Bandit (backend only, tests excluded)
+        run: bandit -q -r backend -x backend/tests -f txt
+      - name: Phase 2/3 regression tests
+        run: pytest tests -q --junitxml=reports/junit-phase23.xml
+      - name: Phase 4 backend tests with coverage
+        run: pytest backend/tests -q --junitxml=reports/junit-backend.xml --cov=backend.app --cov-report=xml:reports/coverage-backend.xml
+      - name: Dependency audit (report only, never auto-upgrade)
+        run: pip-audit -r requirements.txt --progress-spinner off || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-reports
+          path: reports/
+
+  postgres:
+    name: Backend tests against PostgreSQL + Alembic
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: airfare
+          POSTGRES_PASSWORD: airfare
+          POSTGRES_DB: airfare_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      TEST_POSTGRES_URL: postgresql+psycopg2://airfare:airfare@127.0.0.1:5432/airfare_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Alembic upgrade head (must actually persist DDL)
+        env:
+          ALEMBIC_DATABASE_URL: ${{ env.TEST_POSTGRES_URL }}
+        run: python -m alembic -c backend/alembic.ini upgrade head
+      - name: Verify the migration left a table behind
+        run: |
+          python - <<'PY'
+          import os
+          from sqlalchemy import create_engine, text
+          engine = create_engine(os.environ["TEST_POSTGRES_URL"])
+          with engine.connect() as conn:
+              table = conn.execute(text("select to_regclass('public.prediction_history')")).scalar()
+              version = conn.execute(text("select version_num from alembic_version")).scalar()
+          assert table == "prediction_history", table
+          assert version, "alembic_version is empty"
+          print("prediction_history present, version", version)
+          PY
+      - name: PostgreSQL integration suite
+        run: pytest backend/tests/test_postgres_integration.py -q --junitxml=reports/junit-postgres.xml
+
+  frontend:
+    name: Frontend lint, types, tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install (lockfile-pinned)
+        run: npm ci
+      - name: TypeScript
+        run: npx tsc --noEmit
+      - name: Unit + component tests
+        run: npx vitest run --reporter=junit --outputFile=../reports/junit-frontend.xml
+      - name: Production build
+        run: npm run build
+      - name: Dependency audit
+        run: npm audit --audit-level=high || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-reports
+          path: reports/
+
+  docker:
+    name: Docker image build (no push)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: docker compose config > /dev/null
+      - name: Build backend image
+        run: docker build -f backend/Dockerfile -t sih26056-backend:ci .
+      - name: Build frontend image
+        run: docker build -f frontend/Dockerfile -t sih26056-frontend:ci .
+      - name: Assert the image does not run as root
+        run: |
+          user=$(docker run --rm --entrypoint id sih26056-backend:ci -un)
+          echo "container user: $user"
+          test "$user" != "root"

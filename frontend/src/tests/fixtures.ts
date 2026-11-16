@@ -1,0 +1,337 @@
+/**
+ * Recorded backend payloads.
+ *
+ * Every object below was captured from a running Phase 4 API on 2026-11-15 (see
+ * `docs/phase5/API_INTEGRATION.md` for the commands). They are used only as test doubles for the
+ * network layer — the application itself never ships hardcoded fares or SHAP values.
+ */
+import type {
+  AirlinesResponse,
+  CabinsResponse,
+  ExplanationResponse,
+  HealthResponse,
+  ModelInfoResponse,
+  PaginatedPredictions,
+  PredictionResponse,
+  RoutesResponse,
+  StopsResponse,
+} from '../lib/api/types'
+
+export const predictionResponse: PredictionResponse = {
+  success: true,
+  request_id: '9e42cea5b6e64948aa7f0b3522399ecb',
+  prediction: {
+    estimated_fare: 3390.58,
+    currency: 'INR',
+    lower_bound: 1519.43,
+    upper_bound: 5261.73,
+    interval_nominal_coverage: 0.8,
+    interval_empirical_coverage_pct: 81.92,
+    interval_method: 'split conformal (Mondrian by cabin)',
+    interval_note:
+      'model-error bounds from split conformal prediction, not a guaranteed airfare range',
+  },
+  model: {
+    name: 'Random Forest',
+    version: 'phase3-v1.0.0',
+    family: 'bagging',
+    algorithm: 'random_forest',
+  },
+  resolved_inputs: {
+    airline: 'IndiGo',
+    cabin: 'Economy',
+    source_city: 'Delhi',
+    destination_city: 'Mumbai',
+    duration: 2.17,
+    stops: 0,
+    days_left: 15,
+    departure_slot: 'Morning',
+    arrival_slot: 'Afternoon',
+  },
+  warnings: ['DEPARTURE_SLOT_DEFAULTED to Morning', 'ARRIVAL_SLOT_DEFAULTED to Afternoon'],
+  disclaimer:
+    'Model estimate from historical dataset patterns — not a live airline quotation. No departure date or booking timestamp exists in the training data, so no calendar, seasonal or future-date effect is modelled.',
+  persisted: true,
+  created_at: '2026-11-15T12:26:28.240669Z',
+  message: 'Estimated airfare generated successfully.',
+}
+
+export const explanationResponse: ExplanationResponse = {
+  success: true,
+  request_id: 'f0b75ec95c45477abaf2578484adc455',
+  prediction: predictionResponse.prediction,
+  model: predictionResponse.model,
+  baseline_fare: 21047.5,
+  contributions: [
+    {
+      feature: 'class',
+      label: 'Class',
+      contribution_inr: -9122.73,
+      direction: 'decreases_fare',
+      impact_share_pct: 46.67,
+      input_value: 'Economy',
+    },
+    {
+      feature: 'duration_minutes',
+      label: 'Duration minutes',
+      contribution_inr: -2900.15,
+      direction: 'decreases_fare',
+      impact_share_pct: 14.84,
+      input_value: '2.17 h (130 min)',
+    },
+    {
+      feature: 'total_stops',
+      label: 'Total stops',
+      contribution_inr: -1301.18,
+      direction: 'decreases_fare',
+      impact_share_pct: 6.66,
+      input_value: '0',
+    },
+    {
+      feature: 'is_nonstop',
+      label: 'Is nonstop',
+      contribution_inr: -1264.05,
+      direction: 'decreases_fare',
+      impact_share_pct: 6.47,
+      input_value: null,
+    },
+    {
+      feature: 'is_low_cost',
+      label: 'Is low cost',
+      contribution_inr: -1200.11,
+      direction: 'decreases_fare',
+      impact_share_pct: 6.14,
+      input_value: null,
+    },
+    {
+      feature: 'airline',
+      label: 'Airline',
+      contribution_inr: -902.62,
+      direction: 'decreases_fare',
+      impact_share_pct: 4.62,
+      input_value: 'IndiGo',
+    },
+    {
+      feature: 'days_left',
+      label: 'Days left',
+      contribution_inr: 944.2,
+      direction: 'increases_fare',
+      impact_share_pct: 4.83,
+      input_value: '15',
+    },
+  ],
+  positive_total_inr: 944.2,
+  negative_total_inr: -18601.12,
+  methodology:
+    'SHAP TreeExplainer on the selected tree model, evaluated on this exact encoded row. Attributions are additive: baseline + sum(contributions) equals the point estimate.',
+  caveat:
+    'Feature contributions explain how this model reached its estimate. They are not causal effects and do not imply what would happen if the input changed.',
+  explanation_cached: false,
+  created_at: '2026-11-15T12:26:29.100000Z',
+}
+
+export const historyResponse: PaginatedPredictions = {
+  total: 2,
+  limit: 2,
+  offset: 0,
+  items: [
+    {
+      id: 2,
+      request_id: '6f47036b6a2c4913a898b740f4e3c951',
+      airline: 'Vistara',
+      source_city: 'Bangalore',
+      destination_city: 'Kolkata',
+      duration_hours: 2.5,
+      stops: 1,
+      days_left: 3,
+      cabin: 'Business',
+      predicted_fare: 48099.56,
+      lower_bound: 38127.91,
+      upper_bound: 58071.21,
+      model_version: 'phase3-v1.0.0',
+      latency_ms: 30.708,
+      created_at: '2026-11-15T12:26:28.291143',
+    },
+    {
+      id: 1,
+      request_id: '9e42cea5b6e64948aa7f0b3522399ecb',
+      airline: 'IndiGo',
+      source_city: 'Delhi',
+      destination_city: 'Mumbai',
+      duration_hours: 2.17,
+      stops: 0,
+      days_left: 15,
+      cabin: 'Economy',
+      predicted_fare: 3390.58,
+      lower_bound: 1519.43,
+      upper_bound: 5261.73,
+      model_version: 'phase3-v1.0.0',
+      latency_ms: 73.689,
+      created_at: '2026-11-15T12:26:28.228116',
+    },
+  ],
+}
+
+export const healthResponse: HealthResponse = {
+  status: 'ok',
+  service: 'SIH26056 Airfare Price Estimation API',
+  version: '1.0.0',
+  environment: 'development',
+  uptime_seconds: 4.05,
+  model: {
+    status: 'ready',
+    loaded: true,
+    load_seconds: 1.358,
+    version_match: true,
+    version: 'phase3-v1.0.0',
+    name: 'Random Forest',
+    conformal_intervals: true,
+  },
+  database: { status: 'ok', dialect: 'sqlite', latency_ms: 0.37, required: true },
+}
+
+export const airlinesResponse: AirlinesResponse = {
+  count: 6,
+  airlines: ['Air India', 'AirAsia', 'Go First', 'IndiGo', 'SpiceJet', 'Vistara'],
+}
+
+export const routesResponse: RoutesResponse = {
+  count: 30,
+  routes: [
+    { route_id: 'Delhi-Bangalore', source_city: 'Delhi', destination_city: 'Bangalore' },
+    { route_id: 'Delhi-Chennai', source_city: 'Delhi', destination_city: 'Chennai' },
+    { route_id: 'Delhi-Hyderabad', source_city: 'Delhi', destination_city: 'Hyderabad' },
+    { route_id: 'Delhi-Kolkata', source_city: 'Delhi', destination_city: 'Kolkata' },
+    { route_id: 'Delhi-Mumbai', source_city: 'Delhi', destination_city: 'Mumbai' },
+  ],
+}
+
+export const cabinsResponse: CabinsResponse = {
+  count: 2,
+  cabins: [
+    { cabin: 'Business', interval_half_width_inr: 9971.65, measured_coverage_pct: 78.39 },
+    { cabin: 'Economy', interval_half_width_inr: 1871.15, measured_coverage_pct: 83.42 },
+  ],
+}
+
+export const stopsResponse: StopsResponse = {
+  count: 3,
+  stops: ['zero', 'one', 'two_or_more'],
+  note: 'Stop categories are the labels accepted by the Phase 3 inference contract.',
+}
+
+export const modelInfoResponse: ModelInfoResponse = {
+  name: 'Random Forest',
+  version: 'phase3-v1.0.0',
+  family: 'bagging',
+  target: 'price',
+  selection_rule:
+    'lowest validation MAE, tie-break validation RMSE; test reported but not used to choose',
+  dataset: {
+    name: 'Phase 2 audited feature table (public Indian domestic fares, CC0)',
+    rows: 300153,
+    features: 20,
+    airlines: 6,
+    routes: 30,
+    booking_window: 'days_left 1–49 (no departure date or booking timestamp exists)',
+    cabins: 'Economy (206,666 rows) · Business (93,487 rows)',
+    source_note:
+      'Single 2022 collection window, six Indian metros; no calendar or seasonal signal is modelled.',
+  },
+  numeric_features: [
+    'days_left',
+    'duration_minutes',
+    'total_stops',
+    'is_nonstop',
+    'departure_hour_proxy',
+    'arrival_hour_proxy',
+    'departure_slot_ordinal',
+    'arrival_slot_ordinal',
+    'is_red_eye',
+    'is_early_departure',
+    'is_low_cost',
+    'duration_per_stop',
+    'is_metro_pair',
+  ],
+  categorical_features: [
+    'airline',
+    'class',
+    'source_city',
+    'destination_city',
+    'route_id',
+    'departure_slot',
+    'arrival_slot',
+  ],
+  metrics: {
+    validation: {
+      n: 45004,
+      mae: 2773.1972,
+      rmse: 5270.3738,
+      r2: 0.948543,
+      mdape_pct: 12.0289,
+      p90_abs_error: 7634.734,
+      bias_mean_error: -442.7263,
+    },
+    test: {
+      n: 45033,
+      mae: 2613.2787,
+      rmse: 4739.3159,
+      r2: 0.953121,
+      mdape_pct: 11.7669,
+      p90_abs_error: 7186.82,
+      bias_mean_error: 297.7814,
+    },
+  },
+  interval: {
+    method: 'split conformal, absolute residuals, Mondrian-calibrated by cabin',
+    nominal_coverage: 0.8,
+    empirical_coverage_pct: 81.92,
+    half_width_by_cabin: { Business: 9971.65, Economy: 1871.15 },
+    coverage_by_cabin: {
+      Business: {
+        n: 13426,
+        half_width_inr: 9971.65,
+        coverage_pct: 78.39,
+        global_width_coverage_pct: 43.92,
+        mean_width_inr: 19943.3,
+      },
+      Economy: {
+        n: 31607,
+        half_width_inr: 1871.15,
+        coverage_pct: 83.42,
+        global_width_coverage_pct: 94.4,
+        mean_width_inr: 3740.59,
+      },
+    },
+    caveat: 'an interval expresses model error on this corpus, not a guaranteed airfare range',
+  },
+  limitations: [
+    'No departure date in the source corpus: no calendar/seasonal effects, no chronological validation.',
+    'No booking timestamp: days_left is used exactly as published.',
+    'Group-disjoint but not time-based evaluation; no forward-in-time generalisation is claimed.',
+    'Single market (6 Indian metros) and a single 2022 collection window.',
+    '305 itineraries show different fares at identical published conditions: an irreducible noise floor.',
+  ],
+  known_weaknesses: [
+    'Business cabin bias +956.84 INR (n=13,426) — systematic over-prediction',
+    'Hyderabad-Bangalore: test MAE 10,503.19 INR, bias +10,170.18 INR (n=1,450)',
+    'Chennai-Bangalore: test MAE 5,084.27 INR, bias +870.99 INR (n=1,135)',
+  ],
+  compatible: true,
+  warnings: ['model.n_jobs adjusted from 2 to 1 for single-row serving latency'],
+}
+
+export const errorEnvelope = {
+  success: false,
+  error: {
+    code: 'UNKNOWN_CATEGORY',
+    message: "airline='Emirates' is not a category the model was trained on",
+    details: {
+      field: 'airline',
+      allowed: ['Air India', 'AirAsia', 'Go First', 'IndiGo', 'SpiceJet', 'Vistara'],
+      count_allowed: 6,
+    },
+  },
+  status: 'validation_error',
+  request_id: '7654d90696ec4dd8b68fdb57cbc1b595',
+}

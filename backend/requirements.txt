@@ -1,0 +1,17 @@
+# Phase 4 backend runtime dependencies (Docker image installs exactly this file).
+# Versions stay compatible with the Phase 3 environment; nothing here upgrades the ML stack.
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+pydantic>=2.6,<3.0
+pydantic-settings>=2.2,<3.0
+sqlalchemy>=2.0,<3.0
+alembic>=1.13,<2.0
+psycopg2-binary>=2.9,<3.0
+
+# --- the Phase 3 inference path needs these at import time ---
+joblib>=1.4,<2.0
+numpy>=1.26,<3.0
+pandas>=2.2,<4.0
+scikit-learn>=1.4,<2.0
+shap>=0.46,<1.0
+PyYAML>=6,<7

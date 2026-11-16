@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ design tokens */
+@theme {
+  --font-sans:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, monospace;
+
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #b7daff;
+  --color-brand-300: #85c2ff;
+  --color-brand-400: #4ba0ff;
+  --color-brand-500: #1a7ff5;
+  --color-brand-600: #0b62d6;
+  --color-brand-700: #0a4fac;
+  --color-brand-800: #0c4389;
+  --color-brand-900: #0f3a70;
+
+  --color-ink-900: #0f172a;
+  --color-ink-700: #334155;
+  --color-ink-500: #5b6b82;
+  /* AA: 5.24:1 on white, 4.91:1 on canvas, 4.81:1 on brand-50 (was #8494a8 at 3.1:1, failed WCAG 1.4.3) */
+  --color-ink-400: #5f6d84;
+
+  --color-canvas: #f4f8fd;
+  --color-surface: #ffffff;
+  --color-line: #e3ecf6;
+  --color-line-strong: #cfdced;
+
+  --color-success-50: #e9f7f1;
+  --color-success-600: #0f7b57;
+  --color-warn-50: #fdf4e5;
+  --color-warn-600: #a15c00;
+  --color-danger-50: #fdeceb;
+  --color-danger-600: #b42318;
+
+  --radius-xl2: 1rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -16px rgb(15 23 42 / 0.18);
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink-900 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    margin: 0;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-balance tracking-[-0.01em];
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+
+  /* Numeric columns line up wherever money or metrics are compared. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ components */
+@layer components {
+  .card {
+    @apply min-w-0 rounded-2xl border border-line bg-surface shadow-card;
+  }
+
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+
+  /* Tailwind v4 cannot @apply a class declared in this layer, so the shared button base is
+     repeated in each variant rather than composed from a `.btn` helper. */
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold
+      transition-colors duration-150 select-none;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 px-4 py-2.5 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800;
+  }
+
+  .btn-secondary {
+    @apply border border-line-strong bg-surface px-4 py-2.5 text-ink-700 hover:bg-brand-50;
+  }
+
+  .btn-ghost {
+    @apply px-3 py-2 text-ink-500 hover:bg-brand-50 hover:text-brand-700;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink-700;
+  }
+
+  .field-hint {
+    @apply mt-1.5 text-xs text-ink-500;
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-xs font-medium text-danger-600;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink-900
+      shadow-[0_1px_1px_rgb(15_23_42_/_0.03)] transition-colors placeholder:text-ink-400;
+    @apply focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none;
+    @apply disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-500;
+  }
+
+  .input-invalid {
+    @apply border-danger-600 focus:border-danger-600 focus:ring-danger-50;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold
+      tracking-wide uppercase;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-700
+      transition-colors hover:bg-brand-50 hover:text-brand-700;
+  }
+
+  .nav-link-active {
+    @apply bg-brand-50 text-brand-700;
+  }
+
+  .table-head {
+    @apply px-4 py-3 text-left text-[11px] font-semibold tracking-wider text-ink-500 uppercase;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm text-ink-700;
+  }
+}
+
+/* ------------------------------------------------------------------ utilities */
+@utility shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-line) 0%,
+    #f7fafd 40%,
+    var(--color-line) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}

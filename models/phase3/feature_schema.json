@@ -1,0 +1,204 @@
+{
+  "model_version": "phase3-v1.0.0",
+  "target": "price",
+  "numeric_features": [
+    "days_left",
+    "duration_minutes",
+    "total_stops",
+    "is_nonstop",
+    "departure_hour_proxy",
+    "arrival_hour_proxy",
+    "departure_slot_ordinal",
+    "arrival_slot_ordinal",
+    "is_red_eye",
+    "is_early_departure",
+    "is_low_cost",
+    "duration_per_stop",
+    "is_metro_pair"
+  ],
+  "categorical_features": [
+    "airline",
+    "class",
+    "source_city",
+    "destination_city",
+    "route_id",
+    "departure_slot",
+    "arrival_slot"
+  ],
+  "all_model_features": [
+    "days_left",
+    "duration_minutes",
+    "total_stops",
+    "is_nonstop",
+    "departure_hour_proxy",
+    "arrival_hour_proxy",
+    "departure_slot_ordinal",
+    "arrival_slot_ordinal",
+    "is_red_eye",
+    "is_early_departure",
+    "is_low_cost",
+    "duration_per_stop",
+    "is_metro_pair",
+    "airline",
+    "class",
+    "source_city",
+    "destination_city",
+    "route_id",
+    "departure_slot",
+    "arrival_slot"
+  ],
+  "transformed_feature_count": 75,
+  "categories": {
+    "airline": [
+      "Air India",
+      "AirAsia",
+      "Go First",
+      "IndiGo",
+      "SpiceJet",
+      "Vistara"
+    ],
+    "class": [
+      "Business",
+      "Economy"
+    ],
+    "source_city": [
+      "Bangalore",
+      "Chennai",
+      "Delhi",
+      "Hyderabad",
+      "Kolkata",
+      "Mumbai"
+    ],
+    "destination_city": [
+      "Bangalore",
+      "Chennai",
+      "Delhi",
+      "Hyderabad",
+      "Kolkata",
+      "Mumbai"
+    ],
+    "route_id": [
+      "Bangalore-Chennai",
+      "Bangalore-Delhi",
+      "Bangalore-Hyderabad",
+      "Bangalore-Kolkata",
+      "Bangalore-Mumbai",
+      "Chennai-Bangalore",
+      "Chennai-Delhi",
+      "Chennai-Hyderabad",
+      "Chennai-Kolkata",
+      "Chennai-Mumbai",
+      "Delhi-Bangalore",
+      "Delhi-Chennai",
+      "Delhi-Hyderabad",
+      "Delhi-Kolkata",
+      "Delhi-Mumbai",
+      "Hyderabad-Bangalore",
+      "Hyderabad-Chennai",
+      "Hyderabad-Delhi",
+      "Hyderabad-Kolkata",
+      "Hyderabad-Mumbai",
+      "Kolkata-Bangalore",
+      "Kolkata-Chennai",
+      "Kolkata-Delhi",
+      "Kolkata-Hyderabad",
+      "Kolkata-Mumbai",
+      "Mumbai-Bangalore",
+      "Mumbai-Chennai",
+      "Mumbai-Delhi",
+      "Mumbai-Hyderabad",
+      "Mumbai-Kolkata"
+    ],
+    "departure_slot": [
+      "Afternoon",
+      "Early_Morning",
+      "Evening",
+      "Late_Night",
+      "Morning",
+      "Night"
+    ],
+    "arrival_slot": [
+      "Afternoon",
+      "Early_Morning",
+      "Evening",
+      "Late_Night",
+      "Morning",
+      "Night"
+    ]
+  },
+  "numeric_support": {
+    "days_left": {
+      "min": 1.0,
+      "max": 49.0,
+      "median": 26.0
+    },
+    "duration_minutes": {
+      "min": 50.0,
+      "max": 2865.0,
+      "median": 675.0
+    },
+    "total_stops": {
+      "min": 0.0,
+      "max": 2.0,
+      "median": 1.0
+    },
+    "is_nonstop": {
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "departure_hour_proxy": {
+      "min": 2.0,
+      "max": 22.0,
+      "median": 14.0
+    },
+    "arrival_hour_proxy": {
+      "min": 2.0,
+      "max": 22.0,
+      "median": 19.0
+    },
+    "departure_slot_ordinal": {
+      "min": 0.0,
+      "max": 5.0,
+      "median": 2.0
+    },
+    "arrival_slot_ordinal": {
+      "min": 0.0,
+      "max": 5.0,
+      "median": 3.0
+    },
+    "is_red_eye": {
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "is_early_departure": {
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "is_low_cost": {
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "duration_per_stop": {
+      "min": 50.0,
+      "max": 1432.5,
+      "median": 330.0
+    },
+    "is_metro_pair": {
+      "min": 1.0,
+      "max": 1.0,
+      "median": 1.0
+    }
+  },
+  "defaults": {
+    "departure_slot": "Morning",
+    "arrival_slot": "Afternoon"
+  },
+  "target_support": {
+    "min": 1105.0,
+    "max": 115211.0
+  }
+}

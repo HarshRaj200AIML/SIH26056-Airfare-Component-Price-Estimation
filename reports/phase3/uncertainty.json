@@ -1,0 +1,37 @@
+{
+  "method": "split conformal, absolute residuals, Mondrian-calibrated by cabin",
+  "calibration_split": "validation",
+  "evaluation_split": "test",
+  "nominal_coverage": 0.8,
+  "quantile_level_used": 0.800018,
+  "half_width_inr": 3644.04,
+  "half_width_by_cabin": {
+    "Business": 9971.65,
+    "Economy": 1871.15
+  },
+  "empirical_coverage_pct": 81.92,
+  "global_width_coverage_pct": 79.35,
+  "mean_interval_width_inr": 8571.21,
+  "median_interval_width_inr": 3742.3,
+  "global_width_mean_interval_width_inr": 7197.24,
+  "coverage_by_cabin": {
+    "Business": {
+      "n": 13426,
+      "half_width_inr": 9971.65,
+      "coverage_pct": 78.39,
+      "global_width_coverage_pct": 43.92,
+      "mean_width_inr": 19943.3
+    },
+    "Economy": {
+      "n": 31607,
+      "half_width_inr": 1871.15,
+      "coverage_pct": 83.42,
+      "global_width_coverage_pct": 94.4,
+      "mean_width_inr": 3740.59
+    }
+  },
+  "assumption": "exchangeability of calibration and test rows; no temporal guarantee",
+  "caveat": "an interval expresses model error on this corpus, not a guaranteed airfare range",
+  "n_calibration": 45004,
+  "n_evaluation": 45033
+}

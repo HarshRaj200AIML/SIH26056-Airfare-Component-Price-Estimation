@@ -1,0 +1,70 @@
+{
+  "started_utc": "2026-11-15T08:45:20+00:00",
+  "stages": {
+    "1_verify": {
+      "status": "ok",
+      "seconds": 0.1
+    },
+    "2_inspect": {
+      "status": "ok",
+      "seconds": 28.36
+    },
+    "3_clean_validate": {
+      "status": "ok",
+      "seconds": 4.52
+    },
+    "4_features": {
+      "status": "ok",
+      "seconds": 21.94
+    },
+    "5_split_leakage": {
+      "status": "ok",
+      "seconds": 48.05
+    },
+    "6_booking_window": {
+      "status": "ok",
+      "seconds": 0.91
+    },
+    "7_export": {
+      "status": "ok",
+      "seconds": 0.69
+    },
+    "8_report": {
+      "status": "ok",
+      "seconds": 3.17
+    }
+  },
+  "gates": {
+    "G1_source_verified": true,
+    "G2_licence_recorded": true,
+    "G3_sha256_generated": true,
+    "G4_raw_preserved": true,
+    "G5_schema_validated": true,
+    "G6_cleaning_documented": true,
+    "G7_missing_analysed": true,
+    "G8_duplicates_investigated": true,
+    "G9_outliers_classified": true,
+    "G10_features_reproducible": true,
+    "G11_leakage_checks_pass_or_documented": true,
+    "G12_booking_window_evaluated": true,
+    "G13_splits_reproducible": true,
+    "G14_reports_generated": true
+  },
+  "counts": {
+    "raw_rows": 300153,
+    "cleaned_rows": 300153,
+    "rows_removed": 0,
+    "feature_rows": 300153,
+    "feature_columns": 42,
+    "split_strategy": "group_random",
+    "leakage_failed": [],
+    "leakage_warned": [
+      "temporal_ordering"
+    ],
+    "quality_score": 65,
+    "quality_grade": "C"
+  },
+  "finished_utc": "2026-11-15T08:47:08+00:00",
+  "duration_seconds": 107.74,
+  "all_gates_passed": true
+}

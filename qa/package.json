@@ -1,0 +1,15 @@
+{
+  "name": "sih26056-qa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Phase 6 QA harness: Playwright end-to-end journeys and axe accessibility scans",
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test",
+    "axe": "node axe-scan.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "axe-core": "^4.14.0"
+  }
+}

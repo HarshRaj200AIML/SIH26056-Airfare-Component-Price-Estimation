@@ -1,0 +1,88 @@
+{
+  "model": "gradient_boosting",
+  "family": "boosting",
+  "target_transform": "identity",
+  "n_features_in": 20,
+  "n_features_out": 75,
+  "fit_seconds": 19.1,
+  "predict_seconds_test": 0.1404,
+  "predict_ms_per_1000_rows": 3.118,
+  "validation": {
+    "n": 45004,
+    "mae": 3173.4455,
+    "rmse": 5579.0041,
+    "r2": 0.94234,
+    "mape_pct": 23.7998,
+    "mdape_pct": 15.3418,
+    "p90_abs_error": 8752.2148,
+    "bias_mean_error": -430.157
+  },
+  "test": {
+    "n": 45033,
+    "mae": 3254.1815,
+    "rmse": 5459.8127,
+    "r2": 0.937784,
+    "mape_pct": 26.6975,
+    "mdape_pct": 17.8093,
+    "p90_abs_error": 8642.5866,
+    "bias_mean_error": 490.7676
+  },
+  "params": {
+    "alpha": 0.9,
+    "ccp_alpha": 0.0,
+    "criterion": "deprecated",
+    "init": null,
+    "learning_rate": 0.05,
+    "loss": "squared_error",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 80,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 0.6,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "search": {
+    "tuned": true,
+    "search": "RandomizedSearchCV",
+    "n_iter": 2,
+    "cv_folds": null,
+    "search_rows": 25000,
+    "best_params": {
+      "model__subsample": 0.6,
+      "model__n_estimators": 80,
+      "model__max_depth": 3,
+      "model__learning_rate": 0.05
+    },
+    "cv_mae_mean": 3231.9148,
+    "cv_seconds": 11.67
+  },
+  "seed": 42,
+  "train_rows": 210116,
+  "audit": {
+    "n_features": 20,
+    "numeric": 13,
+    "categorical": 7,
+    "missing": [],
+    "excluded_documented": {
+      "flight": "1,561-value identifier and the split grouping key; would memorise services",
+      "route": "identical to route_id",
+      "route_unordered": "deterministic function of route_id",
+      "duration_hours": "duration_minutes / 60",
+      "booking_window_category": "binned days_left (redundant)",
+      "lead_time_group": "coarser binning of days_left (redundant)",
+      "is_same_city": "constant 0",
+      "itinerary_group_id": "grouping key used by CV/splits",
+      "row_id": "bookkeeping",
+      "split": "bookkeeping"
+    }
+  }
+}

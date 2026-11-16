@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Data Quality Report — airfare-price-estimation-sih26056</title>
+<style>
+ body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:1100px;margin:2rem auto;
+      padding:0 1rem;color:#1f2d3d;line-height:1.5}
+ h1{border-bottom:3px solid #2b6cb0;padding-bottom:.4rem}
+ h2{margin-top:2rem;color:#2b6cb0}
+ table{border-collapse:collapse;width:100%;font-size:.82rem;margin:.8rem 0}
+ th,td{border:1px solid #e2e8f0;padding:.35rem .5rem;text-align:left}
+ th{background:#f7fafc}
+ .kpi{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+ .kpi div{background:#f7fafc;border:1px solid #e2e8f0;border-radius:6px;padding:.7rem 1rem;min-width:120px}
+ .kpi b{display:block;font-size:1.35rem;color:#2b6cb0}
+ .sev-critical{color:#c53030;font-weight:600}.sev-high{color:#c05621;font-weight:600}
+ .sev-medium{color:#b7791f}.sev-low,.sev-info{color:#4a5568}
+ img{max-width:100%;border:1px solid #e2e8f0;border-radius:4px;margin:.4rem 0}
+ code{background:#f7fafc;padding:.1rem .3rem;border-radius:3px}
+ .note{background:#fffaf0;border-left:4px solid #b7791f;padding:.7rem 1rem;margin:1rem 0}
+</style></head><body>
+<h1>Data Quality Report</h1>
+<p><b>Project:</b> airfare-price-estimation-sih26056 · <b>Problem statement:</b> SIH26056 · <b>Phase:</b> 2 ·
+<b>Generated:</b> 2026-11-15T08:47:04Z</p>
+
+<div class="kpi">
+ <div>Rows<b>300,153</b></div>
+ <div>Columns<b>42</b></div>
+ <div>Missing cells<b>0</b></div>
+ <div>Quality score<b>65/100 (C)</b></div>
+ <div>Issues<b>7</b></div>
+ <div>Split strategy<b>group_random</b></div>
+</div>
+
+<div class="note"><b>Scope.</b> This report describes the dataset only. No regression model was
+trained in Phase 2, so no accuracy metric appears anywhere. All figures are computed from the run
+recorded in the manifest.</div>
+
+<h2>1. Dataset manifest</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>field</th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dataset_name</td>
+      <td>kaggle_flight_price_prediction_2022</td>
+    </tr>
+    <tr>
+      <td>source_url</td>
+      <td>https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction</td>
+    </tr>
+    <tr>
+      <td>source_owner</td>
+      <td>Shubham Bathwal</td>
+    </tr>
+    <tr>
+      <td>acquisition_date</td>
+      <td>2026-11-15T08:10:32Z</td>
+    </tr>
+    <tr>
+      <td>licence</td>
+      <td>CC0: Public Domain</td>
+    </tr>
+    <tr>
+      <td>licence_status</td>
+      <td>verified_on_canonical_page</td>
+    </tr>
+    <tr>
+      <td>file_name</td>
+      <td>kaggle_flight_price_prediction_2022.csv</td>
+    </tr>
+    <tr>
+      <td>file_size</td>
+      <td>24683279</td>
+    </tr>
+    <tr>
+      <td>sha256</td>
+      <td>c27377aa4451d4427794523f3292dd2c2dc312f29c6d880aef4df1dcf1aaf7a3</td>
+    </tr>
+    <tr>
+      <td>row_count</td>
+      <td>300153</td>
+    </tr>
+    <tr>
+      <td>column_count</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>data_period</td>
+      <td>2022-02-11 to 2022-03-31 (collection window per dataset description; no per-row date column)</td>
+    </tr>
+  </tbody>
+</table>
+<h2>2. Structure overview</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>dataset</th>
+      <th>rows</th>
+      <th>columns</th>
+      <th>memory_mb</th>
+      <th>numeric_columns</th>
+      <th>categorical_columns</th>
+      <th>datetime_columns</th>
+      <th>total_cells</th>
+      <th>missing_cells</th>
+      <th>duplicate_rows_full</th>
+      <th>expected_row_count_reported</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>kaggle_flight_price_prediction_2022</td>
+      <td>300153</td>
+      <td>12</td>
+      <td>45.0</td>
+      <td>4</td>
+      <td>8</td>
+      <td>0</td>
+      <td>3601836</td>
+      <td>0</td>
+      <td>0</td>
+      <td>300261</td>
+    </tr>
+  </tbody>
+</table>
+<h2>3. Quality scorecard</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>records_affected</th>
+      <th>pct_affected</th>
+      <th>severity</th>
+      <th>recommended_treatment</th>
+      <th>detected_issue</th>
+      <th>issue_id</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>departure_date</td>
+      <td>300153</td>
+      <td>100.000</td>
+      <td><span class="sev-high">high</span></td>
+      <td>documented limitation; scope decision in Phase 3</td>
+      <td>travel-date column absent from source; calendar features untrainable</td>
+      <td>IQ-005</td>
+    </tr>
+    <tr>
+      <td>booking_timestamp</td>
+      <td>300153</td>
+      <td>100.000</td>
+      <td><span class="sev-high">high</span></td>
+      <td>documented limitation; scope decision in Phase 3</td>
+      <td>no capture timestamp; days_left taken as published</td>
+      <td>IQ-006</td>
+    </tr>
+    <tr>
+      <td>price</td>
+      <td>123</td>
+      <td>0.041</td>
+      <td><span class="sev-medium">medium</span></td>
+      <td>classify, do not delete; see outliers_by_*.csv</td>
+      <td>fare outliers (IQR)</td>
+      <td>IQ-003</td>
+    </tr>
+    <tr>
+      <td>*</td>
+      <td>0</td>
+      <td>0.000</td>
+      <td><span class="sev-low">low</span></td>
+      <td>no action required</td>
+      <td>missing cells</td>
+      <td>IQ-001</td>
+    </tr>
+    <tr>
+      <td>*</td>
+      <td>0</td>
+      <td>0.000</td>
+      <td><span class="sev-low">low</span></td>
+      <td>exact duplicates dropped, first occurrence kept; raw layer intact</td>
+      <td>exact duplicate rows</td>
+      <td>IQ-002</td>
+    </tr>
+    <tr>
+      <td>price</td>
+      <td>0</td>
+      <td>0.000</td>
+      <td><span class="sev-low">low</span></td>
+      <td>flag for review; plausibility policy in config/pipeline.yaml</td>
+      <td>fare outside plausibility bounds</td>
+      <td>IQ-004</td>
+    </tr>
+    <tr>
+      <td>departure_time</td>
+      <td>0</td>
+      <td>0.000</td>
+      <td><span class="sev-info">info</span></td>
+      <td>slot vocabulary validated; none unexpected</td>
+      <td>unexpected time-slot labels</td>
+      <td>IQ-007</td>
+    </tr>
+  </tbody>
+</table>
+<h2>4. Missing values</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>dtype</th>
+      <th>non_null</th>
+      <th>missing</th>
+      <th>missing_pct</th>
+      <th>unique_non_null</th>
+      <th>sample_values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Unnamed: 0</td>
+      <td>int64</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>300153</td>
+      <td>0; 1; 2</td>
+    </tr>
+    <tr>
+      <td>airline</td>
+      <td>str</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>6</td>
+      <td>SpiceJet; AirAsia; Vistara</td>
+    </tr>
+    <tr>
+      <td>flight</td>
+      <td>str</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>1561</td>
+      <td>SG-8709; SG-8157; I5-764</td>
+    </tr>
+    <tr>
+      <td>source_city</td>
+      <td>str</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>6</td>
+      <td>Delhi; Mumbai; Bangalore</td>
+    </tr>
+    <tr>
+      <td>departure_time</td>
+      <td>str</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>6</td>
+      <td>Evening; Early_Morning; Morning</td>
+    </tr>
+    <tr>
+      <td>stops</td>
+      <td>str</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>3</td>
+      <td>zero; one; two_or_more</td>
+    </tr>
+    <tr>
+      <td>arrival_time</td>
+      <td>str</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>6</td>
+      <td>Night; Morning; Early_Morning</td>
+    </tr>
+    <tr>
+      <td>destination_city</td>
+      <td>str</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>6</td>
+      <td>Mumbai; Bangalore; Kolkata</td>
+    </tr>
+    <tr>
+      <td>class</td>
+      <td>str</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>Economy; Business</td>
+    </tr>
+    <tr>
+      <td>duration</td>
+      <td>float64</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>476</td>
+      <td>2.17; 2.33; 2.25</td>
+    </tr>
+    <tr>
+      <td>days_left</td>
+      <td>int64</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>49</td>
+      <td>1; 2; 3</td>
+    </tr>
+    <tr>
+      <td>price</td>
+      <td>int64</td>
+      <td>300153</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>12157</td>
+      <td>5953; 5956; 5955</td>
+    </tr>
+  </tbody>
+</table>
+<h2>5. Duplicates</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>exact_duplicate_rows_involved</th>
+      <th>exact_duplicate_groups</th>
+      <th>exact_duplicate_pct</th>
+      <th>itineraries_with_conflicting_prices</th>
+      <th>itineraries_with_redundant_identical_rows</th>
+      <th>itineraries_observed_across_multiple_booking_windows</th>
+      <th>max_distinct_days_left_for_one_itinerary</th>
+      <th>median_distinct_days_left_for_repeated_itineraries</th>
+      <th>itinerary_key_used</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>305</td>
+      <td>0</td>
+      <td>14028</td>
+      <td>49</td>
+      <td>14.0</td>
+      <td>[flight, source_city, destination_city, class, departure_time, arrival_time, duration]</td>
+    </tr>
+  </tbody>
+</table>
+<h2>6. Outliers</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>records_affected</th>
+      <th>pct_affected</th>
+      <th>severity</th>
+      <th>recommended_treatment</th>
+      <th>detected_issue</th>
+      <th>issue_id</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>price</td>
+      <td>123</td>
+      <td>0.041</td>
+      <td>medium</td>
+      <td>classify, do not delete; see outliers_by_*.csv</td>
+      <td>fare outliers (IQR)</td>
+      <td>IQ-003</td>
+    </tr>
+    <tr>
+      <td>price</td>
+      <td>0</td>
+      <td>0.000</td>
+      <td>low</td>
+      <td>flag for review; plausibility policy in config/pipeline.yaml</td>
+      <td>fare outside plausibility bounds</td>
+      <td>IQ-004</td>
+    </tr>
+  </tbody>
+</table>
+<h2>7. Validation rules</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>rule_id</th>
+      <th>rule</th>
+      <th>status</th>
+      <th>rows_affected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>VR-001</td>
+      <td>required_columns_exist</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-002</td>
+      <td>fare_must_be_positive</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-003</td>
+      <td>source_differs_from_destination</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-004</td>
+      <td>days_left_non_negative</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-005</td>
+      <td>duration_positive_and_parsed</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-006</td>
+      <td>time_slots_in_vocabulary</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-007</td>
+      <td>cabin_in_controlled_vocabulary</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-008</td>
+      <td>airline_is_recognised</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-009</td>
+      <td>fare_within_plausibility_bounds</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>VR-010</td>
+      <td>row_id_unique</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2>8. Booking-window feasibility</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>days_left</th>
+      <th>n</th>
+      <th>median</th>
+      <th>mean</th>
+      <th>p25</th>
+      <th>p75</th>
+      <th>share_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>1927</td>
+      <td>15163.0</td>
+      <td>21591.87</td>
+      <td>11524.50</td>
+      <td>20681.00</td>
+      <td>0.642</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>4026</td>
+      <td>18017.5</td>
+      <td>30211.30</td>
+      <td>12054.00</td>
+      <td>54306.00</td>
+      <td>1.341</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>4248</td>
+      <td>16333.0</td>
+      <td>28976.08</td>
+      <td>11255.00</td>
+      <td>51376.00</td>
+      <td>1.415</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>5077</td>
+      <td>13054.0</td>
+      <td>25730.91</td>
+      <td>9534.00</td>
+      <td>45883.00</td>
+      <td>1.691</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>5392</td>
+      <td>13054.0</td>
+      <td>26679.77</td>
+      <td>9281.50</td>
+      <td>49157.50</td>
+      <td>1.796</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>5740</td>
+      <td>12417.5</td>
+      <td>24856.49</td>
+      <td>9146.00</td>
+      <td>45618.00</td>
+      <td>1.912</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>5703</td>
+      <td>12990.0</td>
+      <td>25588.37</td>
+      <td>9201.00</td>
+      <td>47362.00</td>
+      <td>1.900</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>5767</td>
+      <td>12658.0</td>
+      <td>24895.88</td>
+      <td>9178.00</td>
+      <td>45883.00</td>
+      <td>1.921</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>5665</td>
+      <td>13947.0</td>
+      <td>25726.25</td>
+      <td>9879.00</td>
+      <td>45883.00</td>
+      <td>1.887</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>5822</td>
+      <td>13303.0</td>
+      <td>25572.82</td>
+      <td>9840.00</td>
+      <td>45257.00</td>
+      <td>1.940</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>6417</td>
+      <td>11520.0</td>
+      <td>22990.66</td>
+      <td>7803.00</td>
+      <td>43910.00</td>
+      <td>2.138</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>6381</td>
+      <td>11346.0</td>
+      <td>22505.80</td>
+      <td>7487.00</td>
+      <td>42312.00</td>
+      <td>2.126</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>6404</td>
+      <td>11323.0</td>
+      <td>22498.89</td>
+      <td>7488.00</td>
+      <td>42237.00</td>
+      <td>2.134</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>6349</td>
+      <td>11389.0</td>
+      <td>22678.00</td>
+      <td>7488.00</td>
+      <td>42457.00</td>
+      <td>2.115</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>6340</td>
+      <td>10560.5</td>
+      <td>21952.54</td>
+      <td>6488.00</td>
+      <td>42521.00</td>
+      <td>2.112</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>6272</td>
+      <td>7205.0</td>
+      <td>20503.55</td>
+      <td>4979.00</td>
+      <td>42457.00</td>
+      <td>2.090</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>6419</td>
+      <td>6874.0</td>
+      <td>20386.35</td>
+      <td>4914.50</td>
+      <td>41281.00</td>
+      <td>2.139</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>6602</td>
+      <td>6271.0</td>
+      <td>19987.45</td>
+      <td>4501.00</td>
+      <td>42457.00</td>
+      <td>2.200</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>6537</td>
+      <td>6170.0</td>
+      <td>19507.68</td>
+      <td>4491.00</td>
+      <td>41113.00</td>
+      <td>2.178</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>6502</td>
+      <td>6132.0</td>
+      <td>19699.98</td>
+      <td>4436.75</td>
+      <td>41281.00</td>
+      <td>2.166</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>6479</td>
+      <td>6111.0</td>
+      <td>19430.49</td>
+      <td>4417.00</td>
+      <td>41275.00</td>
+      <td>2.159</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>6494</td>
+      <td>6188.5</td>
+      <td>19590.67</td>
+      <td>4491.00</td>
+      <td>41314.00</td>
+      <td>2.164</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>6401</td>
+      <td>6450.0</td>
+      <td>19840.91</td>
+      <td>4612.00</td>
+      <td>41314.00</td>
+      <td>2.133</td>
+    </tr>
+    <tr>
+      <td>24</td>
+      <td>6542</td>
+      <td>6332.5</td>
+      <td>19803.91</td>
+      <td>4566.00</td>
+      <td>41281.00</td>
+      <td>2.180</td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>6633</td>
+      <td>6055.0</td>
+      <td>19571.64</td>
+      <td>4363.00</td>
+      <td>42312.00</td>
+      <td>2.210</td>
+    </tr>
+    <tr>
+      <td>26</td>
+      <td>6573</td>
+      <td>5955.0</td>
+      <td>19238.29</td>
+      <td>4297.00</td>
+      <td>41269.00</td>
+      <td>2.190</td>
+    </tr>
+    <tr>
+      <td>27</td>
+      <td>6360</td>
+      <td>6065.5</td>
+      <td>19950.87</td>
+      <td>4348.00</td>
+      <td>42768.00</td>
+      <td>2.119</td>
+    </tr>
+    <tr>
+      <td>28</td>
+      <td>6522</td>
+      <td>6032.0</td>
+      <td>19534.99</td>
+      <td>4363.00</td>
+      <td>41314.00</td>
+      <td>2.173</td>
+    </tr>
+    <tr>
+      <td>29</td>
+      <td>6397</td>
+      <td>6158.0</td>
+      <td>19744.65</td>
+      <td>4421.00</td>
+      <td>42521.00</td>
+      <td>2.131</td>
+    </tr>
+    <tr>
+      <td>30</td>
+      <td>6501</td>
+      <td>6275.0</td>
+      <td>19567.58</td>
+      <td>4452.00</td>
+      <td>41281.00</td>
+      <td>2.166</td>
+    </tr>
+    <tr>
+      <td>31</td>
+      <td>6534</td>
+      <td>6067.0</td>
+      <td>19392.71</td>
+      <td>4229.00</td>
+      <td>41281.00</td>
+      <td>2.177</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>6585</td>
+      <td>5949.0</td>
+      <td>19258.14</td>
+      <td>4071.00</td>
+      <td>41325.00</td>
+      <td>2.194</td>
+    </tr>
+    <tr>
+      <td>33</td>
+      <td>6532</td>
+      <td>5960.0</td>
+      <td>19306.27</td>
+      <td>4028.00</td>
+      <td>41314.00</td>
+      <td>2.176</td>
+    </tr>
+    <tr>
+      <td>34</td>
+      <td>6412</td>
+      <td>6082.0</td>
+      <td>19562.01</td>
+      <td>4169.00</td>
+      <td>42457.00</td>
+      <td>2.136</td>
+    </tr>
+    <tr>
+      <td>35</td>
+      <td>6291</td>
+      <td>6158.0</td>
+      <td>19255.65</td>
+      <td>4415.00</td>
+      <td>41269.00</td>
+      <td>2.096</td>
+    </tr>
+    <tr>
+      <td>36</td>
+      <td>6490</td>
+      <td>6109.0</td>
+      <td>19517.69</td>
+      <td>4361.25</td>
+      <td>42448.75</td>
+      <td>2.162</td>
+    </tr>
+    <tr>
+      <td>37</td>
+      <td>6476</td>
+      <td>6171.0</td>
+      <td>19506.31</td>
+      <td>4395.50</td>
+      <td>41281.00</td>
+      <td>2.158</td>
+    </tr>
+    <tr>
+      <td>38</td>
+      <td>6512</td>
+      <td>6389.0</td>
+      <td>19734.91</td>
+      <td>4670.00</td>
+      <td>41272.00</td>
+      <td>2.170</td>
+    </tr>
+    <tr>
+      <td>39</td>
+      <td>6593</td>
+      <td>5960.0</td>
+      <td>19262.10</td>
+      <td>4111.00</td>
+      <td>41314.00</td>
+      <td>2.197</td>
+    </tr>
+    <tr>
+      <td>40</td>
+      <td>6531</td>
+      <td>5894.0</td>
+      <td>19144.97</td>
+      <td>4007.00</td>
+      <td>41281.00</td>
+      <td>2.176</td>
+    </tr>
+    <tr>
+      <td>41</td>
+      <td>6525</td>
+      <td>5937.0</td>
+      <td>19347.44</td>
+      <td>4020.00</td>
+      <td>41314.00</td>
+      <td>2.174</td>
+    </tr>
+    <tr>
+      <td>42</td>
+      <td>6497</td>
+      <td>5934.0</td>
+      <td>19154.26</td>
+      <td>4036.00</td>
+      <td>41314.00</td>
+      <td>2.165</td>
+    </tr>
+    <tr>
+      <td>43</td>
+      <td>6472</td>
+      <td>5949.0</td>
+      <td>19340.53</td>
+      <td>4079.00</td>
+      <td>42457.00</td>
+      <td>2.156</td>
+    </tr>
+    <tr>
+      <td>44</td>
+      <td>6436</td>
+      <td>5978.0</td>
+      <td>19049.08</td>
+      <td>4093.00</td>
+      <td>41113.00</td>
+      <td>2.144</td>
+    </tr>
+    <tr>
+      <td>45</td>
+      <td>6314</td>
+      <td>6006.0</td>
+      <td>19199.88</td>
+      <td>4111.00</td>
+      <td>41064.00</td>
+      <td>2.104</td>
+    </tr>
+    <tr>
+      <td>46</td>
+      <td>6160</td>
+      <td>5949.0</td>
+      <td>19305.35</td>
+      <td>3999.00</td>
+      <td>41269.00</td>
+      <td>2.052</td>
+    </tr>
+    <tr>
+      <td>47</td>
+      <td>6069</td>
+      <td>5806.0</td>
+      <td>18553.27</td>
+      <td>3971.00</td>
+      <td>39321.00</td>
+      <td>2.022</td>
+    </tr>
+    <tr>
+      <td>48</td>
+      <td>6078</td>
+      <td>5910.0</td>
+      <td>18998.13</td>
+      <td>3998.00</td>
+      <td>40593.00</td>
+      <td>2.025</td>
+    </tr>
+    <tr>
+      <td>49</td>
+      <td>6154</td>
+      <td>5949.0</td>
+      <td>18992.97</td>
+      <td>4000.00</td>
+      <td>41113.00</td>
+      <td>2.050</td>
+    </tr>
+  </tbody>
+</table>
+<h2>9. Split & leakage audit</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>check</th>
+      <th>status</th>
+      <th>severity</th>
+      <th>result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>group_disjointness</td>
+      <td>PASS</td>
+      <td>critical</td>
+      <td>{'train_validation': 0, 'train_test': 0, 'validation_test': 0}</td>
+    </tr>
+    <tr>
+      <td>target_and_forbidden_features</td>
+      <td>PASS</td>
+      <td>critical</td>
+      <td>{'forbidden_in_allowlist': [], 'target_in_allowlist': False}</td>
+    </tr>
+    <tr>
+      <td>duplicate_feature_vectors_across_splits</td>
+      <td>PASS</td>
+      <td>medium</td>
+      <td>{'duplicate_vectors_spanning_splits': 0, 'note': 'these are distinct rows (different row_id) with identical model inputs; expected in a market where the same service is observed at several booking windows at the same price'}</td>
+    </tr>
+    <tr>
+      <td>route_coverage</td>
+      <td>INFO</td>
+      <td>info</td>
+      <td>{'routes_in_all_three': 30, 'routes_train_only': 0, 'routes_absent_from_train': 0}</td>
+    </tr>
+    <tr>
+      <td>temporal_ordering</td>
+      <td>WARN</td>
+      <td>high</td>
+      <td>{'date_column_present': False, 'statement': 'not applicable: the corpus has no travel-date column, so no temporal ordering exists to enforce; this is recorded as a limitation, not a pass'}</td>
+    </tr>
+    <tr>
+      <td>preprocessing_fitted_on_full_data</td>
+      <td>PASS</td>
+      <td>critical</td>
+      <td>{'fitted_columns_found': []}</td>
+    </tr>
+    <tr>
+      <td>distribution_shift</td>
+      <td>PASS</td>
+      <td>medium</td>
+      <td>{'train_vs_validation': {'price_ks': {'statistic': 0.0277, 'p_value': 4.375e-25}, 'days_left_ks': {'statistic': 0.0042, 'p_value': 0.5299}, 'median_price_delta_pct': np.float64(3.304), 'class_share_delta_pp': np.float64(-0.893)}, 'train_vs_test': {'price_ks': {'statistic': 0.0436, 'p_value': 1.368e-</td>
+    </tr>
+  </tbody>
+</table>
+<h2>10. Figures</h2>
+<h3>Fare Distribution</h3><img src="../figures/a_fare_distribution.png" alt="Fare Distribution">
+<h3>Fare By Class Hist</h3><img src="../figures/b_fare_log_by_class.png" alt="Fare By Class Hist">
+<h3>Fare By Airline</h3><img src="../figures/c_fare_by_airline.png" alt="Fare By Airline">
+<h3>Days Left Vs Fare</h3><img src="../figures/d_days_left_vs_fare.png" alt="Days Left Vs Fare">
+<h3>Days Left Distribution</h3><img src="../figures/e_days_left_coverage.png" alt="Days Left Distribution">
+<h3>Duration Vs Fare</h3><img src="../figures/f_duration_vs_fare.png" alt="Duration Vs Fare">
+<h3>Stops Vs Fare</h3><img src="../figures/g_stops_vs_fare.png" alt="Stops Vs Fare">
+<h3>Correlation Heatmap</h3><img src="../figures/h_correlation_heatmap.png" alt="Correlation Heatmap">
+<h3>Route Comparison</h3><img src="../figures/i_route_comparison.png" alt="Route Comparison">
+<h3>Split Distribution</h3><img src="../figures/j_split_distribution.png" alt="Split Distribution">
+</body></html>

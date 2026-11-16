@@ -1,0 +1,65 @@
+{
+  "method": "permutation importance (neg_mean_absolute_error), test sample",
+  "n_repeats": 5,
+  "sample_rows": 6000,
+  "top_features": [
+    {
+      "feature": "class",
+      "perm_importance_mae_increase": 15490.146064565974,
+      "perm_share_pct": 77.32
+    },
+    {
+      "feature": "days_left",
+      "perm_importance_mae_increase": 1199.797936029448,
+      "perm_share_pct": 5.99
+    },
+    {
+      "feature": "airline",
+      "perm_importance_mae_increase": 787.2555461305781,
+      "perm_share_pct": 3.93
+    },
+    {
+      "feature": "duration_minutes",
+      "perm_importance_mae_increase": 619.036858040048,
+      "perm_share_pct": 3.09
+    },
+    {
+      "feature": "is_low_cost",
+      "perm_importance_mae_increase": 414.242478927553,
+      "perm_share_pct": 2.07
+    },
+    {
+      "feature": "source_city",
+      "perm_importance_mae_increase": 289.7839290433297,
+      "perm_share_pct": 1.45
+    },
+    {
+      "feature": "total_stops",
+      "perm_importance_mae_increase": 286.1830087040486,
+      "perm_share_pct": 1.43
+    },
+    {
+      "feature": "route_id",
+      "perm_importance_mae_increase": 273.66677819326804,
+      "perm_share_pct": 1.37
+    },
+    {
+      "feature": "duration_per_stop",
+      "perm_importance_mae_increase": 224.1315745267174,
+      "perm_share_pct": 1.12
+    },
+    {
+      "feature": "destination_city",
+      "perm_importance_mae_increase": 193.70383029925952,
+      "perm_share_pct": 0.97
+    }
+  ],
+  "near_zero_features": [
+    "is_metro_pair",
+    "is_red_eye",
+    "departure_slot_ordinal",
+    "is_early_departure",
+    "departure_hour_proxy"
+  ],
+  "caveat": "importance describes this model's use of inputs; it is not causal evidence, and correlated features share credit arbitrarily"
+}

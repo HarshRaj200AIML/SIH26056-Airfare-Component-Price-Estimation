@@ -1,0 +1,305 @@
+{
+  "generated_at": "2026-11-15T19:59:46Z",
+  "targets": {
+    "MAIN": "http://127.0.0.1:8010",
+    "RATE": "http://127.0.0.1:8011",
+    "AUTH": "http://127.0.0.1:8012",
+    "NODB": "http://127.0.0.1:8013",
+    "NOMODEL": "http://127.0.0.1:8014"
+  },
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0,
+    "errors": 0
+  },
+  "results": [
+    {
+      "group": "health",
+      "name": "GET / returns service banner",
+      "status": "passed",
+      "detail": "SIH26056 Airfare Price Estimation API v1.0.0 (development)",
+      "duration_ms": 5.1
+    },
+    {
+      "group": "health",
+      "name": "GET /health reports loaded model + PostgreSQL",
+      "status": "passed",
+      "detail": "status=ok dialect=postgresql load=1.805s",
+      "duration_ms": 3.01
+    },
+    {
+      "group": "health",
+      "name": "GET /ready is ready on a healthy instance",
+      "status": "passed",
+      "detail": "Service is ready to serve predictions.",
+      "duration_ms": 3.06
+    },
+    {
+      "group": "health",
+      "name": "OpenAPI documents every implemented path",
+      "status": "passed",
+      "detail": "12 paths, 23 schemas, openapi 3.1.0",
+      "duration_ms": 78.61
+    },
+    {
+      "group": "health",
+      "name": "Interactive docs served",
+      "status": "passed",
+      "detail": "swagger + redoc served",
+      "duration_ms": 2.92
+    },
+    {
+      "group": "catalog",
+      "name": "GET /airlines lists the six trained carriers",
+      "status": "passed",
+      "detail": "6 airlines",
+      "duration_ms": 1.68
+    },
+    {
+      "group": "catalog",
+      "name": "GET /routes paginates and filters",
+      "status": "passed",
+      "detail": "30 routes, Delhi filter=5, empty filter handled",
+      "duration_ms": 6.27
+    },
+    {
+      "group": "catalog",
+      "name": "GET /cabins exposes per-cabin conformal widths",
+      "status": "passed",
+      "detail": "Economy \u00b11871.15, Business \u00b19971.65",
+      "duration_ms": 1.49
+    },
+    {
+      "group": "catalog",
+      "name": "GET /stops lists the three categories",
+      "status": "passed",
+      "detail": "3 stop categories",
+      "duration_ms": 1.57
+    },
+    {
+      "group": "catalog",
+      "name": "GET /model-info matches model artefacts and leaks nothing",
+      "status": "passed",
+      "detail": "Random Forest phase3-v1.0.0, MAE 2613.2787, R2 0.953121",
+      "duration_ms": 2.09
+    },
+    {
+      "group": "predict",
+      "name": "POST /predict returns the documented schema and value",
+      "status": "passed",
+      "detail": "fare \u20b93390.58 bounds [1519.43, 5261.73]",
+      "duration_ms": 304.21
+    },
+    {
+      "group": "predict-validation",
+      "name": "unknown airline rejected",
+      "status": "passed",
+      "detail": "airline='Emirates' is not a category the model was trained on",
+      "duration_ms": 4.69
+    },
+    {
+      "group": "predict-validation",
+      "name": "unknown origin rejected",
+      "status": "passed",
+      "detail": "source_city='Atlantis' is not a category the model was trained on",
+      "duration_ms": 2.86
+    },
+    {
+      "group": "predict-validation",
+      "name": "unknown destination rejected",
+      "status": "passed",
+      "detail": "destination_city='Paris' is not a category the model was trained on",
+      "duration_ms": 2.87
+    },
+    {
+      "group": "predict-validation",
+      "name": "invalid cabin rejected",
+      "status": "passed",
+      "detail": "cabin='First' is not a category the model was trained on",
+      "duration_ms": 2.35
+    },
+    {
+      "group": "predict-validation",
+      "name": "invalid stop category rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.36
+    },
+    {
+      "group": "predict-validation",
+      "name": "identical origin/destination rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.58
+    },
+    {
+      "group": "predict-validation",
+      "name": "missing required field rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.1
+    },
+    {
+      "group": "predict-validation",
+      "name": "null duration rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.28
+    },
+    {
+      "group": "predict-validation",
+      "name": "negative days_left rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.22
+    },
+    {
+      "group": "predict-validation",
+      "name": "days_left beyond model support rejected",
+      "status": "passed",
+      "detail": "days_left=60 is outside the trained booking window (1\u201349 days)",
+      "duration_ms": 2.45
+    },
+    {
+      "group": "predict-validation",
+      "name": "days_left beyond schema rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.16
+    },
+    {
+      "group": "predict-validation",
+      "name": "zero duration rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.24
+    },
+    {
+      "group": "predict-validation",
+      "name": "wrong type for duration rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.51
+    },
+    {
+      "group": "predict-validation",
+      "name": "unknown extra field rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.54
+    },
+    {
+      "group": "predict-validation",
+      "name": "malformed JSON body rejected",
+      "status": "passed",
+      "detail": "The request payload failed schema validation.",
+      "duration_ms": 2.36
+    },
+    {
+      "group": "predict-validation",
+      "name": "wrong content type rejected",
+      "status": "passed",
+      "detail": "HTTP 422",
+      "duration_ms": 2.69
+    },
+    {
+      "group": "predict-validation",
+      "name": "oversized body rejected with 413",
+      "status": "passed",
+      "detail": "rejected 40162 bytes against a 32768-byte cap",
+      "duration_ms": 1.74
+    },
+    {
+      "group": "predict-validation",
+      "name": "error responses disclose nothing internal",
+      "status": "passed",
+      "detail": "no traceback, SQL, DSN or filesystem paths in the error body",
+      "duration_ms": 2.16
+    },
+    {
+      "group": "predict",
+      "name": "caller-supplied X-Request-ID is propagated",
+      "status": "passed",
+      "detail": "echoed phase6-trace-0001",
+      "duration_ms": 33.5
+    },
+    {
+      "group": "explain",
+      "name": "POST /predict/explain is additive within \u20b90.05",
+      "status": "passed",
+      "detail": "baseline 21047.50 + 944.20 -18601.12 = 3390.58 vs 3390.58",
+      "duration_ms": 611.62
+    },
+    {
+      "group": "explain",
+      "name": "explain validates top_k and payload",
+      "status": "passed",
+      "detail": "top_k bounds and payload validation both enforced",
+      "duration_ms": 5.95
+    },
+    {
+      "group": "history",
+      "name": "GET /predictions paginates newest-first",
+      "status": "passed",
+      "detail": "total=2091 limit=2 offset=0",
+      "duration_ms": 11.22
+    },
+    {
+      "group": "history",
+      "name": "history bounds enforced",
+      "status": "passed",
+      "detail": "limit 0/201 and offset -1 rejected; far offset returns an empty page",
+      "duration_ms": 8.11
+    },
+    {
+      "group": "history",
+      "name": "history detail, 404 and invalid id",
+      "status": "passed",
+      "detail": "record 2092 readable, unknown id 404, non-integer id 422",
+      "duration_ms": 10.83
+    },
+    {
+      "group": "auth",
+      "name": "API key enforced on history only",
+      "status": "passed",
+      "detail": "missing/wrong key 401, correct key 200, catalogs stay public",
+      "duration_ms": 24.13
+    },
+    {
+      "group": "rate-limit",
+      "name": "sliding-window limiter returns 429 with Retry-After",
+      "status": "passed",
+      "detail": "3 allowed then 429 (Retry-After 59s); /health unaffected",
+      "duration_ms": 128.14
+    },
+    {
+      "group": "degraded",
+      "name": "database unavailable is survivable and reported",
+      "status": "passed",
+      "detail": "health degraded/200, ready 503, prediction still 200 with persisted=false, history 503",
+      "duration_ms": 71.55
+    },
+    {
+      "group": "degraded",
+      "name": "model unavailable is reported, not crashed",
+      "status": "passed",
+      "detail": "health 200 degraded, ready 503, predict/catalog/model-info 503 MODEL_UNAVAILABLE",
+      "duration_ms": 19.02
+    },
+    {
+      "group": "cors",
+      "name": "CORS allowlist behaves",
+      "status": "passed",
+      "detail": "allowed origin echoed, foreign origin omitted, preflight 200",
+      "duration_ms": 5.39
+    },
+    {
+      "group": "concurrency",
+      "name": "20 concurrent predictions persist with unique ids",
+      "status": "passed",
+      "detail": "20/20 succeeded, 20 rows persisted on PostgreSQL",
+      "duration_ms": 772.5
+    }
+  ]
+}

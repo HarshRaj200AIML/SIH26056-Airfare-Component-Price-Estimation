@@ -1,0 +1,28 @@
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+extend-exclude = '''
+/(\.venv|data|models|reports|notebooks)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "RUF"]
+ignore = [
+    "E501",   # long strings in docstrings/URLs
+    "RUF001", # ambiguous unicode in prose (₹, –) is intentional
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*" = ["B011"]  # assert False is fine in test helpers
+"backend/alembic/env.py" = ["E402"]  # sys.path setup must precede imports
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "backend/tests"]
+filterwarnings = ["ignore::DeprecationWarning:starlette.*"]

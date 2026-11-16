@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "tabOrder": [
+      "a :: Skip to content :: outline=solid/2px shadow=false",
+      "a :: Overview :: outline=solid/2px shadow=false",
+      "a :: Predict fare :: outline=solid/2px shadow=false",
+      "a :: Results :: outline=solid/2px shadow=false",
+      "a :: Explainable AI :: outline=solid/2px shadow=false",
+      "a :: History :: outline=solid/2px shadow=false",
+      "a :: About the model :: outline=solid/2px shadow=false",
+      "a :: API status :: outline=solid/2px shadow=false"
+    ],
+    "everyStopHasFocusIndicator": true,
+    "lang": "en",
+    "skipLink": false,
+    "h1PerRoute": {
+      "/": 0,
+      "/predict": 0,
+      "/results": 1,
+      "/explain": 1,
+      "/history": 1,
+      "/model": 0,
+      "/status": 0
+    },
+    "titles": {
+      "/": "Airfare Intelligence — SIH26056",
+      "/predict": "Airfare Intelligence — SIH26056",
+      "/results": "Airfare Intelligence — SIH26056",
+      "/explain": "Airfare Intelligence — SIH26056",
+      "/history": "Airfare Intelligence — SIH26056",
+      "/model": "Airfare Intelligence — SIH26056",
+      "/status": "Airfare Intelligence — SIH26056"
+    },
+    "chartHasAccessibleName": {
+      "role": null,
+      "label": null,
+      "title": false
+    },
+    "tableHasCaption": 1,
+    "dialogOpenedByEnter": true,
+    "dialogIsModal": true,
+    "dialogClosedByEscape": false
+  }
+}
