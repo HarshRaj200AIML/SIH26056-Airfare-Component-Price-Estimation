@@ -2,6 +2,11 @@
 .env
 .env.local
 .env.*.local
+# Deployment env files are created on the host, never committed.
+.env.production
+.env.staging
+deploy/.env.production
+deploy/.env.staging
 *.pem
 *.key
 

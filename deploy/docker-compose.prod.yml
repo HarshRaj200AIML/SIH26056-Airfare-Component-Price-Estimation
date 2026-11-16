@@ -1,0 +1,83 @@
+# Production stack (single Docker host, TLS at the edge).
+#
+#   cp deploy/.env.production.example /srv/sih26056/.env.production && edit it
+#   docker compose -f deploy/docker-compose.prod.yml --env-file /srv/sih26056/.env.production up -d
+#
+# PostgreSQL is NOT defined here on purpose: production uses a managed/external database reached
+# through DATABASE_URL (TLS, provider backups), while `backend/docker-compose.yml` remains the
+# local developer stack. Nothing in this file contains a credential.
+name: sih26056-prod
+
+services:
+  api:
+    image: ${API_IMAGE:?set API_IMAGE to the released backend image, e.g. ghcr.io/owner/repo-api:v1.0.0}
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      ENVIRONMENT: production
+      LOG_JSON: "true"
+      PERSISTENCE_ENABLED: "true"
+      # Compose default overrides only; every secret comes from .env.production.
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  web:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    expose:
+      - "80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_started
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN to the hostname that resolves to this server}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+volumes:
+  caddy_data:
+  caddy_config:

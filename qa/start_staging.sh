@@ -48,7 +48,9 @@ stop_pidfile() {
 # The recorded PID can be a wrapper (setsid/npx), so also free the listening port by owner.
 free_port() {
   local port="$1" pid
-  pid="$(ss -ltnp 2>/dev/null | grep ":${port} " | grep -oP 'pid=\K[0-9]+' | head -1)"
+  # `|| true`: with `set -o pipefail` an empty port (the normal case on a fresh host) makes grep exit
+  # 1, which used to abort the whole script before anything started.
+  pid="$(ss -ltnp 2>/dev/null | grep ":${port} " | grep -oP 'pid=\K[0-9]+' | head -1 || true)"
   if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
     kill -KILL "$pid" 2>/dev/null || true
     sleep 1

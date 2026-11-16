@@ -1,0 +1,31 @@
+# Edge TLS + security headers. Caddy obtains and renews a Let's Encrypt certificate automatically
+# once ${APP_DOMAIN} resolves to this host and ports 80/443 are reachable.
+#
+# HSTS is intentionally enabled only for the verified HTTPS host below; if the certificate cannot be
+# issued the site does not come up, so a visitor never receives HSTS over plain HTTP.
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		# The app is fully same-origin: Vite emits hashed script/asset URLs and Tailwind is compiled
+		# into a stylesheet, so 'unsafe-inline' is only needed for style attributes.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	# The SPA and its /api proxy both live behind the nginx `web` service.
+	reverse_proxy web:80 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
