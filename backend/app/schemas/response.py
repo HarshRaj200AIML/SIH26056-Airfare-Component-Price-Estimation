@@ -69,6 +69,16 @@ class ExplanationResponse(BaseModel):
     model: ModelRef
     baseline_fare: float = Field(description="Model output before this row's feature effects.")
     contributions: list[FeatureContribution]
+    other_contributions_inr: float = Field(
+        default=0.0,
+        description=(
+            "Combined rupee effect of the features omitted by top_k. baseline_fare + "
+            "sum(contributions) + other_contributions_inr equals the point estimate."
+        ),
+    )
+    contributions_omitted: int = Field(
+        default=0, description="How many source features top_k left out of the response."
+    )
     positive_total_inr: float = Field(description="Sum of fare-increasing contributions.")
     negative_total_inr: float = Field(description="Sum of fare-decreasing contributions.")
     methodology: str = Field(description="How the attributions were computed.")

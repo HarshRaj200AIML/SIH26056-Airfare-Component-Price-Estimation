@@ -24,8 +24,10 @@ log = get_logger("explain")
 
 METHODOLOGY = (
     "SHAP TreeExplainer on the selected tree model, evaluated on this exact encoded row. "
-    "Contributions are additive in rupees: baseline + sum(contributions) equals the point estimate. "
-    "Encoded one-hot levels are aggregated back to their source input."
+    "Contributions are additive in rupees: baseline + sum(contributions) + other_contributions_inr "
+    "equals the point estimate. `other_contributions_inr` aggregates the features that top_k left out, "
+    "so the visible list always reconciles. Encoded one-hot levels are aggregated back to their source "
+    "input."
 )
 CAVEAT = (
     "Feature contributions explain how this model reached its estimate. They are not causal "
@@ -131,6 +133,11 @@ class ExplanationService:
 
         total_abs = sum(abs(v) for v in aggregated.values()) or 1.0
         ordered = sorted(aggregated.items(), key=lambda item: abs(item[1]), reverse=True)
+        # top_k trims the list for display. Without the remainder, a caller that adds up the returned
+        # contributions would not reproduce the estimate (8 of 12 features for a Business fare leaves
+        # a ~Rs 1,000 gap). The remainder is reported explicitly so additivity holds for the API
+        # response itself, not only for the full set.
+        omitted = ordered[top_k:]
         contributions = [
             {
                 "feature": feature,
@@ -149,6 +156,8 @@ class ExplanationService:
             "baseline_fare": round(baseline, 2),
             "point_estimate": round(point_estimate, 2),
             "contributions": contributions,
+            "other_contributions_inr": round(sum(value for _, value in omitted), 2),
+            "contributions_omitted": len(omitted),
             "positive_total_inr": round(positive, 2),
             "negative_total_inr": round(negative, 2),
             "methodology": METHODOLOGY,

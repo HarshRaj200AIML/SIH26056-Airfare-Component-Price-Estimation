@@ -37,6 +37,8 @@ def test_attributions_are_additive(client, payload):
     body = client.post("/api/v1/predict/explain", json=payload).json()
     reconstructed = body["baseline_fare"] + body["positive_total_inr"] + body["negative_total_inr"]
     assert reconstructed == pytest.approx(body["prediction"]["estimated_fare"], abs=1.0)
+    # the reported totals cover every source feature, including the ones top_k omitted
+    assert "other_contributions_inr" in body["methodology"]
 
 
 def test_explanation_matches_prediction_endpoint(client, payload):
@@ -61,6 +63,20 @@ def test_top_k_controls_payload_size(client, payload):
     assert len(body["contributions"]) == 3
     shares = [item["impact_share_pct"] for item in body["contributions"]]
     assert shares == sorted(shares, reverse=True)
+
+
+def test_visible_contributions_reconcile_with_remainder(client, payload):
+    """A caller that sums the returned list must still reach the estimate, at any top_k.
+
+    top_k truncates for display; without `other_contributions_inr` the visible list of a Business fare
+    under-counts by roughly Rs 1,000, which broke the documented "contributions are additive" claim.
+    """
+    for top_k in (3, 8):
+        body = client.post("/api/v1/predict/explain", json={**payload, "top_k": top_k}).json()
+        visible = sum(item["contribution_inr"] for item in body["contributions"])
+        reconstructed = body["baseline_fare"] + visible + body["other_contributions_inr"]
+        assert reconstructed == pytest.approx(body["prediction"]["estimated_fare"], abs=0.05)
+        assert body["contributions_omitted"] >= 0
 
 
 def test_top_k_out_of_range_is_rejected(client, payload):

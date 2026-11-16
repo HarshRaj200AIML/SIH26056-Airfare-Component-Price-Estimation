@@ -169,6 +169,8 @@ class PredictionService:
             model=self._model_ref(),
             baseline_fare=float(result["baseline_fare"]),
             contributions=contributions,
+            other_contributions_inr=float(result.get("other_contributions_inr", 0.0)),
+            contributions_omitted=int(result.get("contributions_omitted", 0)),
             positive_total_inr=float(result["positive_total_inr"]),
             negative_total_inr=float(result["negative_total_inr"]),
             methodology=result["methodology"],
