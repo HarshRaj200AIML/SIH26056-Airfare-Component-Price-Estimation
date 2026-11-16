@@ -9,6 +9,7 @@ three accepted shapes.
 from __future__ import annotations
 
 import pytest
+from pydantic import ValidationError
 
 from backend.app.core.config import Settings
 
@@ -29,6 +30,32 @@ def test_empty_origins_string_means_deny_all(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("CORS_ORIGINS", "")
     settings = Settings()
     assert settings.cors_origins == []
+
+
+def test_production_refuses_to_start_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A deployment that forgets API_KEY must fail loudly, not publish stored predictions."""
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.delenv("API_KEY", raising=False)
+    with pytest.raises(ValidationError) as excinfo:
+        Settings()
+    message = str(excinfo.value)
+    assert "API_KEY is required" in message
+    assert "history" in message
+
+
+def test_production_refuses_blank_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.setenv("API_KEY", "   ")
+    with pytest.raises(ValidationError):
+        Settings()
+
+
+def test_development_starts_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ENVIRONMENT", "development")
+    monkeypatch.delenv("API_KEY", raising=False)
+    settings = Settings()
+    assert settings.api_key is None
+    assert not settings.is_production
 
 
 def test_production_flags_are_read_from_env(monkeypatch: pytest.MonkeyPatch) -> None:

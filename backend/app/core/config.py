@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 # backend/app/core/config.py -> repo root
@@ -22,6 +22,9 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
+        # Pydantic echoes the invalid input in validation errors, and this object holds DATABASE_URL
+        # with its password. Startup tracebacks go to the platform log stream, so keep values out.
+        hide_input_in_errors=True,
     )
 
     # --- application -------------------------------------------------------
@@ -81,6 +84,24 @@ class Settings(BaseSettings):
                 return json.loads(text)
             return [origin.strip() for origin in text.split(",") if origin.strip()]
         return value
+
+    @model_validator(mode="after")
+    def _require_api_key_in_production(self) -> Settings:
+        """Refuse to start in production without the history API key.
+
+        ``require_api_key`` opens the history endpoints when no key is configured, which is fine for
+        local demos but silently publishes stored predictions on a public host. docker-compose
+        defaults API_KEY to empty, so a forgotten secret would have produced an exposed deployment
+        instead of a failed boot. Fail fast with a message an operator can act on (never echoing the
+        value).
+        """
+        if self.is_production and not (self.api_key or "").strip():
+            raise ValueError(
+                "API_KEY is required when ENVIRONMENT=production: without it the prediction history "
+                "endpoints are publicly readable. Set API_KEY to a long random value "
+                "(e.g. `openssl rand -hex 32`) in the deployment environment."
+            )
+        return self
 
     @field_validator("log_level")
     @classmethod
