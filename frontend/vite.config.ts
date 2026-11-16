@@ -4,19 +4,33 @@ import { defineConfig } from 'vitest/config'
 
 const API_TARGET = process.env.VITE_API_PROXY_TARGET ?? 'http://127.0.0.1:8000'
 
+// Same-origin proxy used by both the dev server and `vite preview`, so a build with an empty
+// VITE_API_BASE_URL can be exercised exactly as it would run behind a reverse proxy.
+const proxy = {
+  '/api': { target: API_TARGET, changeOrigin: true },
+  '/health': { target: API_TARGET, changeOrigin: true },
+  '/ready': { target: API_TARGET, changeOrigin: true },
+  '/openapi.json': { target: API_TARGET, changeOrigin: true },
+}
+
+const allowedHosts = process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS?.split(',')
+  .map((host) => host.trim())
+  .filter(Boolean)
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     host: '0.0.0.0',
     port: 5173,
-    // The dev server proxies the backend so the app can call same-origin paths in every
-    // environment. A deployed build points VITE_API_BASE_URL at the real API instead.
-    proxy: {
-      '/api': { target: API_TARGET, changeOrigin: true },
-      '/health': { target: API_TARGET, changeOrigin: true },
-      '/ready': { target: API_TARGET, changeOrigin: true },
-      '/openapi.json': { target: API_TARGET, changeOrigin: true },
-    },
+    proxy,
+    ...(allowedHosts?.length ? { allowedHosts } : {}),
+  },
+  // Production-build preview (staging parity): SPA fallback + the same proxy, no dev transform.
+  preview: {
+    host: '0.0.0.0',
+    port: 4173,
+    proxy,
+    ...(allowedHosts?.length ? { allowedHosts } : {}),
   },
   test: {
     environment: 'jsdom',
