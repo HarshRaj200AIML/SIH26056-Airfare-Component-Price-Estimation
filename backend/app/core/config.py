@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 # backend/app/core/config.py -> repo root
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -45,7 +46,10 @@ class Settings(BaseSettings):
     db_connect_timeout: int = 5
 
     # --- security ----------------------------------------------------------
-    cors_origins: list[str] = Field(
+    # NoDecode stops pydantic-settings from JSON-decoding the raw env value first: the deployments
+    # pass a comma-separated list (docker-compose default), which would otherwise raise SettingsError
+    # before the validator below ever runs and crash the container at import time.
+    cors_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: [
             "http://localhost:3000",
             "http://localhost:5173",
@@ -73,7 +77,8 @@ class Settings(BaseSettings):
             if not text:
                 return []
             if text.startswith("["):
-                return value
+                # NoDecode hands over the raw string, so a JSON list has to be decoded here.
+                return json.loads(text)
             return [origin.strip() for origin in text.split(",") if origin.strip()]
         return value
 
