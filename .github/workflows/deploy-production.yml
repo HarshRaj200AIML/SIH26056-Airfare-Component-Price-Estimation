@@ -1,0 +1,163 @@
+name: Deploy production
+
+# Only release tags reach production, and the `production` environment must be configured with
+# required reviewers so a human approves the rollout. CI must have passed on the tagged commit.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Existing image tag to promote (must have passed CI)"
+        required: true
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}-api
+
+jobs:
+  preflight:
+    name: Preflight checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Model artefact must exist
+        run: |
+          test -f models/phase3/best_model.joblib || {
+            echo "::error::models/phase3/best_model.joblib is missing; provision the Phase 3 artifact."
+            exit 1
+          }
+      - name: Release notes must exist for a tag build
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          test -f docs/phase_7/phase_7_final_report.md || {
+            echo "::error::release documentation is missing"
+            exit 1
+          }
+
+  build:
+    name: Build release image
+    needs: preflight
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ inputs.image_tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.tag }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to production (requires approval)
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production          # configure required reviewers in repository settings
+      url: ${{ vars.PRODUCTION_URL }}
+    steps:
+      - name: Verify deployment target is configured
+        run: |
+          missing=0
+          for name in PRODUCTION_HOST PRODUCTION_SSH_KEY; do
+            if [ -z "${!name}" ]; then echo "::error::secret $name is not configured"; missing=1; fi
+          done
+          test "$missing" = "0" || { echo "Production deployment is not configured for this repository."; exit 1; }
+        env:
+          PRODUCTION_HOST: ${{ secrets.PRODUCTION_HOST }}
+          PRODUCTION_SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
+      - uses: actions/checkout@v4
+      - name: Record the currently deployed image (rollback target)
+        env:
+          PRODUCTION_HOST: ${{ secrets.PRODUCTION_HOST }}
+          PRODUCTION_USER: ${{ secrets.PRODUCTION_USER }}
+          PRODUCTION_SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
+        run: |
+          install -m 600 /dev/null ~/.ssh/id_ed25519
+          printf '%s\n' "$PRODUCTION_SSH_KEY" > ~/.ssh/id_ed25519
+          ssh -o StrictHostKeyChecking=accept-new "${PRODUCTION_USER}@${PRODUCTION_HOST}" \
+            'docker inspect --format "{{.Config.Image}}" sih26056-api 2>/dev/null || echo none' \
+            | tee previous-image.txt
+      - name: Back up the database before migrating
+        env:
+          PRODUCTION_HOST: ${{ secrets.PRODUCTION_HOST }}
+          PRODUCTION_USER: ${{ secrets.PRODUCTION_USER }}
+        run: |
+          ssh -o StrictHostKeyChecking=accept-new "${PRODUCTION_USER}@${PRODUCTION_HOST}" bash -s <<'EOF'
+            set -euo pipefail
+            mkdir -p /srv/sih26056/backups
+            docker compose exec -T db pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB" \
+              > "/srv/sih26056/backups/pre-deploy-$(date -u +%Y%m%dT%H%M%SZ).dump"
+          EOF
+      - name: Deploy and migrate
+        env:
+          PRODUCTION_HOST: ${{ secrets.PRODUCTION_HOST }}
+          PRODUCTION_USER: ${{ secrets.PRODUCTION_USER }}
+          IMAGE_TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          ssh -o StrictHostKeyChecking=accept-new "${PRODUCTION_USER}@${PRODUCTION_HOST}" bash -s <<EOF
+            set -euo pipefail
+            cd /srv/sih26056
+            TAG="${IMAGE_TAG}" docker compose pull api
+            TAG="${IMAGE_TAG}" docker compose run --rm api alembic -c backend/alembic.ini upgrade head
+            TAG="${IMAGE_TAG}" docker compose up -d --no-deps api
+          EOF
+      - name: Verify health, readiness and a real prediction
+        env:
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if curl -fsS "$PRODUCTION_URL/ready" >/dev/null; then break; fi
+            sleep 5
+          done
+          curl -fsS "$PRODUCTION_URL/ready"
+          curl -fsS "$PRODUCTION_URL/health" | grep -q '"status":"ok"'
+          curl -fsS -X POST "$PRODUCTION_URL/api/v1/predict" -H 'Content-Type: application/json' \
+            -d '{"airline":"IndiGo","source_city":"Delhi","destination_city":"Mumbai","duration":2.17,"stops":"zero","days_left":15,"cabin":"Economy"}' \
+            | tee predict.json | grep -q 'estimated_fare'
+          curl -fsS -X POST "$PRODUCTION_URL/api/v1/predict/explain" -H 'Content-Type: application/json' \
+            -d '{"airline":"IndiGo","source_city":"Delhi","destination_city":"Mumbai","duration":2.17,"stops":"zero","days_left":15,"cabin":"Economy"}' \
+            | grep -q 'contributions'
+          echo "production smoke test passed"
+      - name: Roll back on failure
+        if: failure()
+        env:
+          PRODUCTION_HOST: ${{ secrets.PRODUCTION_HOST }}
+          PRODUCTION_USER: ${{ secrets.PRODUCTION_USER }}
+        run: |
+          previous=$(cat previous-image.txt 2>/dev/null || echo none)
+          if [ "$previous" = "none" ]; then
+            echo "::error::no previous image recorded; manual rollback required"
+            exit 1
+          fi
+          ssh -o StrictHostKeyChecking=accept-new "${PRODUCTION_USER}@${PRODUCTION_HOST}" \
+            "cd /srv/sih26056 && IMAGE='${previous}' docker compose up -d --no-deps api"
+          echo "rolled back to ${previous}"

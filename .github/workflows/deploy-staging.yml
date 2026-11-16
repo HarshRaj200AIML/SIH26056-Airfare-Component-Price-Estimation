@@ -1,0 +1,98 @@
+name: Deploy staging
+
+# Deliberately not triggered by pushes. Staging deploys are an explicit decision by a maintainer,
+# because the target host and credentials do not exist in this repository yet.
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag to deploy (defaults to the current commit SHA)"
+        required: false
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}-api
+
+jobs:
+  build:
+    name: Build and push image
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require the model artefact in the build context
+        run: |
+          test -f models/phase3/best_model.joblib || {
+            echo "::error::models/phase3/best_model.joblib is missing. Provision the Phase 3 artifact before deploying."
+            exit 1
+          }
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        run: echo "tag=${{ inputs.image_tag || github.sha }}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Roll out to staging
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging            # protection rules / reviewers live here
+    steps:
+      - name: Fail fast when the staging target is not configured
+        run: |
+          missing=0
+          for name in STAGING_HOST STAGING_SSH_KEY; do
+            if [ -z "${!name}" ]; then echo "::error::secret $name is not configured"; missing=1; fi
+          done
+          test "$missing" = "0" || { echo "Staging deployment is not configured for this repository."; exit 1; }
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+      - name: Deploy over SSH (pull image, run migrations, restart)
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USER }}
+          STAGING_SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ needs.build.outputs.tag }}
+        run: |
+          install -m 600 /dev/null ~/.ssh/id_ed25519
+          printf '%s\n' "$STAGING_SSH_KEY" > ~/.ssh/id_ed25519
+          ssh -o StrictHostKeyChecking=accept-new "${STAGING_USER}@${STAGING_HOST}" bash -s <<EOF
+            set -euo pipefail
+            cd /srv/sih26056
+            docker compose pull api
+            docker compose run --rm api alembic -c backend/alembic.ini upgrade head
+            docker compose up -d api
+          EOF
+      - name: Smoke test the staging deployment
+        env:
+          STAGING_URL: ${{ vars.STAGING_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$STAGING_URL" || { echo "::error::repository variable STAGING_URL is not set"; exit 1; }
+          curl -fsS "$STAGING_URL/ready"
+          curl -fsS "$STAGING_URL/api/v1/model-info" | grep -q '"version"'
+          curl -fsS -X POST "$STAGING_URL/api/v1/predict" -H 'Content-Type: application/json' \
+            -d '{"airline":"IndiGo","source_city":"Delhi","destination_city":"Mumbai","duration":2.17,"stops":"zero","days_left":15,"cabin":"Economy"}' \
+            | grep -q 'estimated_fare'
+          echo "staging smoke test passed"
