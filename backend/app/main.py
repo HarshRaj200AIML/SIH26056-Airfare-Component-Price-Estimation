@@ -15,7 +15,15 @@ from typing import Any
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.api.routes import airlines, health, history, model_info, prediction, routes
+from backend.app.api.routes import (
+    advice,
+    airlines,
+    health,
+    history,
+    model_info,
+    prediction,
+    routes,
+)
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.exceptions import ModelUnavailableError, register_exception_handlers
 from backend.app.core.logging import configure_logging, get_logger
@@ -25,6 +33,7 @@ from backend.app.core.middleware import (
     RequestContextMiddleware,
 )
 from backend.app.database.connection import Database
+from backend.app.services.advice_service import AdviceService
 from backend.app.services.explanation_service import ExplanationService
 from backend.app.services.model_service import ModelService
 from backend.app.services.prediction_service import PredictionService
@@ -47,6 +56,7 @@ error than the rest of the corpus; see `GET /api/v1/model-info`.
 TAGS_METADATA = [
     {"name": "health", "description": "Liveness, health and readiness probes."},
     {"name": "prediction", "description": "Fare estimation and SHAP explanations."},
+    {"name": "advice", "description": "Buy-now vs wait advice from the estimate and its interval."},
     {"name": "catalog", "description": "Supported airlines, routes, cabins and stop categories."},
     {"name": "history", "description": "Paginated prediction history (PostgreSQL)."},
     {"name": "model", "description": "Model card: metrics, features, limitations."},
@@ -85,6 +95,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         app.state.explanation_service = explanation
         app.state.prediction_service = PredictionService(settings, model, database, explanation)
+        app.state.advice_service = AdviceService(settings, model, database)
 
         log.info(
             "startup_complete model_status=%s version_match=%s persistence_enabled=%s",
@@ -119,7 +130,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         RateLimitMiddleware,
         limit_per_minute=settings.rate_limit_per_minute,
-        protected_prefixes=(f"{settings.api_v1_prefix}/predict",),
+        protected_prefixes=(
+            f"{settings.api_v1_prefix}/predict",
+            f"{settings.api_v1_prefix}/advice",
+        ),
     )
     app.add_middleware(RequestContextMiddleware)
     app.add_middleware(
@@ -137,7 +151,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # --- routes -------------------------------------------------------------
     app.include_router(health.router)
     prefix = settings.api_v1_prefix
-    for module in (prediction, airlines, routes, history, model_info):
+    for module in (prediction, advice, airlines, routes, history, model_info):
         app.include_router(module.router, prefix=prefix)
     app.include_router(routes.cabins_router, prefix=prefix)
     app.include_router(routes.stops_router, prefix=prefix)

@@ -1,5 +1,7 @@
 import { ApiError, http, toApiError } from './client'
 import type {
+  AdviceRequestInput,
+  AdviceResponse,
   AirlinesResponse,
   CabinsResponse,
   ExplanationRequestInput,
@@ -50,6 +52,23 @@ function invalidResponse(): ApiError {
     code: 'INVALID_RESPONSE',
     status: 0,
   })
+}
+
+/**
+ * The advisor's whole point is the decision, so an unknown decision string is a broken response, not
+ * a label to render hopefully.
+ */
+function guardAdvice(data: unknown): void {
+  const body = data as { decision?: unknown; reason_code?: unknown }
+  const decisions = ['book', 'wait', 'insufficient_evidence']
+  if (
+    typeof body?.decision !== 'string' ||
+    !decisions.includes(body.decision) ||
+    typeof body.reason_code !== 'string'
+  ) {
+    throw invalidResponse()
+  }
+  guardPrediction(data)
 }
 
 /**
@@ -112,6 +131,12 @@ export const api = {
   predict: async (payload: PredictionRequestInput, options?: RequestOptions) => {
     const data = await post<PredictionResponse>(`${V1}/predict`, payload, options)
     guardPrediction(data)
+    return data
+  },
+
+  advise: async (payload: AdviceRequestInput, options?: RequestOptions) => {
+    const data = await post<AdviceResponse>(`${V1}/advice`, payload, options)
+    guardAdvice(data)
     return data
   },
 

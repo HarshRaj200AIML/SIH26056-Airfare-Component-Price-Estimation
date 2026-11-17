@@ -9,6 +9,7 @@ import { PageLoader } from './components/ui/Feedback'
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 const PredictPage = lazy(() => import('./pages/PredictPage'))
 const ResultsPage = lazy(() => import('./pages/ResultsPage'))
+const AdvicePage = lazy(() => import('./pages/AdvicePage'))
 const ExplainPage = lazy(() => import('./pages/ExplainPage'))
 const HistoryPage = lazy(() => import('./pages/HistoryPage'))
 const ModelPage = lazy(() => import('./pages/ModelPage'))
@@ -41,6 +42,14 @@ export default function App() {
           element={
             <Suspense fallback={<PageLoader label="Loading results" />}>
               <ResultsPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/advice"
+          element={
+            <Suspense fallback={<PageLoader label="Loading advisor" />}>
+              <AdvicePage />
             </Suspense>
           }
         />

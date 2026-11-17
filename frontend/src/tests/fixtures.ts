@@ -6,6 +6,7 @@
  * network layer — the application itself never ships hardcoded fares or SHAP values.
  */
 import type {
+  AdviceResponse,
   AirlinesResponse,
   CabinsResponse,
   ExplanationResponse,
@@ -128,6 +129,72 @@ export const explanationResponse: ExplanationResponse = {
     'Feature contributions explain how this model reached its estimate. They are not causal effects and do not imply what would happen if the input changed.',
   explanation_cached: false,
   created_at: '2026-11-15T12:26:29.100000Z',
+}
+
+export const adviceResponse: AdviceResponse = {
+  success: true,
+  request_id: 'af73acf4a0ca4c0f8a187b8d293786b7',
+  generated_at: '2026-11-17T06:39:02.000000Z',
+  decision: 'wait',
+  reason_code: 'quote_above_band',
+  confidence: 'low',
+  prediction: predictionResponse.prediction,
+  model: predictionResponse.model,
+  quote_comparison: {
+    quoted_fare: 6500,
+    delta_inr: 3109.42,
+    delta_pct: 91.71,
+    position: 'above',
+    within_interval: false,
+    lower_bound: 1519.43,
+    upper_bound: 5261.73,
+  },
+  potential_savings: {
+    low_inr: 1238.27,
+    high_inr: 3109.42,
+    note: 'A possible overpayment against the model estimate, not a guaranteed saving: the model does not forecast fares, so a cheaper price cannot be promised.',
+  },
+  budget: { max_budget: null, within_budget: null, headroom_inr: null },
+  rationale:
+    "The quoted 6,500.00 INR is above the model's upper bound of 5,261.73 INR, so it is poor value against the model's expectation of 3,390.58 INR. WAIT here means \"do not accept this quote yet\" — it is not a forecast that the fare will fall.",
+  key_factors: [
+    'quote_above_model_band',
+    'interval_width_110.37pct_of_estimate',
+    'risk_medium_tolerance_1.0',
+  ],
+  limitations: [
+    'The model estimates a fare from historical patterns; it does not forecast future prices.',
+  ],
+  provenance: {
+    source: 'model_estimate',
+    observed: false,
+    model_version: 'phase3-v1.0.0',
+    confidence: 'low',
+    generated_at: '2026-11-17T06:39:02.000000Z',
+    limitations: [
+      'The model estimates a fare from historical patterns; it does not forecast future prices.',
+    ],
+  },
+  persisted: true,
+  scenario_id: 'af73acf4a0ca4c0f8a187b8d293786b7',
+  recommendation_id: 7,
+  created_at: '2026-11-17T06:39:02.000000Z',
+}
+
+export const adviceInsufficientResponse: AdviceResponse = {
+  ...adviceResponse,
+  request_id: 'b4d0e6f4b8c24f0c9e2a1d7c6f3b5a91',
+  decision: 'insufficient_evidence',
+  reason_code: 'no_quote',
+  confidence: 'unknown',
+  quote_comparison: null,
+  potential_savings: null,
+  rationale:
+    'No quoted fare was supplied, so the service cannot compare your price with the model estimate of 3,390.58 INR.',
+  key_factors: ['interval_width_110.37pct_of_estimate', 'risk_medium_tolerance_1.0'],
+  provenance: { ...adviceResponse.provenance, confidence: 'unknown' },
+  scenario_id: 'b4d0e6f4b8c24f0c9e2a1d7c6f3b5a91',
+  recommendation_id: 8,
 }
 
 export const historyResponse: PaginatedPredictions = {

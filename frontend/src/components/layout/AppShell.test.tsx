@@ -28,7 +28,11 @@ describe('AppShell', () => {
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content')
 
     const nav = screen.getByRole('navigation', { name: /main navigation/i })
-    expect(within(nav).getAllByRole('link')).toHaveLength(7)
+    expect(within(nav).getAllByRole('link')).toHaveLength(8)
+    expect(within(nav).getByRole('link', { name: /buy or wait/i })).toHaveAttribute(
+      'href',
+      '/advice',
+    )
     expect(within(nav).getByRole('link', { name: /predict fare/i })).toHaveAttribute(
       'href',
       '/predict',

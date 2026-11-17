@@ -30,6 +30,70 @@ export interface ExplanationRequestInput extends PredictionRequestInput {
   top_k?: number
 }
 
+export type RiskPreference = 'low' | 'medium' | 'high'
+export type AdviceDecision = 'book' | 'wait' | 'insufficient_evidence'
+export type AdviceConfidence = 'low' | 'medium' | 'high' | 'unknown'
+
+export interface AdviceRequestInput extends PredictionRequestInput {
+  /** Omit to receive the estimate and interval with decision = insufficient_evidence. */
+  quoted_fare?: number
+  max_budget?: number
+  risk_preference?: RiskPreference
+}
+
+export interface QuoteComparison {
+  quoted_fare: number
+  delta_inr: number
+  delta_pct: number
+  position: 'below' | 'inside' | 'above'
+  within_interval: boolean
+  lower_bound: number | null
+  upper_bound: number | null
+}
+
+export interface SavingsRange {
+  low_inr: number
+  high_inr: number
+  note: string
+}
+
+export interface BudgetCheck {
+  max_budget: number | null
+  within_budget: boolean | null
+  headroom_inr: number | null
+}
+
+export interface AdviceProvenance {
+  source: 'model_estimate'
+  observed: boolean
+  model_version: string
+  confidence: AdviceConfidence
+  generated_at: string
+  limitations: string[]
+}
+
+export interface AdviceResponse {
+  success: boolean
+  request_id: string
+  generated_at: string
+  decision: AdviceDecision
+  reason_code: string
+  confidence: AdviceConfidence
+  prediction: FareEstimate
+  model: ModelRef
+  quote_comparison: QuoteComparison | null
+  potential_savings: SavingsRange | null
+  budget: BudgetCheck
+  rationale: string
+  key_factors: string[]
+  limitations: string[]
+  provenance: AdviceProvenance
+  persisted: boolean
+  scenario_id: string | null
+  recommendation_id: number | null
+  created_at: string
+}
+
 export interface FareEstimate {
   estimated_fare: number
   currency: 'INR'
