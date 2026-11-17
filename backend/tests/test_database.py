@@ -2,7 +2,21 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
+from alembic.config import Config
+from alembic.script import ScriptDirectory
 from sqlalchemy import inspect, text
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+
+
+def head_revision() -> str:
+    """The migration head, read from the script directory instead of hard-coded."""
+    cfg = Config(str(BACKEND_DIR / "alembic.ini"))
+    cfg.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
+    return str(ScriptDirectory.from_config(cfg).get_current_head())
+
 
 PAYLOAD = {
     "airline": "IndiGo",
@@ -41,7 +55,9 @@ def test_migration_created_the_table(client):
 def test_migration_version_is_recorded(client):
     with client.app.state.database.engine.connect() as conn:
         version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
-    assert version == "0001_create_prediction_history"
+    # Pinned to the migration head rather than a literal, so adding a revision cannot silently
+    # turn this into a false failure (or a false pass on a stale database).
+    assert version == head_revision()
 
 
 def test_prediction_is_inserted(client):

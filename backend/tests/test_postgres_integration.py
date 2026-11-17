@@ -65,7 +65,13 @@ def test_migration_persists_on_postgresql() -> None:
         version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
     engine.dispose()
     assert table == "prediction_history", "migration DDL was rolled back"
-    assert version == "0001_create_prediction_history"
+    # head, not a hard-coded revision: Phase 9 added 0002 and this test must track it
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+
+    cfg = Config(str(ALEMBIC_INI))
+    cfg.set_main_option("script_location", str(REPO_ROOT / "backend" / "alembic"))
+    assert version == ScriptDirectory.from_config(cfg).get_current_head()
 
 
 def test_schema_types_and_constraints() -> None:
