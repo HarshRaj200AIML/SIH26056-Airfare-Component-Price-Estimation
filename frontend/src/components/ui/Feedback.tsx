@@ -55,6 +55,20 @@ export function EmptyState({
   )
 }
 
+/**
+ * Errors that a retry cannot fix: the port is wrong, the model was never loaded, or a credential is
+ * missing. Offering "Try again" for these just loops the user through the same failure.
+ */
+const NEEDS_REPAIR: Record<string, string> = {
+  ENDPOINT_NOT_FOUND:
+    'The frontend is reaching a service that does not expose this API. Check the Vite proxy target (VITE_API_PROXY_TARGET) and that the Airfare backend is the process on that port.',
+  MODEL_UNAVAILABLE:
+    'The API is running but the Phase 3 model is not loaded. Provision models/phase3/best_model.joblib and restart the backend; retrying this request will not help.',
+  SERVICE_UNAVAILABLE:
+    'A dependency is down. Check /ready for which one, then fix that dependency rather than retrying.',
+  UNAUTHORIZED: 'Provide an API key under History → Access, then reload.',
+}
+
 export function ErrorState({
   error,
   onRetry,
@@ -75,7 +89,7 @@ export function ErrorState({
       <div className="flex items-start gap-3">
         <AlertTriangle className="mt-0.5 size-4 shrink-0 text-danger-600" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="font-semibold text-ink-900">{error.message}</p>
+          <p className="font-semibold text-ink-900 [overflow-wrap:anywhere]">{error.message}</p>
           <p className="mt-1 text-xs text-ink-500">
             <span className="font-mono">{error.code}</span>
             {error.status ? <> · HTTP {error.status}</> : null}
@@ -83,7 +97,9 @@ export function ErrorState({
           </p>
         </div>
       </div>
-      {onRetry ? (
+      {NEEDS_REPAIR[error.code] ? (
+        <p className="text-xs leading-relaxed text-ink-700">{NEEDS_REPAIR[error.code]}</p>
+      ) : onRetry ? (
         <div>
           <Button
             variant="secondary"

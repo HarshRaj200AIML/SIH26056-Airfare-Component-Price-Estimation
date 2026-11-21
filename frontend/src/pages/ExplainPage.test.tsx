@@ -88,6 +88,9 @@ describe('ExplainPage', () => {
     renderPage()
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/explanation service unavailable/i)
-    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument()
+    // A missing model cannot be fixed by retrying the same request, so the panel points at the
+    // artifact instead of looping the user through an identical failure.
+    expect(screen.getByRole('alert')).toHaveTextContent(/best_model\.joblib/i)
+    expect(screen.queryByRole('button', { name: /try again/i })).not.toBeInTheDocument()
   })
 })

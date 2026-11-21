@@ -67,10 +67,18 @@ export function createPredictionSchema(catalogs: Pick<Catalogs, 'airlines' | 'ci
           (value) => catalogs.cities.length === 0 || citySet.has(value.toLowerCase()),
           'That city is not part of the trained model.',
         ),
+      // Must agree with the model card: the API accepts up to 60 h, but the trained model has never
+      // seen a flight outside 0.83–47.75 h, so anything else is a request it cannot answer.
       duration: z
         .number({ error: 'Enter the scheduled duration in hours.' })
-        .gt(0, 'Duration must be greater than zero hours.')
-        .max(60, 'The API accepts at most 60 hours.'),
+        .min(
+          DURATION_MIN,
+          `Duration must be at least ${DURATION_MIN} h — the shortest flight in the training data.`,
+        )
+        .max(
+          DURATION_MAX,
+          `Duration must be at most ${DURATION_MAX} h — the longest flight the model was trained on.`,
+        ),
       stops: z
         .string()
         .min(1, 'Select the stop category.')

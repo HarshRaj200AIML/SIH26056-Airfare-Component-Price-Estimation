@@ -52,8 +52,15 @@ export function Alert({
       {style.icon}
       <div className="min-w-0 flex-1">
         {title ? <p className="font-semibold">{title}</p> : null}
+        {/* Errors quote paths and request ids with no spaces; without wrapping one long token
+            stretches the whole page horizontally on a phone. */}
         {children ? (
-          <div className={cn('text-[13px] leading-relaxed', title && 'mt-1 opacity-90')}>
+          <div
+            className={cn(
+              'text-[13px] leading-relaxed [overflow-wrap:anywhere]',
+              title && 'mt-1 opacity-90',
+            )}
+          >
             {children}
           </div>
         ) : null}

@@ -51,7 +51,10 @@ function extractFieldIssues(error: ApiError | null): Array<{ field: string; mess
   return []
 }
 
-/** Documented example from the Phase 4 API docs — an input example, not a response. */
+/**
+ * Documented example from the Phase 4 API docs, used as the form's initial values: every field is
+ * inside the model's trained support, so the form never starts out un-submittable or invalid.
+ */
 const EXAMPLE = {
   airline: 'IndiGo',
   source_city: 'Delhi',
@@ -223,8 +226,8 @@ export function PredictionForm({ catalogs, catalogsError, onSuccess }: Predictio
             type="number"
             inputMode="decimal"
             step="0.01"
-            min={0.1}
-            max={60}
+            min={DURATION_MIN}
+            max={DURATION_MAX}
             placeholder="2.17"
             error={errors.duration?.message}
             hint={`Model support: ${DURATION_MIN}–${DURATION_MAX} h.`}

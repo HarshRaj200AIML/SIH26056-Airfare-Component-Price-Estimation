@@ -15,6 +15,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 import { Badge } from '../components/ui/Badge'
+import { Alert } from '../components/ui/Alert'
 import { Button } from '../components/ui/Button'
 import { Card, CardHeader, StatCard } from '../components/ui/Card'
 import { ErrorState, Skeleton } from '../components/ui/Feedback'
@@ -38,6 +39,9 @@ export default function DashboardPage() {
   const test = model.data?.metrics.test
   const dataset = model.data?.dataset
   const interval = model.data?.interval
+  // The service can be alive while the model is not loaded. Say so plainly instead of leaving four
+  // empty metric tiles that look like missing data with a healthy service.
+  const modelUnavailable = Boolean(health.data && !health.data.model.loaded)
 
   return (
     <div className="space-y-6">
@@ -92,7 +96,22 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {model.error ? <ErrorState error={model.error} onRetry={model.reload} /> : null}
+      {modelUnavailable ? (
+        <Alert tone="danger" title="Prediction model unavailable" live>
+          <p>
+            The API is running and reachable, but it started without the trained Phase 3 model, so
+            estimates, explanations and advice cannot be produced. The history and status pages keep
+            working.
+          </p>
+          <p className="mt-1 text-xs">
+            {health.data?.model.error ?? 'The model artifact is not loaded.'} Provision{' '}
+            <span className="font-mono">models/phase3/best_model.joblib</span> and restart the
+            backend; retrying this page will not change anything.
+          </p>
+        </Alert>
+      ) : model.error ? (
+        <ErrorState error={model.error} onRetry={model.reload} />
+      ) : null}
       {health.error ? <ErrorState error={health.error} onRetry={health.reload} compact /> : null}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
