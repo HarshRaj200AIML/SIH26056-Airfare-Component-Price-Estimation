@@ -132,4 +132,76 @@ describe('API client', () => {
     expect(mapped).toBeInstanceOf(ApiError)
     expect(mapped.code).toBe('UNKNOWN_ERROR')
   })
+
+  describe('404 responses', () => {
+    it('does not call an unreachable endpoint a missing record', async () => {
+      server.use(
+        http.get('/api/v1/model-info', () =>
+          HttpResponse.json({ detail: 'Not Found' }, { status: 404 }),
+        ),
+      )
+
+      await expect(api.modelInfo()).rejects.toMatchObject({
+        code: 'ENDPOINT_NOT_FOUND',
+        status: 404,
+      })
+      await expect(api.modelInfo()).rejects.toThrow(
+        /does not expose GET \/api\/v1\/model-info/i,
+      )
+      await expect(api.modelInfo()).rejects.not.toThrow(/that record does not exist/i)
+    })
+
+    it('treats the backend envelope for an unknown route as a configuration problem', async () => {
+      server.use(
+        http.get('/health', () =>
+          HttpResponse.json(
+            { success: false, error: { code: 'NOT_FOUND', message: 'Not Found', details: {} } },
+            { status: 404 },
+          ),
+        ),
+      )
+
+      await expect(api.health()).rejects.toMatchObject({
+        code: 'ENDPOINT_NOT_FOUND',
+        status: 404,
+      })
+      await expect(api.health()).rejects.toThrow(/does not expose GET \/health/i)
+    })
+
+    it('keeps a record 404 scoped to the record path', async () => {
+      server.use(
+        http.get('/api/v1/predictions/999', () =>
+          HttpResponse.json({ detail: 'Not Found' }, { status: 404 }),
+        ),
+      )
+
+      await expect(api.historyItem(999)).rejects.toMatchObject({
+        code: 'NOT_FOUND',
+        status: 404,
+        message: 'That record does not exist.',
+      })
+    })
+
+    it('preserves the backend message for a record 404 envelope', async () => {
+      server.use(
+        http.get('/api/v1/predictions/999', () =>
+          HttpResponse.json(
+            {
+              success: false,
+              error: { code: 'NOT_FOUND', message: 'No prediction with id 999.', details: {} },
+              request_id: 'req-404',
+            },
+            { status: 404 },
+          ),
+        ),
+      )
+
+      await expect(api.historyItem(999)).rejects.toMatchObject({
+        code: 'NOT_FOUND',
+        status: 404,
+        message: 'No prediction with id 999.',
+        requestId: 'req-404',
+      })
+    })
+  })
 })

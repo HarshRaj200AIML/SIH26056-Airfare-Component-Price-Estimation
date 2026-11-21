@@ -118,4 +118,41 @@ describe('HistoryPage', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
+  it('shows an empty record state for a missing id instead of a retry loop', async () => {
+    server.use(
+      http.get('/api/v1/predictions/999', () =>
+        HttpResponse.json(
+          {
+            success: false,
+            error: { code: 'NOT_FOUND', message: 'No prediction with id 999.', details: {} },
+            request_id: 'req-404',
+          },
+          { status: 404 },
+        ),
+      ),
+    )
+    renderPage('/history/999')
+
+    expect(await screen.findByText(/prediction #999 is not in history/i)).toBeInTheDocument()
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    // No record was rendered and the pointless retry is gone; the drawer offers a way back instead.
+    expect(screen.queryByText(/predicted fare/i)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /try again/i })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /back to history/i })).toBeInTheDocument()
+  })
+
+  it('blames the API address, not a record, when the history endpoint itself 404s', async () => {
+    server.use(
+      http.get('/api/v1/predictions', () =>
+        HttpResponse.json({ detail: 'Not Found' }, { status: 404 }),
+      ),
+    )
+    renderPage()
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /does not expose GET \/api\/v1\/predictions/i,
+    )
+    expect(screen.queryByText(/that record does not exist/i)).not.toBeInTheDocument()
+  })
+
 })

@@ -4,6 +4,7 @@ import {
   DatabaseZap,
   History,
   KeyRound,
+  SearchX,
   TriangleAlert,
   X,
 } from 'lucide-react'
@@ -415,6 +416,19 @@ function DetailPanel({
               <Skeleton className="h-40" />
               <span className="sr-only">Loading record…</span>
             </div>
+          ) : error?.status === 404 && error.code === 'NOT_FOUND' ? (
+            // A missing record is an empty result, not a failure to retry: retrying the same id can
+            // only 404 again, and a drawer that looks like a record panel would imply data exists.
+            <EmptyState
+              title={`Prediction #${id} is not in history`}
+              description="The backend has no stored prediction with this id. It may have been deleted, or the link may point at a different deployment."
+              icon={<SearchX className="size-5" aria-hidden="true" />}
+              action={
+                <Button variant="secondary" onClick={onClose}>
+                  Back to history
+                </Button>
+              }
+            />
           ) : error ? (
             <ErrorState error={error} onRetry={onRetry} />
           ) : source ? (

@@ -91,6 +91,23 @@ function isApiErrorBody(data: unknown): data is ApiErrorBody {
   )
 }
 
+/**
+ * `/api/v1/predictions/{id}` is the only per-record endpoint in the API, so it is the only path where
+ * a 404 legitimately means "that record does not exist". Everywhere else a 404 means the address the
+ * UI is calling does not expose the endpoint — for example another service holding the API port.
+ * Conflating the two turned a totally unreachable backend into "That record does not exist." on every
+ * page, which sent users looking for a missing row instead of a misconfigured port.
+ */
+const RECORD_PATH = /\/api\/v1\/predictions\/\d+\/?$/
+
+function endpointNotFoundMessage(method: string, path: string): string {
+  const target = path ? `${method} ${path}` : 'this endpoint'
+  return (
+    `The API at this address does not expose ${target}. Check the API port: a different service ` +
+    'answering on it returns 404 for every path.'
+  )
+}
+
 /** Turn any thrown value into an ApiError, or return the original cancellation. */
 export function toApiError(error: unknown): ApiError {
   if (error instanceof ApiError) return error
@@ -117,7 +134,23 @@ export function toApiError(error: unknown): ApiError {
       })
     }
 
+    const requestPath = typeof axiosError.config?.url === 'string' ? axiosError.config.url : ''
+    const method = (axiosError.config?.method ?? 'get').toUpperCase()
+    const isRecordRequest = RECORD_PATH.test(requestPath)
+
     if (isApiErrorBody(body)) {
+      // A 404 outside the one per-record path is a routing/configuration problem, not a missing row,
+      // even when the server wraps it in the standard envelope (FastAPI answers "Not Found").
+      if (response.status === 404 && !isRecordRequest) {
+        return new ApiError({
+          message: endpointNotFoundMessage(method, requestPath),
+          code: 'ENDPOINT_NOT_FOUND',
+          status: response.status,
+          details: body.error.details,
+          requestId: body.request_id,
+          retryAfterSeconds,
+        })
+      }
       return new ApiError({
         message: body.error.message,
         code: body.error.code,
@@ -134,12 +167,25 @@ export function toApiError(error: unknown): ApiError {
         ? (body as { detail?: unknown }).detail
         : undefined
 
+    // A 404 body that is not the backend envelope comes from something that is not this API (a
+    // static server, a reverse proxy, or another application on the same port).
+    if (response.status === 404) {
+      return new ApiError({
+        message: isRecordRequest
+          ? 'That record does not exist.'
+          : endpointNotFoundMessage(method, requestPath),
+        code: isRecordRequest ? 'NOT_FOUND' : 'ENDPOINT_NOT_FOUND',
+        status: 404,
+        requestId: headerValue(response.headers, 'x-request-id'),
+        retryAfterSeconds,
+      })
+    }
+
     const fallback: Record<number, { code: string; message: string }> = {
       401: {
         code: 'UNAUTHORIZED',
         message: 'This endpoint requires an API key. Add it under History → Access.',
       },
-      404: { code: 'NOT_FOUND', message: 'That record does not exist.' },
       413: { code: 'PAYLOAD_TOO_LARGE', message: 'The request payload is too large.' },
       429: {
         code: 'RATE_LIMITED',
