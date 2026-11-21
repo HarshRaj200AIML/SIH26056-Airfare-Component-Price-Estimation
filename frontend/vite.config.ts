@@ -2,7 +2,8 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
-const API_TARGET = process.env.VITE_API_PROXY_TARGET ?? 'http://127.0.0.1:8000'
+// 8011 by default: port 8000 is reserved for the NeuroGenesis AI API on this machine.
+const API_TARGET = process.env.VITE_API_PROXY_TARGET ?? 'http://127.0.0.1:8011'
 
 // Same-origin proxy used by both the dev server and `vite preview`, so a build with an empty
 // VITE_API_BASE_URL can be exercised exactly as it would run behind a reverse proxy.
