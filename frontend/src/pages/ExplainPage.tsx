@@ -1,8 +1,9 @@
-import { BrainCircuit, Info, RefreshCw } from 'lucide-react'
+import { BrainCircuit, Info, RefreshCw, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { ContributionChart } from '../components/explain/ContributionChart'
 import { ContributionTable } from '../components/explain/ContributionTable'
+import { ExplanationAssistant } from '../components/explain/ExplanationAssistant'
 import { Alert } from '../components/ui/Alert'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -16,13 +17,17 @@ import { formatINRPrecise, formatSignedINR, formatSignedINRPrecise } from '../li
 
 const TOP_K = 12
 
+/** Required Phase 19 wording; rendered verbatim and never paraphrased in the UI. */
+const EXPLANATION_DISCLAIMER =
+  'These explanations describe how the trained model produced its estimate. They do not establish causal airline pricing decisions and do not represent live ticket prices.'
+
 export default function ExplainPage() {
   const { request, result } = usePredictionStore()
 
   const explanation = useAsync(
     (signal) => {
       if (!request) return Promise.reject(new Error('missing request'))
-      return api.explain({ ...request, top_k: TOP_K }, { signal })
+      return api.explainPrediction({ ...request, top_k: TOP_K }, { signal })
     },
     [request],
     { enabled: request !== null },
@@ -47,16 +52,19 @@ export default function ExplainPage() {
   }
 
   const data = explanation.data
-  const additivity = data
-    ? data.baseline_fare + data.positive_total_inr + data.negative_total_inr
-    : 0
+  const shownTotal =
+    data?.contributions.reduce((sum, item) => sum + item.contribution_inr, 0) ?? 0
+  const intervalPct =
+    data?.prediction.interval_nominal_coverage != null
+      ? Math.round(data.prediction.interval_nominal_coverage * 100)
+      : null
 
   return (
     <div className="space-y-6">
       <PageHeader
         eyebrow="Step 3 of 3"
         title="Why this estimate?"
-        description="SHAP attributions returned by /api/v1/predict/explain for the same inputs. Contributions are additive in rupees and explain the model's reasoning — not causal effects."
+        description="Reconciled SHAP attributions from the same trained RandomForestRegressor and the same preprocessing that produced the estimate. Contributions are additive in rupees; they explain this model's output for this row, not an airline's pricing decision."
         actions={
           <Button
             variant="secondary"
@@ -80,7 +88,7 @@ export default function ExplainPage() {
             <Skeleton className="h-40" />
             <Skeleton className="h-56" />
           </div>
-          <span className="sr-only">Loading SHAP attributions from the API…</span>
+          <span className="sr-only">Loading the reconciled SHAP explanation from the API…</span>
         </div>
       ) : null}
 
@@ -90,36 +98,96 @@ export default function ExplainPage() {
             <Card>
               <CardHeader
                 title="From baseline to estimate"
-                description={`Baseline is the model output before this row's feature effects. Sum of positives ${formatSignedINR(
-                  data.positive_total_inr,
-                )}, negatives ${formatSignedINR(data.negative_total_inr)}.`}
+                description="The baseline is the model output before this row's feature effects. The omitted remainder covers features outside the displayed top list."
                 icon={<BrainCircuit className="size-4.5" aria-hidden="true" />}
                 actions={
-                  data.explanation_cached ? <Badge tone="neutral">cached</Badge> : <Badge tone="brand">fresh</Badge>
+                  data.explanation_cached ? (
+                    <Badge tone="neutral">cached</Badge>
+                  ) : (
+                    <Badge tone="brand">fresh</Badge>
+                  )
                 }
               />
               <div className="card-pad pt-5">
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <SumBlock label="Baseline fare" value={formatINRPrecise(data.baseline_fare)} tone="neutral" />
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                   <SumBlock
-                    label="Net feature effect"
-                    value={formatSignedINR(data.positive_total_inr + data.negative_total_inr)}
-                    tone="brand"
-                  />
-                  <SumBlock
-                    label="Final estimate"
+                    label="Model estimate"
                     value={formatINRPrecise(data.prediction.estimated_fare)}
                     tone="strong"
                   />
+                  <SumBlock
+                    label={intervalPct != null ? `${intervalPct}% empirical interval` : 'Empirical interval'}
+                    value={`${formatINRPrecise(data.prediction.lower_bound)} – ${formatINRPrecise(
+                      data.prediction.upper_bound,
+                    )}`}
+                    tone="neutral"
+                  />
+                  <SumBlock label="Baseline fare" value={formatINRPrecise(data.baseline_fare)} tone="neutral" />
+                  <SumBlock
+                    label="Net feature effect"
+                    value={formatSignedINR(data.net_feature_effect_inr)}
+                    tone="brand"
+                  />
                 </div>
-                <p className="tnum mt-4 rounded-lg bg-canvas px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-ink-500">
-                  {formatINRPrecise(data.baseline_fare)} +{' '}
-                  {formatSignedINRPrecise(data.positive_total_inr)}{' '}
-                  {formatSignedINRPrecise(data.negative_total_inr)} ={' '}
-                  {formatINRPrecise(additivity)}
-                  {Math.abs(additivity - data.prediction.estimated_fare) < 0.02
-                    ? ' ✓ matches the estimate'
-                    : ' (rounding difference)'}
+
+                <div className="mt-4 rounded-xl border border-line bg-canvas px-3.5 py-3">
+                  <p className="text-[10px] font-semibold tracking-wider text-ink-500 uppercase">
+                    Additivity check
+                  </p>
+                  <p className="tnum mt-1.5 font-mono text-[11px] leading-relaxed text-ink-700">
+                    {formatINRPrecise(data.baseline_fare)} +{' '}
+                    {formatSignedINRPrecise(shownTotal)} +{' '}
+                    {formatSignedINRPrecise(data.other_contributions_inr)} ={' '}
+                    {formatINRPrecise(data.reconciliation.reconstructed_fare)}
+                  </p>
+                  <p
+                    className={
+                      data.reconciliation.within_tolerance
+                        ? 'mt-1.5 text-[12px] font-medium text-success-600'
+                        : 'mt-1.5 text-[12px] font-medium text-danger-600'
+                    }
+                  >
+                    {data.reconciliation.within_tolerance
+                      ? '✓ matches the estimate'
+                      : 'does not reconcile within tolerance — treat this explanation as unavailable'}{' '}
+                    <span className="font-normal text-ink-500">
+                      (difference {formatSignedINRPrecise(data.reconciliation.difference_inr)}; tolerance ₹
+                      {data.reconciliation.tolerance_inr.toFixed(2)})
+                    </span>
+                  </p>
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-ink-500">
+                    {data.reconciliation.detail}
+                  </p>
+                </div>
+
+                {data.warnings.length > 0 ? (
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-[12px] text-ink-500">
+                    {data.warnings.map((warning) => (
+                      <li key={warning}>{warning}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            </Card>
+
+            <Card>
+              <CardHeader
+                title="In plain language"
+                description="Deterministic template prose generated by the backend from the same SHAP values. No language model was used and no fact is added."
+                icon={<ShieldCheck className="size-4.5" aria-hidden="true" />}
+              />
+              <div className="card-pad space-y-3 pt-4 text-[13px] leading-relaxed text-ink-700">
+                <p className="text-sm font-medium text-ink-900">{data.human.summary}</p>
+                <p>{data.human.baseline_sentence}</p>
+                <ul className="list-disc space-y-1.5 pl-5">
+                  {data.human.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+                <p className="font-medium text-ink-900">{data.human.strongest_influence}</p>
+                <p>{data.human.interpretation}</p>
+                <p className="text-[11px] text-ink-400">
+                  Generated by: {data.human.generated_by} · language: {data.human.language}
                 </p>
               </div>
             </Card>
@@ -127,7 +195,9 @@ export default function ExplainPage() {
             <Card>
               <CardHeader
                 title="Feature contributions"
-                description={`Top ${data.contributions.length} features by absolute effect, in Indian rupees.`}
+                description={`Top ${data.contributions.length} of ${data.feature_count_evaluated} source features by absolute effect, in Indian rupees. ${data.contributions_omitted} feature(s) are summarised in the omitted remainder of ${formatSignedINRPrecise(
+                  data.other_contributions_inr,
+                )}.`}
               />
               <div className="card-pad pt-4">
                 <div className="mb-3 flex flex-wrap items-center gap-4 text-[11px] font-medium text-ink-500">
@@ -149,12 +219,23 @@ export default function ExplainPage() {
           <aside className="space-y-4">
             <Card className="card-pad">
               <h2 className="text-sm font-semibold text-ink-900">Explanation methodology</h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-ink-500">{data.methodology}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink-500">{data.method_detail}</p>
+              <p className="mt-2 text-[12px] leading-relaxed text-ink-500">{data.methodology}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Badge tone="brand">{data.model.name}</Badge>
                 <Badge tone="neutral">{data.model.version}</Badge>
+                <Badge tone="neutral">{data.method}</Badge>
+                {data.shap_version ? <Badge tone="neutral">shap {data.shap_version}</Badge> : null}
               </div>
+              <p className="mt-3 text-[11px] text-ink-400">
+                {data.feature_count_evaluated} source features aggregated from{' '}
+                {data.transformed_feature_count} transformed columns.
+              </p>
             </Card>
+
+            <Alert tone="info" title="What these explanations are">
+              {EXPLANATION_DISCLAIMER}
+            </Alert>
 
             <Alert tone="warn" title="Not causal">
               {data.caveat}
@@ -178,6 +259,10 @@ export default function ExplainPage() {
                   Impact share is the feature's absolute contribution as a percentage of all absolute
                   contributions.
                 </li>
+                <li>
+                  The model has no departure date or booking timestamp, so weekday, month, season and
+                  holiday effects are not modelled.
+                </li>
               </ul>
             </Card>
 
@@ -194,6 +279,12 @@ export default function ExplainPage() {
             ) : null}
           </aside>
         </PageGrid>
+      ) : null}
+
+      {data && !explanation.loading ? (
+        <Card className="card-pad">
+          <ExplanationAssistant request={request} />
+        </Card>
       ) : null}
     </div>
   )

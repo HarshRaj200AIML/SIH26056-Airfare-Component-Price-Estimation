@@ -44,6 +44,24 @@ class ModelUnavailableError(AppError):
     message = "The prediction model is not available."
 
 
+class EvaluationDataUnavailableError(AppError):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    code = "EVALUATION_DATA_UNAVAILABLE"
+    message = "The model-evaluation evidence is unavailable."
+
+
+class ResearchDataUnavailableError(AppError):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    code = "RESEARCH_DATA_UNAVAILABLE"
+    message = "The Phase 24 model-research evidence is unavailable."
+
+
+class ReliabilityDataUnavailableError(AppError):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    code = "RELIABILITY_DATA_UNAVAILABLE"
+    message = "The Phase 25 reliability evidence is unavailable."
+
+
 class DatabaseUnavailableError(AppError):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     code = "DATABASE_UNAVAILABLE"
@@ -60,6 +78,14 @@ class UnauthorizedError(AppError):
     status_code = status.HTTP_401_UNAUTHORIZED
     code = "UNAUTHORIZED"
     message = "A valid API key is required for this endpoint."
+
+
+class UnsupportedRequestError(AppError):
+    """The request is well-formed but outside what this system can honestly compute."""
+
+    status_code = status.HTTP_422_UNPROCESSABLE_ENTITY
+    code = "UNSUPPORTED_REQUEST"
+    message = "The request is outside the verified coverage of this service."
 
 
 class PayloadTooLargeError(AppError):

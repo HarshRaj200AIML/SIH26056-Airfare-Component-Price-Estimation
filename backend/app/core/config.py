@@ -10,6 +10,8 @@ from typing import Annotated, Any
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+from backend.app.core.client_ip import parse_trusted_proxies
+
 # backend/app/core/config.py -> repo root
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -38,8 +40,20 @@ class Settings(BaseSettings):
     # --- model -------------------------------------------------------------
     model_dir: Path = REPO_ROOT / "models" / "phase3"
     reports_dir: Path = REPO_ROOT / "reports" / "phase3"
+    # Read-only Phase 21 dashboard evidence. No model artifact is loaded from this directory.
+    phase20_artifacts_dir: Path = REPO_ROOT / "artifacts" / "phase_20"
+    # Read-only Phase 24 research evidence. Experimental candidates only; no model is loaded.
+    phase24_artifacts_dir: Path = REPO_ROOT / "artifacts" / "phase_24"
+    # Read-only Phase 25 reliability evidence and its conformal calibration study.
+    phase25_artifacts_dir: Path = REPO_ROOT / "artifacts" / "phase_25"
+    phase25_calibration_dir: Path = REPO_ROOT / "models" / "phase25" / "calibration"
+    # Read-only Phase 26 temporal-intelligence evidence. Aggregates only; no model is loaded.
+    phase26_artifacts_dir: Path = REPO_ROOT / "artifacts" / "phase_26"
     expected_model_version: str = "phase3-v1.0.0"
     explanation_cache_size: int = 256
+    # Optional corpus used for context-specific baselines (route durations, anomaly reference groups).
+    # Absent is a supported state: the dependent features answer `insufficient_evidence`.
+    reference_dataset_path: Path | None = None
 
     # --- database ----------------------------------------------------------
     database_url: str = "postgresql+psycopg2://airfare:airfare@localhost:5432/airfare"
@@ -62,12 +76,89 @@ class Settings(BaseSettings):
     api_key: str | None = None
     rate_limit_per_minute: int = 120
     max_request_bytes: int = 32_768
+    # Swagger, ReDoc and the OpenAPI schema enumerate every route and payload shape. They stay on
+    # for local development; production hides them unless an operator explicitly opts in with
+    # EXPOSE_API_DOCS=true. ``None`` means "decide from ENVIRONMENT".
+    expose_api_docs: bool | None = None
+    # Reverse proxies whose X-Forwarded-For chain may be believed, as a comma-separated list
+    # of IP addresses or CIDR blocks (e.g. "172.16.0.0/12"). Empty by default: with no
+    # configured proxy the TCP peer address is the client and a client-supplied header is
+    # ignored. A wildcard is rejected outright, because trusting every peer would make the
+    # per-IP rate limiter spoofable with one header value.
+    trusted_proxy_ips: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
-    @field_validator("model_dir", "reports_dir", mode="before")
+    # --- Phase 14 smart alerts -------------------------------------------------
+    # The in-process polling loop is opt-in: a single worker may evaluate due alerts, a deployment
+    # that already schedules evaluations externally must not run both.
+    alerts_scheduler_enabled: bool = False
+    alerts_poll_seconds: int = 900
+    alerts_max_per_cycle: int = 50
+    alerts_max_failures: int = 5
+    alert_default_cooldown_minutes: int = 360
+    # Email delivery exists as a provider, but it is disabled unless an operator configures a
+    # sender. No SMTP host, user or password is ever invented or defaulted.
+    alert_email_enabled: bool = False
+    alert_email_from: str | None = None
+
+    # --- Phase 18 batch dataset upload ---------------------------------------
+    # Every limit is configurable but never absent: an upload always has a size, row, column and
+    # time bound. The retention window and the job cap bound the in-memory dataset store too.
+    # Raised from 5 MiB to 500 MiB on request: the encoded/parsed bytes are still bounded, and the
+    # row, column, cell and wall-clock caps below remain the effective protection against a huge file.
+    batch_max_upload_bytes: int = 500 * 1024 * 1024
+    # A row costs about 20 ms of single-row serving, so the row cap and the 1800 s processing cap
+    # are kept in step; a file larger than this is scored with artifacts/phase_26/bulk_predict.py.
+    batch_max_rows: int = 50_000
+    batch_max_columns: int = 40
+    batch_max_cell_chars: int = 512
+    batch_preview_rows: int = 10
+    batch_max_jobs: int = 10
+    batch_retention_minutes: int = 30
+    batch_max_processing_seconds: int = 1800
+    batch_max_errors_returned: int = 200
+
+    # --- Phase 19 prediction explanations ------------------------------------
+    # A single explanation is cheap after the explainer is built; a batch is bounded in both rows
+    # and wall-clock time so SHAP work cannot occupy a worker indefinitely.
+    explanation_max_batch_rows: int = 10
+    explanation_max_batch_seconds: int = 30
+
+    # --- Phase 23 airfare observations --------------------------------------
+    # An ingestion file is parsed with the same hardened, in-memory reader as the Phase 18 upload;
+    # these limits are the ingestion-specific bound and are never absent. ``ingestion_max_attempts``
+    # is the *total* number of insert attempts, so a transient database error cannot loop forever.
+    ingestion_max_upload_bytes: int = 5 * 1024 * 1024
+    ingestion_max_rows: int = 2000
+    ingestion_max_columns: int = 40
+    ingestion_max_cell_chars: int = 512
+    ingestion_preview_rows: int = 10
+    ingestion_max_issues_returned: int = 200
+    ingestion_max_attempts: int = 3
+    ingestion_retry_base_delay_seconds: float = 0.05
+    #: A provider record observed more than this many hours in the future is rejected as a clock or
+    #: timezone defect, not silently accepted as "the latest fare"."
+    ingestion_future_tolerance_hours: int = 1
+    #: Minimum rows in a route+cabin group before an outlier check is attempted at all.
+    ingestion_outlier_min_group: int = 30
+    #: Modified z-score above which a fare is *flagged* (never dropped) as an outlier.
+    ingestion_outlier_z_threshold: float = 3.5
+    # An authorized provider adapter stays disabled unless an operator supplies a real endpoint,
+    # credentials and permission. Nothing is invented or defaulted here.
+    fare_provider_name: str | None = None
+    fare_provider_api_endpoint: str | None = None
+    fare_provider_api_key: str | None = None
+    fare_provider_api_timeout_seconds: int = 10
+
+    @field_validator(
+        "model_dir", "reports_dir", "phase20_artifacts_dir", "phase24_artifacts_dir",
+        "phase25_artifacts_dir", "phase25_calibration_dir", "phase26_artifacts_dir",
+        "reference_dataset_path",
+        mode="before",
+    )
     @classmethod
     def _resolve_path(cls, value: Any) -> Any:
         if value in (None, ""):
-            return value
+            return None if value == "" else value
         path = Path(value).expanduser()
         return path if path.is_absolute() else (REPO_ROOT / path)
 
@@ -84,6 +175,21 @@ class Settings(BaseSettings):
                 return json.loads(text)
             return [origin.strip() for origin in text.split(",") if origin.strip()]
         return value
+
+    @field_validator("trusted_proxy_ips", mode="before")
+    @classmethod
+    def _split_trusted_proxies(cls, value: Any) -> Any:
+        """Accept a comma-separated string and reject anything that is not a network.
+
+        Validated here rather than at request time: a typo must fail the boot, not quietly
+        disable proxy trust on a deployment that believes it is configured.
+        """
+        if isinstance(value, str):
+            value = [entry.strip() for entry in value.split(",") if entry.strip()]
+        if value is None:
+            return []
+        parse_trusted_proxies(value)  # raises ValueError naming the offending entry
+        return list(value)
 
     @model_validator(mode="after")
     def _require_api_key_in_production(self) -> Settings:
@@ -114,6 +220,18 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment.lower() in {"production", "prod"}
+
+    @property
+    def trusted_proxy_networks(self) -> tuple[Any, ...]:
+        """Parsed forms of ``trusted_proxy_ips`` for the request middleware."""
+        return parse_trusted_proxies(self.trusted_proxy_ips)
+
+    @property
+    def docs_enabled(self) -> bool:
+        """Whether /docs, /redoc and /openapi.json are served."""
+        if self.expose_api_docs is not None:
+            return self.expose_api_docs
+        return not self.is_production
 
 
 @lru_cache

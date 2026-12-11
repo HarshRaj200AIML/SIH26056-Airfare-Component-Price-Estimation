@@ -28,7 +28,15 @@ describe('AppShell', () => {
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content')
 
     const nav = screen.getByRole('navigation', { name: /main navigation/i })
-    expect(within(nav).getAllByRole('link')).toHaveLength(8)
+    expect(within(nav).getAllByRole('link')).toHaveLength(19)
+    expect(within(nav).getByRole('link', { name: /batch prediction/i })).toHaveAttribute(
+      'href',
+      '/batch',
+    )
+    expect(within(nav).getByRole('link', { name: /data intelligence/i })).toHaveAttribute(
+      'href',
+      '/data-intelligence',
+    )
     expect(within(nav).getByRole('link', { name: /buy or wait/i })).toHaveAttribute(
       'href',
       '/advice',
@@ -36,6 +44,38 @@ describe('AppShell', () => {
     expect(within(nav).getByRole('link', { name: /predict fare/i })).toHaveAttribute(
       'href',
       '/predict',
+    )
+    expect(within(nav).getByRole('link', { name: /temporal intelligence/i })).toHaveAttribute(
+      'href',
+      '/temporal-intelligence',
+    )
+    expect(within(nav).getByRole('link', { name: /fare calendar/i })).toHaveAttribute(
+      'href',
+      '/fare-calendar',
+    )
+    expect(within(nav).getByRole('link', { name: /route optimizer/i })).toHaveAttribute(
+      'href',
+      '/route-optimizer',
+    )
+    expect(within(nav).getByRole('link', { name: /anomaly intelligence/i })).toHaveAttribute(
+      'href',
+      '/anomalies',
+    )
+    expect(within(nav).getByRole('link', { name: /smart alerts/i })).toHaveAttribute(
+      'href',
+      '/alerts',
+    )
+    expect(within(nav).getByRole('link', { name: /eco intelligence/i })).toHaveAttribute(
+      'href',
+      '/eco',
+    )
+    expect(within(nav).getByRole('link', { name: /model evaluation/i })).toHaveAttribute(
+      'href',
+      '/model-evaluation',
+    )
+    expect(within(nav).getByRole('link', { name: /model research/i })).toHaveAttribute(
+      'href',
+      '/model-research',
     )
   })
 

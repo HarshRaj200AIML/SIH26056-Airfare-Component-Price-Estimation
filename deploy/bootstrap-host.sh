@@ -175,14 +175,18 @@ cat <<EOF
 Cloud VPS (public domain):
   1. DNS: point the hostname's A/AAAA record at this server's public IP.
   2. cp deploy/.env.production.example $APP_DIR/.env.production && chmod 600 $APP_DIR/.env.production
-     Set DATABASE_URL (sslmode=require), API_KEY (\`openssl rand -hex 32\`), APP_DOMAIN, CORS_ORIGINS.
-  3. cp deploy/docker-compose.prod.yml deploy/Caddyfile $APP_DIR/
-  4. cd $APP_DIR && docker compose --env-file .env.production up -d
+     Set DATABASE_URL (sslmode=require), API_KEY (\`openssl rand -hex 32\`), APP_DOMAIN, CORS_ORIGINS, and
+     TRUSTED_PROXY_IPS to the private range of the web/edge containers (e.g. 172.16.0.0/12) so the
+     per-client rate limiter sees real client addresses, not one shared proxy address.
+  3. cp deploy/docker-compose.prod.yml $APP_DIR/docker-compose.yml && cp deploy/Caddyfile $APP_DIR/
+     (it must be named docker-compose.yml for plain `docker compose` to discover it)
+  4. cd $APP_DIR && API_IMAGE=<released image> docker compose --env-file .env.production up -d
   5. Verify: curl -fsS https://\$APP_DOMAIN/ready
 
 Local host (no domain, no cloud account):
   1. Same .env.production, with APP_DOMAIN=localhost and CORS_ORIGINS=https://localhost
   2. From the repository root:
+       API_IMAGE=${API_IMAGE:-local-api:dev} \\
        docker compose -f deploy/docker-compose.prod.yml -f deploy/docker-compose.local.yml \\
          --env-file deploy/.env.production up -d --build
   3. Verify: curl -k https://localhost/ready   (Caddy uses its internal CA locally)

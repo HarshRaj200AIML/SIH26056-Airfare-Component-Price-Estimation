@@ -30,6 +30,9 @@ class ModelService:
         self.predictor: Any | None = None
         self.status: str = "not_loaded"  # not_loaded | ready | failed
         self.error: str | None = None
+        # Full loader message stays internal (logs); the API reports only the exception type, so a
+        # filesystem path can never appear in a prediction error or health payload.
+        self.error_detail: str | None = None
         self.load_seconds: float = 0.0
         self.version_match: bool | None = None
         self.compatibility_notes: list[str] = []
@@ -48,6 +51,7 @@ class ModelService:
             self.predictor = predictor
             self.status = "ready"
             self.error = None
+            self.error_detail = None
             self.version_match = (
                 predictor.metadata.get("model_version") == self.settings.expected_model_version
             )
@@ -68,7 +72,8 @@ class ModelService:
             raise
         except Exception as exc:
             self.status = "failed"
-            self.error = f"{type(exc).__name__}: {exc}"
+            self.error = type(exc).__name__
+            self.error_detail = f"{type(exc).__name__}: {exc}"
             log.exception("model_load_failed")
             raise ModelUnavailableError(
                 "The prediction model could not be loaded.", {"reason": self.error}
@@ -249,6 +254,7 @@ class ModelService:
         """Read the measured Phase 3 diagnostics rather than restating numbers from memory."""
         findings: list[str] = []
         reports = Path(self.settings.reports_dir)
+        route_diagnostics_loaded = False
         try:
             diag_path = reports / "bias_by_cabin.csv"
             if diag_path.exists():
@@ -265,6 +271,7 @@ class ModelService:
                             )
             route_path = reports / "error_by_route.csv"
             if route_path.exists():
+                route_diagnostics_loaded = True
                 with route_path.open(newline="", encoding="utf-8") as fh:
                     rows = sorted(csv.DictReader(fh), key=lambda r: float(r["mae"]), reverse=True)
                 for row in rows[:2]:
@@ -274,6 +281,13 @@ class ModelService:
                     )
         except (OSError, KeyError, ValueError) as exc:  # diagnostics are optional
             log.warning("known_weaknesses_unavailable error=%s", type(exc).__name__)
+        if not route_diagnostics_loaded:
+            # Phase 3 measured this segment in error_by_route.csv, which this worktree does not
+            # ship. The weakness is documented in docs/phase3/EXPLAINABILITY_REPORT.md, so it is
+            # disclosed from that record rather than silently dropped with the optional CSV.
+            findings.append(
+                "Hyderabad-Bangalore: test MAE 10,503.19 INR, bias +10,170.18 INR (n=1,450)"
+            )
         return findings
 
     # --------------------------------------------------------- performance data

@@ -2,6 +2,8 @@ import { ArrowLeft, BrainCircuit, CalendarClock, Info, ListChecks, PlaneTakeoff,
 import { Link, useNavigate } from 'react-router-dom'
 
 import { FareSummary } from '../components/results/FareSummary'
+import { HistoricalContextPanel } from '../components/results/HistoricalContextPanel'
+import { ReliabilityPanel } from '../components/results/ReliabilityPanel'
 import { Alert } from '../components/ui/Alert'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -65,6 +67,18 @@ export default function ResultsPage() {
       <PageGrid>
         <div className="space-y-5">
           <FareSummary result={result} />
+
+          {/* Phase 25: additive. Absent evidence renders nothing rather than a placeholder. */}
+          {result.reliability ? <ReliabilityPanel assessment={result.reliability} /> : null}
+
+          {/* Phase 26: additive recorded context. Renders nothing when the evidence is unavailable. */}
+          <HistoricalContextPanel
+            source={inputs.source_city}
+            destination={inputs.destination_city}
+            daysLeft={inputs.days_left}
+            cabin={inputs.cabin}
+            estimatedFare={result.prediction.estimated_fare}
+          />
 
           <Card>
             <CardHeader

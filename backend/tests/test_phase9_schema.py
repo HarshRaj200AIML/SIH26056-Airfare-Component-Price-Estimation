@@ -43,6 +43,9 @@ PHASE9_TABLES = {
     "eco_estimates",
 }
 PHASE9_REVISION = "0002_create_intelligence_tables"
+#: Head after Phase 16's additive migration. Phase 9's tables must survive the later revision, so
+#: the assertion checks the schema, not only the version string.
+HEAD_REVISION = "0004_phase23_fare_observations"
 PHASE4_REVISION = "0001_create_prediction_history"
 
 
@@ -107,7 +110,8 @@ def test_upgrade_creates_every_table_and_keeps_phase4(migrated_sqlite):
     assert PHASE9_TABLES <= tables
     assert PHASE4_TABLE in tables, "the additive migration must not disturb prediction_history"
     version = engine.connect().execute(text("SELECT version_num FROM alembic_version")).scalar()
-    assert version == PHASE9_REVISION
+    assert version == HEAD_REVISION
+    assert PHASE9_TABLES <= tables
 
 
 def test_orm_metadata_matches_the_migrated_schema(migrated_sqlite):

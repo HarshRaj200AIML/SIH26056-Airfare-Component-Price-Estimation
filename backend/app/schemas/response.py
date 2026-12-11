@@ -7,6 +7,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from backend.app.schemas.reliability import ReliabilityAssessment
+
 DISCLAIMER_TEXT = (
     "Model estimate from historical dataset patterns — not a live airline quotation. No departure "
     "date or booking timestamp exists in the training data, so no calendar, seasonal or "
@@ -51,6 +53,14 @@ class PredictionResponse(BaseModel):
     persisted: bool = Field(description="Whether the record was written to prediction history.")
     created_at: datetime
     message: str = "Estimated airfare generated successfully."
+    reliability: ReliabilityAssessment | None = Field(
+        default=None,
+        description=(
+            "Phase 25 reliability assessment: category, empirical interval, evidence sufficiency "
+            "and input OOD flags. Additive — null when the reliability evidence is unavailable. "
+            "The category is not a probability."
+        ),
+    )
 
 
 class FeatureContribution(BaseModel):

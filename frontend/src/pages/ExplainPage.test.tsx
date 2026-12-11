@@ -1,10 +1,17 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
 import { PredictionProvider } from '../context/PredictionContext'
-import { explanationResponse, predictionResponse } from '../tests/fixtures'
+import { predictionResponse } from '../tests/fixtures'
+import {
+  explanationAnswerResponse,
+  explanationAnswerUnsupportedResponse,
+  PHASE19_DISCLAIMER,
+  predictionExplanationResponse,
+} from '../tests/fixturesPhase19'
 import { server } from '../tests/server'
 import ExplainPage from './ExplainPage'
 
@@ -35,16 +42,21 @@ function renderPage() {
   )
 }
 
+function useExplanationApi() {
+  let body: Record<string, unknown> | null = null
+  server.use(
+    http.post('/api/v1/explanations/predict', async ({ request: httpRequest }) => {
+      body = (await httpRequest.json()) as Record<string, unknown>
+      return HttpResponse.json(predictionExplanationResponse)
+    }),
+  )
+  return () => body
+}
+
 describe('ExplainPage', () => {
-  it('requests a real explanation and renders the returned SHAP values', async () => {
+  it('requests the Phase 19 explanation and renders the reconciled SHAP values', async () => {
     seed()
-    let body: Record<string, unknown> | null = null
-    server.use(
-      http.post('/api/v1/predict/explain', async ({ request: httpRequest }) => {
-        body = (await httpRequest.json()) as Record<string, unknown>
-        return HttpResponse.json(explanationResponse)
-      }),
-    )
+    const lastBody = useExplanationApi()
 
     renderPage()
 
@@ -53,16 +65,23 @@ describe('ExplainPage', () => {
     expect(screen.getAllByText('−₹2,900.15').length).toBeGreaterThan(0)
     expect(screen.getByText('Class')).toBeInTheDocument()
     expect(screen.getByText(/matches the estimate/i)).toBeInTheDocument()
-    expect(body).toMatchObject({ ...request, top_k: 12 })
+    // Baseline + displayed contributions + omitted remainder reconstructs the served estimate.
+    expect(screen.getAllByText(/−₹1,910\.28/).length).toBeGreaterThan(0)
+    expect(lastBody()).toMatchObject({ ...request, top_k: 12 })
   })
 
-  it('shows the methodology and causal caveat from the response', async () => {
+  it('shows the deterministic prose, methodology, caveat and exact disclaimer', async () => {
     seed()
+    useExplanationApi()
+
     renderPage()
 
-    expect(await screen.findByText(explanationResponse.methodology)).toBeInTheDocument()
-    expect(screen.getByText(explanationResponse.caveat)).toBeInTheDocument()
+    expect(await screen.findByText(predictionExplanationResponse.human.summary)).toBeInTheDocument()
+    expect(screen.getByText(predictionExplanationResponse.human.strongest_influence)).toBeInTheDocument()
+    expect(screen.getByText(predictionExplanationResponse.methodology)).toBeInTheDocument()
+    expect(screen.getByText(predictionExplanationResponse.caveat)).toBeInTheDocument()
     expect(screen.getAllByText(/not causal/i).length).toBeGreaterThan(0)
+    expect(screen.getByText(PHASE19_DISCLAIMER)).toBeInTheDocument()
   })
 
   it('shows the empty state when nothing has been predicted', () => {
@@ -73,7 +92,7 @@ describe('ExplainPage', () => {
   it('renders the API error when the explanation fails', async () => {
     seed()
     server.use(
-      http.post('/api/v1/predict/explain', () =>
+      http.post('/api/v1/explanations/predict', () =>
         HttpResponse.json(
           {
             success: false,
@@ -92,5 +111,83 @@ describe('ExplainPage', () => {
     // artifact instead of looping the user through an identical failure.
     expect(screen.getByRole('alert')).toHaveTextContent(/best_model\.joblib/i)
     expect(screen.queryByRole('button', { name: /try again/i })).not.toBeInTheDocument()
+  })
+})
+
+describe('ExplainPage explanation assistant', () => {
+  it('answers a supported question from the computed explanation', async () => {
+    seed()
+    useExplanationApi()
+    let askBody: Record<string, unknown> | null = null
+    server.use(
+      http.post('/api/v1/explanations/ask', async ({ request: httpRequest }) => {
+        askBody = (await httpRequest.json()) as Record<string, unknown>
+        return HttpResponse.json(explanationAnswerResponse)
+      }),
+    )
+
+    const user = userEvent.setup()
+    renderPage()
+
+    await user.click(await screen.findByRole('button', { name: 'What increased my fare?' }))
+
+    expect(await screen.findByText(explanationAnswerResponse.answer)).toBeInTheDocument()
+    expect(screen.getByText('Grounded in this explanation')).toBeInTheDocument()
+    expect(screen.getByText('positive:days_left=944.20')).toBeInTheDocument()
+    expect(askBody).toMatchObject({
+      ...request,
+      question: 'What increased my fare?',
+      top_k: 10,
+    })
+  })
+
+  it('refuses an unsupported question instead of inventing a reason', async () => {
+    seed()
+    useExplanationApi()
+    server.use(
+      http.post('/api/v1/explanations/ask', () =>
+        HttpResponse.json(explanationAnswerUnsupportedResponse),
+      ),
+    )
+
+    const user = userEvent.setup()
+    renderPage()
+
+    await user.type(
+      await screen.findByLabelText(/ask about this estimate/i),
+      'Will it rain tomorrow in Mumbai?',
+    )
+    const form = screen.getByRole('button', { name: 'Ask' }).closest('form')
+    expect(form).not.toBeNull()
+    await user.click(within(form as HTMLElement).getByRole('button', { name: 'Ask' }))
+
+    expect(
+      await screen.findByText(explanationAnswerUnsupportedResponse.answer),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Not answerable from this explanation')).toBeInTheDocument()
+  })
+
+  it('shows the assistant error when the question endpoint fails', async () => {
+    seed()
+    useExplanationApi()
+    server.use(
+      http.post('/api/v1/explanations/ask', () =>
+        HttpResponse.json(
+          {
+            success: false,
+            error: { code: 'MODEL_UNAVAILABLE', message: 'Explanation service unavailable.' },
+            request_id: 'req-10',
+          },
+          { status: 503 },
+        ),
+      ),
+    )
+
+    const user = userEvent.setup()
+    renderPage()
+
+    await user.click(await screen.findByRole('button', { name: 'Why this price?' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/explanation service unavailable/i)
   })
 })

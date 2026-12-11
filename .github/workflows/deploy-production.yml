@@ -113,8 +113,23 @@ jobs:
           ssh -o StrictHostKeyChecking=accept-new "${PRODUCTION_USER}@${PRODUCTION_HOST}" bash -s <<'EOF'
             set -euo pipefail
             mkdir -p /srv/sih26056/backups
-            docker compose exec -T db pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB" \
-              > "/srv/sih26056/backups/pre-deploy-$(date -u +%Y%m%dT%H%M%SZ).dump"
+            # There is no `db` service to exec into: deploy/docker-compose.prod.yml reaches an
+            # external PostgreSQL through DATABASE_URL. Read that URL from the running api
+            # container and dump with the postgres 16 client image already used by the dev stack,
+            # so the client matches the server major version. The SQLAlchemy driver suffix
+            # (+psycopg2) is not valid in a libpq URI.
+            cid="$(docker ps -q --filter label=com.docker.compose.project=sih26056-prod --filter label=com.docker.compose.service=api | head -n1)"
+            if [ -z "$cid" ]; then
+              echo "no running api container: first deployment, nothing to back up yet"
+              exit 0
+            fi
+            url="$(docker exec "$cid" printenv DATABASE_URL)"
+            libpq="${url/postgresql+psycopg2:/postgresql:}"
+            dest="/srv/sih26056/backups/pre-deploy-$(date -u +%Y%m%dT%H%M%SZ).dump"
+            docker run --rm -e PGDATABASE_URL="$libpq" postgres:16-alpine \
+              pg_dump --format=custom --no-owner --dbname="$PGDATABASE_URL" > "$dest"
+            test -s "$dest" || { echo "::error::database backup is empty; refusing to migrate"; exit 1; }
+            echo "backup written: $dest"
           EOF
       - name: Deploy and migrate
         env:
@@ -125,9 +140,11 @@ jobs:
           ssh -o StrictHostKeyChecking=accept-new "${PRODUCTION_USER}@${PRODUCTION_HOST}" bash -s <<EOF
             set -euo pipefail
             cd /srv/sih26056
-            TAG="${IMAGE_TAG}" docker compose pull api
-            TAG="${IMAGE_TAG}" docker compose run --rm api alembic -c backend/alembic.ini upgrade head
-            TAG="${IMAGE_TAG}" docker compose up -d --no-deps api
+            # deploy/docker-compose.prod.yml declares `image: ${API_IMAGE:?...}`, and the host file is
+            # installed as docker-compose.yml. Setting TAG alone left the old image in place.
+            API_IMAGE="${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}" docker compose pull api
+            API_IMAGE="${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}" docker compose run --rm api alembic -c backend/alembic.ini upgrade head
+            API_IMAGE="${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}" docker compose up -d --no-deps api
           EOF
       - name: Verify health, readiness and a real prediction
         env:
@@ -159,5 +176,5 @@ jobs:
             exit 1
           fi
           ssh -o StrictHostKeyChecking=accept-new "${PRODUCTION_USER}@${PRODUCTION_HOST}" \
-            "cd /srv/sih26056 && IMAGE='${previous}' docker compose up -d --no-deps api"
+            "cd /srv/sih26056 && API_IMAGE='${previous}' docker compose up -d --no-deps api"
           echo "rolled back to ${previous}"

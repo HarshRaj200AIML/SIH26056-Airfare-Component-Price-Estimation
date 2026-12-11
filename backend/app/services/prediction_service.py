@@ -18,6 +18,7 @@ from backend.app.core.logging import get_logger
 from backend.app.database.connection import Database
 from backend.app.database.repository import PredictionRepository
 from backend.app.schemas.prediction import ExplanationRequest, PredictionRequest
+from backend.app.schemas.reliability import ReliabilityAssessment
 from backend.app.schemas.response import (
     DISCLAIMER_TEXT,
     ExplanationResponse,
@@ -41,11 +42,15 @@ class PredictionService:
         model: ModelService,
         database: Database,
         explanation: ExplanationService | None = None,
+        reliability: Any | None = None,
     ):
         self.settings = settings
         self.model = model
         self.database = database
         self.explanation = explanation
+        # Phase 25: optional read-only reliability service. Absent evidence is a supported state —
+        # the prediction is served exactly as before and ``reliability`` is null.
+        self.reliability = reliability
 
     # ------------------------------------------------------------------ helpers
     def _model_ref(self) -> ModelRef:
@@ -101,6 +106,29 @@ class PredictionService:
             return False
 
     # ------------------------------------------------------------------ predict
+    def _reliability(
+        self, result: dict[str, Any], estimate: FareEstimate
+    ) -> ReliabilityAssessment | None:
+        """Phase 25 assessment. Never blocks or alters the estimate itself."""
+        if self.reliability is None:
+            return None
+        try:
+            assessment = self.reliability.assess(
+                result.get("inputs_used", {}),
+                estimate.estimated_fare,
+                served_interval={
+                    "lower": result.get("interval_lower"),
+                    "upper": result.get("interval_upper"),
+                },
+            )
+            return ReliabilityAssessment(**assessment)
+        except Exception as exc:  # evidence missing or malformed: serve the estimate regardless
+            log.warning(
+                "reliability_unavailable reason=%s",
+                type(exc).__name__,
+            )
+            return None
+
     def estimate(self, payload: PredictionRequest, request_id: str) -> PredictionResponse:
         started = time.perf_counter()
         result = self.model.predict(payload.to_payload())
@@ -128,6 +156,7 @@ class PredictionService:
             disclaimer=DISCLAIMER_TEXT,
             persisted=persisted,
             created_at=datetime.now(UTC),
+            reliability=self._reliability(result, estimate),
         )
 
     # ------------------------------------------------------------------ explain

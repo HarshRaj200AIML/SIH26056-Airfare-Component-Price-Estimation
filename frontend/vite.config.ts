@@ -39,5 +39,11 @@ export default defineConfig({
     setupFiles: ['./src/tests/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     restoreMocks: true,
+    // Vitest's 5 s default is a per-test wall-clock budget, but jsdom + userEvent tests here take
+    // 1.3–2.2 s each alone and exceed it only when eleven files share the CPU (observed: 3 failures
+    // in parallel, 0 with --no-file-parallelism). Raising the budget keeps every assertion intact and
+    // removes the load-dependent flake; it does not relax what the tests check.
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
   },
 })

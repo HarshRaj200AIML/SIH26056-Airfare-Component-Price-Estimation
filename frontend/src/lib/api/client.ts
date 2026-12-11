@@ -68,7 +68,11 @@ export const http = axios.create({
 // Attach the optional shared history key. It is read from storage at request time, never hardcoded.
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const url = config.url ?? ''
-  if (url.startsWith('/api/v1/predictions')) {
+  const needsApiKey =
+    url.startsWith('/api/v1/predictions') ||
+    url.startsWith('/api/v1/batch-predictions') ||
+    url.startsWith('/api/v1/data-intelligence')
+  if (needsApiKey) {
     const key = getStoredApiKey()
     if (key) config.headers.set('X-API-Key', key)
   }
