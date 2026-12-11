@@ -78,7 +78,7 @@ def test_cooldown_suppresses_a_different_estimate(isolated_client, monkeypatch) 
     service = client.app.state.alert_service
     fares = iter([5_000.0, 4_000.0])
 
-    def fake_estimate(row, duration):  # noqa: ANN001 - matches the service signature
+    def fake_estimate(row, duration):
         return next(fares), "IndiGo", 3_000.0, 7_000.0
 
     monkeypatch.setattr(service, "_estimate_for", fake_estimate)
@@ -134,7 +134,7 @@ def test_estimate_change_fires_beyond_tolerance(isolated_client, monkeypatch) ->
     service = client.app.state.alert_service
     fares = iter([4_000.0, 5_000.0])
 
-    def fake_estimate(row, duration):  # noqa: ANN001
+    def fake_estimate(row, duration):
         return next(fares), "IndiGo", 3_000.0, 7_000.0
 
     monkeypatch.setattr(service, "_estimate_for", fake_estimate)

@@ -34,8 +34,8 @@ from typing import Any
 from backend.app.core.config import Settings
 from backend.app.core.logging import get_logger
 from backend.app.schemas.anomaly import (
-    AnomalyDetectRequest,
     AnomalyDetection,
+    AnomalyDetectRequest,
     AnomalySummaryResponse,
     ReferenceBaseline,
 )

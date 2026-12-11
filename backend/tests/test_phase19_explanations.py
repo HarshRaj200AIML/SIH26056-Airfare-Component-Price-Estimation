@@ -12,7 +12,6 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.core.config import Settings
 from backend.app.main import create_app
 from backend.app.schemas.response import FeatureContribution
 from backend.app.services.prediction_explanation import (

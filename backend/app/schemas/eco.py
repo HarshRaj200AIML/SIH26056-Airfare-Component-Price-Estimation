@@ -16,7 +16,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from backend.app.utils.validators import ensure_finite, normalise_cabin
+from backend.app.utils.validators import normalise_cabin
 
 CabinName = Literal["Economy", "Business"]
 DataQuality = Literal["approximate", "estimated", "operational"]

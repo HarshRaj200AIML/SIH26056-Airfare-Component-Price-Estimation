@@ -39,8 +39,8 @@ from backend.app.schemas.alerts import (
     AlertsListResponse,
     AlertUpdateRequest,
     EvaluateAllResponse,
-    NotificationsListResponse,
     NotificationOut,
+    NotificationsListResponse,
 )
 from backend.app.services.model_service import ModelService
 from backend.app.services.notification import NotificationDispatcher

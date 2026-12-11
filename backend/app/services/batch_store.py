@@ -15,7 +15,7 @@ import threading
 import uuid
 from collections import OrderedDict
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from backend.app.core.config import Settings
@@ -47,7 +47,7 @@ class BatchJob:
     prediction: dict[str, Any] | None = None
 
     def is_expired(self, now: datetime | None = None) -> bool:
-        return (now or datetime.now(timezone.utc)) >= self.expires_at
+        return (now or datetime.now(UTC)) >= self.expires_at
 
 
 class BatchJobStore:
@@ -60,7 +60,7 @@ class BatchJobStore:
 
     # ------------------------------------------------------------------ write
     def create(self, **kwargs: Any) -> BatchJob:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         job = BatchJob(
             job_id=uuid.uuid4().hex,
             uploaded_at=now,
@@ -93,7 +93,7 @@ class BatchJobStore:
 
     # ------------------------------------------------------------------- read
     def get(self, job_id: str, owner: str) -> BatchJob:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         with self._lock:
             self._sweep_locked(now)
             job = self._jobs.get(job_id)

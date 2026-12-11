@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 ModelKey = Literal[
     "original_random_forest", "rf_tuned", "extra_trees", "gradient_boosting", "hist_gradient_boosting"

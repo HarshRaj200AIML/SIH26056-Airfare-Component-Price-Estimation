@@ -195,7 +195,7 @@ def test_unevaluated_test_metrics_are_null_not_empty_string(research_client):
     """Regression: an empty CSV cell used to leak through as "" instead of null."""
     rows = research_client.get("/api/v1/model-research/comparison").json()["rows"]
 
-    baseline = [row for row in rows if row["stage"] == "baseline"][0]
+    baseline = next(row for row in rows if row["stage"] == "baseline")
     assert baseline["test_mae"] == pytest.approx(2613.2787)
     assert all(row["test_mae"] is None for row in rows if row["stage"] != "frozen" and row is not baseline)
 
@@ -206,12 +206,12 @@ def test_segments_flag_small_samples(research_client):
     assert body["dimension"] == "route"
     assert body["count"] == 2
     assert body["available_dimensions"] == ["route"]
-    small = [item for item in body["items"] if item["group"] == "Chennai-Kolkata"][0]
+    small = next(item for item in body["items"] if item["group"] == "Chennai-Kolkata")
     assert small["sufficient_sample"] is False
     assert small["n"] == 42
     # booleans are real booleans in the payload, not "True"/"False" strings
     assert isinstance(small["sufficient_sample"], bool)
-    big = [item for item in body["items"] if item["group"] == "Hyderabad-Bangalore"][0]
+    big = next(item for item in body["items"] if item["group"] == "Hyderabad-Bangalore")
     assert big["sufficient_sample"] is True
 
 

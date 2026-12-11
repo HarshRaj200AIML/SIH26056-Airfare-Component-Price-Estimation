@@ -8,10 +8,10 @@ Date: 2026-12-11
 
 The public source repository is created and pushed.
 
-- Repository: https://github.com/HarshRaj200AIML/SIH26056-Airfare-Price-Estimation
+- Repository: https://github.com/HarshRaj200AIML/SIH26056-Airfare-Component-Price-Estimation
 - Visibility: public
 - Default branch: main
-- Latest commit: `bf73bf7658fc8adeea73ddceb72e2e7478473894`
+- Latest commit at report creation: `bf73bf7658fc8adeea73ddceb72e2e7478473894`
 
 ## Commit history
 

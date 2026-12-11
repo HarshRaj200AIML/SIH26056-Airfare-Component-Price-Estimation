@@ -86,7 +86,7 @@ def test_template_columns_are_the_real_model_schema(client):
     assert header[7:] == ["departure_slot", "arrival_slot"]
     predictor = client.app.state.model_service.ensure_ready()
     for sample in rows[1:]:
-        clean, _ = predictor.validate_payload(dict(zip(header, sample)))
+        clean, _ = predictor.validate_payload(dict(zip(header, sample, strict=True)))
         assert clean["cabin"] in predictor.schema["categories"]["class"]
     assert response.headers["content-disposition"].endswith('.csv"')
 

@@ -72,7 +72,7 @@ class Distribution:
 
 
 _cache_lock = threading.Lock()
-_cache: dict[str, "_Corpus | None"] = {}
+_cache: dict[str, _Corpus | None] = {}
 
 
 class _Corpus:
@@ -92,7 +92,7 @@ class _Corpus:
         for (source, destination), block in frame.groupby(["source_city", "destination_city"]):
             durations = block["duration"].astype(float)
             self._route_duration[(source, destination)] = round(float(durations.median()), 2)
-            self._route_rows[(source, destination)] = int(len(block))
+            self._route_rows[(source, destination)] = len(block)
 
         # --- fare distributions ---------------------------------------------------------------
         self._groups: dict[tuple[str, str, str, str | None], Any] = {}
@@ -122,14 +122,14 @@ class _Corpus:
                     )
                 ] = Distribution(
                     group=group,
-                    n=int(len(prices_block)),
+                    n=len(prices_block),
                     median=median,
                     mad=mad,
                     p10=float(prices_block.quantile(0.10)),
                     p90=float(prices_block.quantile(0.90)),
                     mean=float(prices_block.mean()),
                 )
-        self.rows = int(len(prices))
+        self.rows = len(prices)
 
     # ------------------------------------------------------------------ lookups
     def route_duration(self, source: str, destination: str) -> float | None:

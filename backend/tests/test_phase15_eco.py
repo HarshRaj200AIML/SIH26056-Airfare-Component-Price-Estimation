@@ -12,8 +12,8 @@ from fastapi.testclient import TestClient
 
 from backend.app.services.eco_service import (
     CABIN_MULTIPLIERS,
-    CO2E_FACTOR_KG_PER_PKM,
     CO2_FACTOR_KG_PER_PKM,
+    CO2E_FACTOR_KG_PER_PKM,
     PER_STOP_UPLIFT,
     haversine_km,
     route_distance_km,

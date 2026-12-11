@@ -38,7 +38,7 @@ def sha256(path: Path) -> str:
 
 
 def fingerprint(df: pd.DataFrame) -> str:
-    columns = MODEL_FEATURES + [TARGET]
+    columns = [*MODEL_FEATURES, TARGET]
     hashed = pd.util.hash_pandas_object(df[columns], index=False).to_numpy(dtype=np.uint64)
     return hashlib.sha256("|".join(columns).encode() + hashed.tobytes()).hexdigest()
 

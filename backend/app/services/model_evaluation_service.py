@@ -460,7 +460,6 @@ class ModelEvaluationService:
             is_baseline = key == "original_random_forest"
             meta = data["candidates_meta"].get(key, {})
             timings = meta.get("timings", {})
-            search = meta.get("search")
             latency = performance.get(key, {}).get("1000_rows", {}).get("median_ms")
             if is_baseline:
                 configuration = data["baseline"].get("params", {})

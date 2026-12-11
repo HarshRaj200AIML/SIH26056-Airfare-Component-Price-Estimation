@@ -6,25 +6,28 @@ Date: 2026-12-11
 
 **DEPLOYED**
 
-Public repository: https://github.com/HarshRaj200AIML/SIH26056-Airfare-Price-Estimation
+Public repository: https://github.com/HarshRaj200AIML/SIH26056-Airfare-Component-Price-Estimation
 
 ## Render backend
 
-**NOT DEPLOYED**
+**DEPLOYED — NOT READY**
 
-Deployment configuration was added as `render.yaml`, and the Dockerfile was updated to use the hosting
-provider's `PORT` environment variable. Live deployment requires Render account access and the account
-owner to approve creation of the service.
+Render service: https://sih26056-airfare-component-price.onrender.com
 
-No Render URL was fabricated.
+The container starts, but `/health` reports `degraded` and `/ready` returns HTTP 503 because the latest
+scikit-learn release cannot deserialize the original Phase 3 model. The same model loads successfully
+with scikit-learn 1.9.1, so the runtime dependency is being pinned to that verified version. The model
+artifact has not been modified or retrained.
+
+The free instance may spin down after inactivity. Persistence and database migrations are disabled.
 
 ## Vercel frontend
 
 **NOT DEPLOYED**
 
-Deployment configuration was added as `frontend/vercel.json`. The Vercel CLI was invoked and two browser
-login attempts were made, but `npx vercel whoami` remained logged out. Live deployment requires confirmed
-Vercel authentication.
+Deployment configuration was added as `frontend/vercel.json`. Vercel CLI authentication is now verified,
+but frontend production deployment is waiting for a real backend URL so its API base cannot be a fake or
+same-origin route that does not exist on Vercel.
 
 No Vercel URL was fabricated.
 

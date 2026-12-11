@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import csv
 import io
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from backend.app.services.batch_store import BatchJob
@@ -172,10 +172,10 @@ def _metadata_rows(job: BatchJob) -> list[tuple[str, Any]]:
     summary = job.validation_summary
     prediction = job.prediction or {}
     prediction_summary = prediction.get("summary", {})
-    uploaded = job.uploaded_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    uploaded = job.uploaded_at.astimezone(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
     return [
         ("Report", "Batch airfare prediction results"),
-        ("Generated at", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")),
+        ("Generated at", datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")),
         ("Job reference", job.job_id),
         ("Uploaded file", guard_text(job.filename)),
         ("Uploaded at", uploaded),

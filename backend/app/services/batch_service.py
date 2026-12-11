@@ -19,9 +19,10 @@ import io
 import math
 import re
 import time
-from datetime import datetime, timezone
+from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from backend.app.core.config import Settings
 from backend.app.core.exceptions import NotFoundError, UnsupportedRequestError
@@ -118,7 +119,7 @@ def _row_model(row: dict[str, Any]) -> RowResult:
 
 
 def _stamp(moment: datetime) -> str:
-    return moment.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    return moment.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
 
 class BatchPredictionService:
@@ -297,7 +298,7 @@ class BatchPredictionService:
             "rows": rows,
             "summary": summary.model_dump(),
             "model_version": model_version,
-            "generated_at": _stamp(datetime.now(timezone.utc)),
+            "generated_at": _stamp(datetime.now(UTC)),
             "evaluation_enabled": evaluation,
         }
         log.info(
@@ -685,4 +686,4 @@ def _predictor_warning(text: str) -> str:
     return text.replace("_", " ").capitalize()
 
 
-__all__ = ["BatchPredictionService", "PROCESSING_TIME_LIMIT", "SORTS"]
+__all__ = ["PROCESSING_TIME_LIMIT", "SORTS", "BatchPredictionService"]

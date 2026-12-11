@@ -12,7 +12,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from backend.app.schemas.prediction import PredictionRequest
-from backend.app.schemas.response import FareEstimate, ModelRef
+from backend.app.schemas.response import ModelRef
 from backend.app.utils.validators import ensure_finite
 
 Classification = Literal["normal", "unusual", "highly_unusual"]

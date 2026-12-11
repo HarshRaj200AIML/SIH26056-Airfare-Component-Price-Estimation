@@ -26,7 +26,7 @@ that keeps the API port unreachable except from the proxy.
 from __future__ import annotations
 
 import ipaddress
-from typing import Iterable, Sequence
+from collections.abc import Iterable, Sequence
 
 #: Entries that would make the forwarded header client-controlled. Refused, never normalised.
 WILDCARD_PROXY_TOKENS = frozenset({"*", "0.0.0.0/0", "::/0"})

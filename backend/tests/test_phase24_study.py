@@ -18,15 +18,14 @@ from backend.app.ml.experiments.phase24.config import (
     EXPERIMENTS_DIR,
     MAX_CANDIDATES_PER_FAMILY,
     PHASE3_MODEL_PATH,
-    Phase24Error,
     REPO_ROOT,
+    Phase24Error,
     assert_isolated_path,
     make_experiment_id,
 )
 from backend.app.ml.experiments.phase24.ensemble import WeightedEnsemble
 from backend.app.ml.experiments.phase24.metrics import extended_metrics, segment_metrics
 from src.evaluation.metrics import regression_metrics
-
 
 # ------------------------------------------------------------------ isolation guards
 
@@ -64,7 +63,7 @@ def test_candidate_grid_contains_only_available_families():
 
 
 def test_optional_library_status_is_explicit():
-    for name, status in registry.optional_availability().items():
+    for _name, status in registry.optional_availability().items():
         assert status["status"] in {"AVAILABLE", "NOT AVAILABLE"}
         if not status["available"]:
             assert status["version"] is None
@@ -128,7 +127,7 @@ class _Stub:
     def __init__(self, value: float):
         self.value = value
 
-    def predict(self, X):  # noqa: ARG002 - stub
+    def predict(self, X):
         return np.full(len(X), self.value)
 
 

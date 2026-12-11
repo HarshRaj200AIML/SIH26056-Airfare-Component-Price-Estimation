@@ -36,6 +36,7 @@ Pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.2.0
 python-dateutil==4.0.0
+python-multipart==0.0.20
 PyYAML==6.0.3
 requests==2.34.2
 ruff==0.17.5
