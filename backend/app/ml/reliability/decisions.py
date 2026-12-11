@@ -116,7 +116,8 @@ def reliability_decision(*, segment: dict[str, Any] | None, global_mae: float | 
             "no material bias and no out-of-distribution flag."
         )
 
-    assert category in RELIABILITY_CATEGORIES
+    if category not in RELIABILITY_CATEGORIES:
+        raise RuntimeError("Internal reliability category invariant violated.")
     return {
         "category": category,
         "confidence_is_probability": False,

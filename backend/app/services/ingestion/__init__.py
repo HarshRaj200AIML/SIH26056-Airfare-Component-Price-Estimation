@@ -14,6 +14,7 @@ No adapter scrapes a website. A provider that only offers a web UI has no adapte
 from __future__ import annotations
 
 import json
+import urllib.parse
 import urllib.request
 from abc import ABC, abstractmethod
 from collections.abc import Callable
@@ -240,8 +241,11 @@ class AuthorizedApiProviderAdapter(ProviderAdapter):
     # ------------------------------------------------------------------- fetch
     @staticmethod
     def _http_get(url: str, headers: dict[str, str], timeout: int) -> bytes:
+        parsed_url = urllib.parse.urlsplit(url)
+        if parsed_url.scheme not in {"http", "https"} or not parsed_url.hostname:
+            raise ValueError("Provider endpoint must be an absolute HTTP or HTTPS URL.")
         request = urllib.request.Request(url, headers=headers, method="GET")
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec B310
             return response.read()
 
     def fetch(self) -> ApiFetchResult:

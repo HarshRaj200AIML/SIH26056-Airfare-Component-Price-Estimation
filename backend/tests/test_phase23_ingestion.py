@@ -19,6 +19,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, inspect, text
 
 from backend.app.main import create_app
+from backend.app.services.ingestion import AuthorizedApiProviderAdapter
 from backend.tests.conftest import make_settings, run_migrations
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -100,6 +101,11 @@ def test_authorized_provider_import_is_refused_when_unconfigured(isolated_client
     body = response.json()
     assert body["error"]["code"] == "PROVIDER_NOT_CONFIGURED"
     assert "unavailable" in body["error"]["message"].lower()
+
+
+def test_authorized_provider_rejects_non_http_endpoint_schemes():
+    with pytest.raises(ValueError, match="absolute HTTP or HTTPS URL"):
+        AuthorizedApiProviderAdapter._http_get("file:///etc/passwd", {}, timeout=1)
 
 
 # --------------------------------------------------------------------------- preview

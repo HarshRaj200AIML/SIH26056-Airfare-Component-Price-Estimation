@@ -20,6 +20,7 @@ is labelled ``experimental_not_active``. No candidate is ever promoted.
 from __future__ import annotations
 
 import json
+import logging
 import time
 from collections.abc import Iterable
 from datetime import UTC, datetime
@@ -56,6 +57,8 @@ from .ensemble import WeightedEnsemble
 from .metrics import all_segments, extended_metrics, route_cabin_metrics, segment_frame
 from .runner import run_experiment, verify_active_model
 
+log = logging.getLogger(__name__)
+
 FINALISTS_PER_FAMILY = 2
 # The documented Phase 3 weak segment is the whole Hyderabad -> Bangalore route on the test split
 # (all cabins, n=1450, median actual 38,099). The Business-only slice of that route is a different
@@ -91,9 +94,17 @@ def load_records(stage: str | None = None) -> list[dict[str, Any]]:
     if not EXPERIMENTS_DIR.exists():
         return out
     for record_path in sorted(EXPERIMENTS_DIR.glob("*/record.json")):
+        record: dict[str, Any] | None = None
         try:
-            record = json.loads(record_path.read_text(encoding="utf-8"))
-        except Exception:
+            loaded_record = json.loads(record_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            log.warning("experiment_record_unreadable path=%s reason=%s", record_path, exc)
+        else:
+            if isinstance(loaded_record, dict):
+                record = loaded_record
+            else:
+                log.warning("experiment_record_invalid path=%s", record_path)
+        if record is None:
             continue
         if stage and record.get("stage") != stage:
             continue

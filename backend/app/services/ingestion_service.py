@@ -340,7 +340,8 @@ class IngestionService:
                 )
                 if attempt < attempts:
                     time.sleep(self.settings.ingestion_retry_base_delay_seconds * attempt)
-        assert last is not None
+        if last is None:
+            raise RuntimeError("Ingestion retry loop completed without an attempt.")
         raise last
 
     @staticmethod
