@@ -40,4 +40,4 @@ ENTRYPOINT ["/app/backend/docker-entrypoint.sh"]
 # defaults to trusting 127.0.0.1 only, so behind the web/edge containers it would either
 # ignore the real chain (one shared rate-limit bucket) or, widened to '*', trust a
 # client-supplied header. One owner for that decision, and it is testable in-process.
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
+CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-proxy-headers"]

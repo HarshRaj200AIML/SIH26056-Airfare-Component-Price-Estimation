@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sih26056-airfare-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_JSON
+        value: true
+      - key: PERSISTENCE_ENABLED
+        value: false
+      - key: EXPOSE_API_DOCS
+        value: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: TRUSTED_PROXY_IPS
+        value: ""
