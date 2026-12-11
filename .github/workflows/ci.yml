@@ -38,6 +38,8 @@ jobs:
         run: ruff check backend qa
       - name: Bandit (backend only, tests excluded)
         run: bandit -q -r backend -x backend/tests -f txt
+      - name: Generate Phase 2 data artifacts (no model training)
+        run: python -m src.run_pipeline
       - name: Phase 2/3 regression tests
         run: pytest tests -q --junitxml=reports/junit-phase23.xml
       - name: Phase 4 backend tests with coverage
