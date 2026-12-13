@@ -146,12 +146,20 @@ jobs:
       - name: Smoke-test backend health and Phase 26 evidence
         run: |
           docker run -d --name sih26056-api-ci -p 8000:8000 \
-            -e PERSISTENCE_ENABLED=false sih26056-backend:ci
+            -e PERSISTENCE_ENABLED=false -e RUN_MIGRATIONS=false sih26056-backend:ci
           trap 'docker rm -f sih26056-api-ci >/dev/null 2>&1 || true' EXIT
+          ready=0
           for attempt in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:8000/ready >/dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:8000/ready >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
             sleep 2
           done
+          if [ "$ready" -ne 1 ]; then
+            docker logs sih26056-api-ci
+            exit 1
+          fi
           curl -fsS http://127.0.0.1:8000/api/v1/temporal-intelligence/routes/Delhi/Mumbai >/dev/null
           curl -fsS http://127.0.0.1:8000/api/v1/temporal-intelligence/booking-windows >/dev/null
       - name: Build frontend image
