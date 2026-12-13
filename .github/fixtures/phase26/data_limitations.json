@@ -1,0 +1,39 @@
+{
+  "evidence_version": "phase26-v1.0.0",
+  "capability": {
+    "historical_distribution": "supported",
+    "booking_window_analysis": "supported",
+    "route_and_airline_comparison": "supported",
+    "true_time_series_forecasting": "NOT_SUPPORTED",
+    "code": "TRUE_TIME_SERIES_FORECASTING_NOT_SUPPORTED_BY_CURRENT_DATA",
+    "reason": "the corpus contains no departure date and no booking timestamp; days_left is a booking window, so no calendar, seasonal, year-over-year or chronological series can be built"
+  },
+  "items": [
+    {
+      "id": "no_timestamps",
+      "title": "No departure dates or booking timestamps",
+      "detail": "Current historical dataset does not contain actual booking timestamps. Calendar-based seasonal forecasting and genuine chronological fare forecasting are not available from this dataset."
+    },
+    {
+      "id": "days_left_is_a_window",
+      "title": "days_left is a booking window",
+      "detail": "days_left counts days before departure. It is not a date, weekday, month, season or booking moment, and it is never converted into one."
+    },
+    {
+      "id": "cross_sectional_only",
+      "title": "Cross-sectional comparisons only",
+      "detail": "Differences between booking windows, routes or airlines are descriptive differences between recorded groups. They are not causal effects and not predictions of future fare movement."
+    },
+    {
+      "id": "historical_corpus",
+      "title": "Recorded 2022 corpus",
+      "detail": "Every statistic describes the recorded dataset. None of it is a live quotation, a current price or a guarantee of what a ticket will cost."
+    },
+    {
+      "id": "no_promotion",
+      "title": "Experiments are not active",
+      "detail": "Phase 26 forecasting experiments are isolated research artifacts. The Phase 3 Random Forest remains the only model that serves predictions."
+    }
+  ],
+  "notice": "Current historical dataset does not contain actual booking timestamps. Calendar-based seasonal forecasting and genuine chronological fare forecasting are not available from this dataset."
+}

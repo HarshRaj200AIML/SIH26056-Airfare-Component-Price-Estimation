@@ -23,6 +23,8 @@ COPY src /app/src
 COPY config /app/config
 COPY models /app/models
 COPY backend /app/backend
+# Ship only the aggregate Phase 26 JSON evidence, never its experimental model artifacts.
+COPY .github/fixtures/phase26/ /app/artifacts/phase_26/
 
 # Run as a non-root user; the model directory stays read-only for the process.
 RUN useradd --create-home --uid 10001 airfare \

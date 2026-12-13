@@ -22,6 +22,17 @@ AIRLINE_SORTS = {"airline", "n", "median", "p25", "p75", "mae"}
 _EVIDENCE_ORDER = {"insufficient": 0, "limited": 1, "moderate": 2, "strong": 3}
 
 
+def _redact_paths(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {
+            key: "[redacted]" if key.lower().endswith("path") else _redact_paths(item)
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [_redact_paths(item) for item in value]
+    return value
+
+
 class TemporalEvidenceUnavailable(RuntimeError):
     """The precomputed Phase 26 evidence is absent or unreadable."""
 
@@ -54,8 +65,9 @@ class TemporalIntelligenceService:
             ) from exc
         if not isinstance(payload, dict):
             raise TemporalEvidenceUnavailable(f"Phase 26 evidence '{name}' has an unexpected shape")
-        self._cache[name] = payload
-        return payload
+        safe_payload = _redact_paths(payload)
+        self._cache[name] = safe_payload
+        return safe_payload
 
     # ------------------------------------------------------------------ reads
     def overview(self) -> dict[str, Any]:

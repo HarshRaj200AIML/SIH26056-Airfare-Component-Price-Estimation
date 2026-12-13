@@ -40,6 +40,8 @@ jobs:
         run: bandit -q -r backend -x backend/tests -f txt
       - name: Generate Phase 2 data artifacts (no model training)
         run: python -m src.run_pipeline
+      - name: Restore verified Phase 20 test evidence (no candidate training)
+        run: tar -xzf .github/fixtures/phase20-test-evidence.tar.gz -C .
       - name: Phase 2/3 regression tests
         run: pytest tests -q --junitxml=reports/junit-phase23.xml
       - name: Phase 4 backend tests with coverage
@@ -141,6 +143,25 @@ jobs:
         run: docker compose -f backend/docker-compose.yml config > /dev/null
       - name: Build backend image
         run: docker build -f backend/Dockerfile -t sih26056-backend:ci .
+      - name: Smoke-test backend health and Phase 26 evidence
+        run: |
+          docker run -d --name sih26056-api-ci -p 8000:8000 \
+            -e PERSISTENCE_ENABLED=false -e RUN_MIGRATIONS=false sih26056-backend:ci
+          trap 'docker rm -f sih26056-api-ci >/dev/null 2>&1 || true' EXIT
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/ready >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            docker logs sih26056-api-ci
+            exit 1
+          fi
+          curl -fsS http://127.0.0.1:8000/api/v1/temporal-intelligence/routes/Delhi/Mumbai >/dev/null
+          curl -fsS http://127.0.0.1:8000/api/v1/temporal-intelligence/booking-windows >/dev/null
       - name: Build frontend image
         run: docker build -f frontend/Dockerfile -t sih26056-frontend:ci .
       - name: Assert the image does not run as root

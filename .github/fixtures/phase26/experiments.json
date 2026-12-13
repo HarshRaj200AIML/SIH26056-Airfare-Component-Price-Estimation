@@ -1,0 +1,281 @@
+{
+  "generated_utc": "2026-12-02T21:23:36+00:00",
+  "seed": 26,
+  "sample_rows": 120000,
+  "experiments": [
+    {
+      "experiment_id": "p26_phase3_reference",
+      "model_name": "Phase 3 Random Forest (reference, not refitted)",
+      "status": "reference",
+      "status_active_model": "active",
+      "family": "random_forest",
+      "configuration": "served Phase 3 pipeline",
+      "train_rows": 210116,
+      "validation_rows": 45004,
+      "test_rows": 45033,
+      "validation": {
+        "n": 45004,
+        "mae": 2773.1972,
+        "rmse": 5270.3738,
+        "r2": 0.948543,
+        "mean_residual": -442.7263
+      },
+      "test": {
+        "n": 45033,
+        "mae": 2613.2787,
+        "rmse": 4739.3159,
+        "r2": 0.953121,
+        "mean_residual": 297.7814
+      },
+      "by_cabin_test": [
+        {
+          "cabin": "Business",
+          "n": 13426,
+          "mae": 5931.7081,
+          "rmse": 8137.887,
+          "r2": 0.607913,
+          "mean_residual": 956.8404
+        },
+        {
+          "cabin": "Economy",
+          "n": 31607,
+          "mae": 1203.6785,
+          "rmse": 1967.4946,
+          "r2": 0.72719,
+          "mean_residual": 17.8267
+        }
+      ],
+      "worst_routes_test": [
+        {
+          "route": "Hyderabad-Bangalore",
+          "n": 1450,
+          "mae": 10503.1901,
+          "rmse": 12628.6172,
+          "r2": 0.414725,
+          "mean_residual": 10170.1763
+        },
+        {
+          "route": "Chennai-Bangalore",
+          "n": 1135,
+          "mae": 5084.271,
+          "rmse": 7066.4484,
+          "r2": 0.917787,
+          "mean_residual": 870.9861
+        },
+        {
+          "route": "Chennai-Hyderabad",
+          "n": 485,
+          "mae": 4173.0527,
+          "rmse": 6469.5179,
+          "r2": 0.922294,
+          "mean_residual": 2060.6223
+        },
+        {
+          "route": "Delhi-Kolkata",
+          "n": 1804,
+          "mae": 4038.6331,
+          "rmse": 6797.7469,
+          "r2": 0.933214,
+          "mean_residual": 30.0801
+        },
+        {
+          "route": "Chennai-Mumbai",
+          "n": 1248,
+          "mae": 3406.7648,
+          "rmse": 6666.6681,
+          "r2": 0.949354,
+          "mean_residual": -306.3641
+        }
+      ],
+      "limitations": "none beyond the active model's documented limits"
+    },
+    {
+      "experiment_id": "p26_hgb_median",
+      "model_name": "HistGradientBoostingRegressor (squared error)",
+      "status": "completed",
+      "status_active_model": "experimental_not_active",
+      "family": "hist_gradient_boosting",
+      "configuration": "loss=squared_error, max_iter=160, learning_rate=0.08, min_samples_leaf=40, l2=0.1, train sample 120000 of 210116",
+      "train_rows": 120000,
+      "validation_rows": 45004,
+      "test_rows": 45033,
+      "fit_seconds": 8.39,
+      "validation": {
+        "n": 45004,
+        "mae": 2780.7819,
+        "rmse": 5100.6546,
+        "r2": 0.951804,
+        "mean_residual": -460.5045
+      },
+      "test": {
+        "n": 45033,
+        "mae": 2628.7187,
+        "rmse": 4604.2439,
+        "r2": 0.955755,
+        "mean_residual": 376.1909
+      },
+      "by_cabin_test": [
+        {
+          "cabin": "Business",
+          "n": 13426,
+          "mae": 5788.9901,
+          "rmse": 7847.4884,
+          "r2": 0.635397,
+          "mean_residual": 1119.2247
+        },
+        {
+          "cabin": "Economy",
+          "n": 31607,
+          "mae": 1286.3007,
+          "rmse": 2011.1611,
+          "r2": 0.714946,
+          "mean_residual": 60.5655
+        }
+      ],
+      "worst_routes_test": [
+        {
+          "route": "Hyderabad-Bangalore",
+          "n": 1450,
+          "mae": 9375.9194,
+          "rmse": 11634.0404,
+          "r2": 0.503282,
+          "mean_residual": 9025.2782
+        },
+        {
+          "route": "Chennai-Bangalore",
+          "n": 1135,
+          "mae": 5549.5994,
+          "rmse": 7858.0283,
+          "r2": 0.898336,
+          "mean_residual": 1659.3155
+        },
+        {
+          "route": "Chennai-Hyderabad",
+          "n": 485,
+          "mae": 4272.8863,
+          "rmse": 6713.0497,
+          "r2": 0.916333,
+          "mean_residual": 1912.8044
+        },
+        {
+          "route": "Delhi-Kolkata",
+          "n": 1804,
+          "mae": 3864.2141,
+          "rmse": 6303.3001,
+          "r2": 0.942576,
+          "mean_residual": 518.5726
+        },
+        {
+          "route": "Delhi-Hyderabad",
+          "n": 1179,
+          "mae": 3767.8149,
+          "rmse": 5307.4191,
+          "r2": 0.938317,
+          "mean_residual": 116.9184
+        }
+      ],
+      "artifact": {
+        "path": "[redacted]",
+        "sha256": "a177925b01f7beeeee871838d67cebc3fa201c38b143873e005879000ae45d2e",
+        "bytes": 233158
+      },
+      "limitations": "conditional fare model on recorded rows, not a forecast; fitted on a deterministic subsample; never served",
+      "validation_delta_vs_active_mae": 7.5847,
+      "better_than_active_on_validation": false,
+      "conformal_calibration": {
+        "80": {
+          "half_width_inr": 3818.75,
+          "coverage_pct": 80.77,
+          "calibration_rows": 45004,
+          "evaluation_rows": 45033
+        },
+        "90": {
+          "half_width_inr": 7384.1,
+          "coverage_pct": 89.39,
+          "calibration_rows": 45004,
+          "evaluation_rows": 45033
+        }
+      }
+    },
+    {
+      "experiment_id": "p26_hgb_quantile",
+      "model_name": "HistGradientBoostingRegressor (quantile P10/P90)",
+      "status": "completed",
+      "status_active_model": "experimental_not_active",
+      "family": "hist_gradient_boosting_quantile",
+      "configuration": "two quantile models (0.1, 0.9), max_iter=140, learning_rate=0.08, train sample 120000",
+      "train_rows": 120000,
+      "validation_rows": 45004,
+      "test_rows": 45033,
+      "quantiles": {
+        "p10": {
+          "fit_seconds": 9.44,
+          "test_mae": 4136.2185
+        },
+        "p90": {
+          "fit_seconds": 8.76,
+          "test_mae": 4579.6882
+        }
+      },
+      "test_interval": {
+        "nominal_pct": 80,
+        "empirical_coverage_pct": 73.94,
+        "mean_width_inr": 7603.78,
+        "median_width_inr": 3892.18,
+        "p90_width_inr": 18759.32,
+        "negative_width_rows": 13
+      },
+      "by_cabin_test": [
+        {
+          "cabin": "Business",
+          "n": 13426,
+          "coverage_pct": 70.97,
+          "mean_width_inr": 16840.5
+        },
+        {
+          "cabin": "Economy",
+          "n": 31607,
+          "coverage_pct": 75.2,
+          "mean_width_inr": 3680.21
+        }
+      ],
+      "limitations": "P10/P90 are model-conditional quantile estimates on recorded rows, not guaranteed future bounds; the crossing-rate and coverage are reported as measured"
+    },
+    {
+      "experiment_id": "p26_hgb_route_holdout",
+      "model_name": "HistGradientBoostingRegressor on 24 routes, evaluated on 6 held-out routes",
+      "status": "completed",
+      "status_active_model": "experimental_not_active",
+      "family": "hist_gradient_boosting",
+      "configuration": "trained on all routes except the six holdout routes; evaluated on those routes' validation/test rows with the active model as the comparison",
+      "holdout_routes": [
+        "Hyderabad-Bangalore",
+        "Delhi-Kolkata",
+        "Chennai-Bangalore",
+        "Kolkata-Chennai",
+        "Mumbai-Hyderabad",
+        "Bangalore-Kolkata"
+      ],
+      "train_rows": 120000,
+      "validation_rows": 8211,
+      "test_rows": 7860,
+      "fit_seconds": 7.69,
+      "test": {
+        "n": 7860,
+        "mae": 4291.357,
+        "rmse": 6836.7543,
+        "r2": 0.907373,
+        "mean_residual": 1594.0579
+      },
+      "active_model_test": {
+        "n": 7860,
+        "mae": 4260.7925,
+        "rmse": 7102.8843,
+        "r2": 0.900021,
+        "mean_residual": 1994.4498
+      },
+      "test_delta_vs_active_mae": 30.5645,
+      "limitations": "six routes, recorded rows only; a route-holdout comparison, not a forecast protocol"
+    }
+  ]
+}

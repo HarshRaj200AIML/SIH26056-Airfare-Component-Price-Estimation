@@ -33,9 +33,10 @@ Phase 1–25 security behaviour is unchanged and is covered by the existing suit
 
 - Responses contain aggregates and route/airline labels only. No row-level records, no identifiers,
   no user data, no database URLs.
-- `active_model` exposes the public model path, version and SHA-256 — the same information already
-  published by `/model-info` and Phase 25.
-- Experimental artifact paths are relative and informational; the API cannot serve them.
+- Deployment fixtures redact file-system path fields, and the service redacts them again at the
+  response boundary so build-machine paths are never returned by the temporal-intelligence API.
+- The public model version and SHA-256 remain available as integrity metadata; experimental model
+  artifacts are never loaded or served.
 - Error messages for missing evidence name the rebuild script, not internal paths beyond the
   repository-relative artifact name.
 
