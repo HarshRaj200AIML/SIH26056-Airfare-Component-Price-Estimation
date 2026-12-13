@@ -6,10 +6,19 @@ from __future__ import annotations
 def test_root_banner(client):
     response = client.get("/")
     assert response.status_code == 200
-    body = response.json()
-    assert body["service"]
-    assert set(body["documentation"]) == {"swagger", "redoc", "openapi"}
-    assert "not live airline fares" in body["disclaimer"]
+    assert response.headers["content-type"].startswith("text/html")
+    assert "Airfare Component" in response.text
+    assert "SIH26056" in response.text
+    assert "Historical model — not live pricing" in response.text
+    for link in (
+        "https://sih26056-airfare-component-frontend.vercel.app/",
+        "/docs",
+        "/redoc",
+        "/health",
+        "/ready",
+        "/openapi.json",
+    ):
+        assert f'href="{link}"' in response.text
 
 
 def test_health_reports_model_and_database(client):
