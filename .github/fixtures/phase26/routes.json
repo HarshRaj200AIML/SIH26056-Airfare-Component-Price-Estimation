@@ -1,0 +1,3771 @@
+{
+  "total": 30,
+  "items": [
+    {
+      "route_id": "Bangalore-Chennai",
+      "source_city": "Bangalore",
+      "destination_city": "Chennai",
+      "n": 6410,
+      "mean": 23321.85,
+      "median": 9241.0,
+      "min": 1603.0,
+      "max": 90720.0,
+      "std": 22573.19,
+      "p25": 4792.0,
+      "p50": 9241.0,
+      "p75": 44280.0,
+      "p90": 60396.0,
+      "iqr": 39488.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 6296,
+      "trimmed_mean": 23172.87,
+      "trimmed_median": 9241.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2293
+        },
+        {
+          "cabin": "Economy",
+          "n": 4117
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3953,
+          "share_pct": 61.67
+        },
+        {
+          "airline": "Air India",
+          "n": 1610,
+          "share_pct": 25.12
+        },
+        {
+          "airline": "Go First",
+          "n": 369,
+          "share_pct": 5.76
+        },
+        {
+          "airline": "IndiGo",
+          "n": 282,
+          "share_pct": 4.4
+        },
+        {
+          "airline": "AirAsia",
+          "n": 138,
+          "share_pct": 2.15
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 58,
+          "share_pct": 0.9
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 17412.0,
+          "p25": 14002.0,
+          "p75": 59460.0,
+          "n": 225
+        },
+        {
+          "bucket": "4-7",
+          "median": 14524.0,
+          "p25": 10744.0,
+          "p75": 44280.0,
+          "n": 427
+        },
+        {
+          "bucket": "8-14",
+          "median": 13225.0,
+          "p25": 9420.0,
+          "p75": 44280.0,
+          "n": 814
+        },
+        {
+          "bucket": "15-21",
+          "median": 8124.0,
+          "p25": 4792.0,
+          "p75": 44280.0,
+          "n": 979
+        },
+        {
+          "bucket": "22-30",
+          "median": 6510.0,
+          "p25": 4687.0,
+          "p75": 44280.0,
+          "n": 1273
+        },
+        {
+          "bucket": "31-45",
+          "median": 6444.0,
+          "p25": 4672.0,
+          "p75": 44280.0,
+          "n": 2125
+        },
+        {
+          "bucket": "46-60",
+          "median": 6444.0,
+          "p25": 4672.0,
+          "p75": 44280.0,
+          "n": 567
+        }
+      ],
+      "reliability": {
+        "category": "MODERATE",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 2931.8138,
+        "bias": -1683.2378,
+        "coverage_pct": 78.36,
+        "evaluation_n": 1474,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Bangalore-Delhi",
+      "source_city": "Bangalore",
+      "destination_city": "Delhi",
+      "n": 13756,
+      "mean": 17723.31,
+      "median": 7164.0,
+      "min": 2723.0,
+      "max": 111883.0,
+      "std": 19746.48,
+      "p25": 4111.0,
+      "p50": 7164.0,
+      "p75": 32923.0,
+      "p90": 54841.0,
+      "iqr": 28812.0,
+      "outlier_count": 19,
+      "outlier_pct": 0.14,
+      "trimmed_n": 13653,
+      "trimmed_mean": 17302.8,
+      "trimmed_median": 7080.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3797
+        },
+        {
+          "cabin": "Economy",
+          "n": 9959
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 5423,
+          "share_pct": 39.42
+        },
+        {
+          "airline": "Air India",
+          "n": 2633,
+          "share_pct": 19.14
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1961,
+          "share_pct": 14.26
+        },
+        {
+          "airline": "AirAsia",
+          "n": 1558,
+          "share_pct": 11.33
+        },
+        {
+          "airline": "Go First",
+          "n": 1446,
+          "share_pct": 10.51
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 735,
+          "share_pct": 5.34
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 14417.0,
+          "p25": 10940.75,
+          "p75": 24145.0,
+          "n": 492
+        },
+        {
+          "bucket": "4-7",
+          "median": 10848.0,
+          "p25": 9798.0,
+          "p75": 39847.0,
+          "n": 1018
+        },
+        {
+          "bucket": "8-14",
+          "median": 10744.0,
+          "p25": 7489.0,
+          "p75": 32923.0,
+          "n": 1972
+        },
+        {
+          "bucket": "15-21",
+          "median": 5483.0,
+          "p25": 4111.0,
+          "p75": 32923.0,
+          "n": 2066
+        },
+        {
+          "bucket": "22-30",
+          "median": 4500.0,
+          "p25": 4028.0,
+          "p75": 32923.0,
+          "n": 2644
+        },
+        {
+          "bucket": "31-45",
+          "median": 4500.0,
+          "p25": 4028.0,
+          "p75": 32923.0,
+          "n": 4417
+        },
+        {
+          "bucket": "46-60",
+          "median": 4500.0,
+          "p25": 4028.0,
+          "p75": 32923.0,
+          "n": 1147
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 2170.2392,
+        "bias": -305.0408,
+        "coverage_pct": 89.27,
+        "evaluation_n": 2200,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Bangalore-Hyderabad",
+      "source_city": "Bangalore",
+      "destination_city": "Hyderabad",
+      "n": 8928,
+      "mean": 21226.12,
+      "median": 7813.0,
+      "min": 1694.0,
+      "max": 83239.0,
+      "std": 21886.19,
+      "p25": 5322.0,
+      "p50": 7813.0,
+      "p75": 37985.0,
+      "p90": 56588.0,
+      "iqr": 32663.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 8873,
+      "trimmed_mean": 20894.24,
+      "trimmed_median": 7813.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3014
+        },
+        {
+          "cabin": "Economy",
+          "n": 5914
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4686,
+          "share_pct": 52.49
+        },
+        {
+          "airline": "Air India",
+          "n": 2228,
+          "share_pct": 24.96
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1318,
+          "share_pct": 14.76
+        },
+        {
+          "airline": "Go First",
+          "n": 473,
+          "share_pct": 5.3
+        },
+        {
+          "airline": "AirAsia",
+          "n": 192,
+          "share_pct": 2.15
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 31,
+          "share_pct": 0.35
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 14262.0,
+          "p25": 11383.0,
+          "p75": 43193.0,
+          "n": 319
+        },
+        {
+          "bucket": "4-7",
+          "median": 13054.0,
+          "p25": 7813.0,
+          "p75": 46002.0,
+          "n": 667
+        },
+        {
+          "bucket": "8-14",
+          "median": 12424.0,
+          "p25": 7813.0,
+          "p75": 37985.0,
+          "n": 1265
+        },
+        {
+          "bucket": "15-21",
+          "median": 6696.0,
+          "p25": 5322.0,
+          "p75": 37985.0,
+          "n": 1325
+        },
+        {
+          "bucket": "22-30",
+          "median": 6262.0,
+          "p25": 4968.5,
+          "p75": 37985.0,
+          "n": 1719
+        },
+        {
+          "bucket": "31-45",
+          "median": 6262.0,
+          "p25": 5185.0,
+          "p75": 37985.0,
+          "n": 2863
+        },
+        {
+          "bucket": "46-60",
+          "median": 6133.0,
+          "p25": 3176.0,
+          "p75": 37985.0,
+          "n": 770
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 3346.9327,
+        "bias": 235.1107,
+        "coverage_pct": 76.58,
+        "evaluation_n": 1926,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Bangalore-Kolkata",
+      "source_city": "Bangalore",
+      "destination_city": "Kolkata",
+      "n": 10028,
+      "mean": 23500.06,
+      "median": 8112.0,
+      "min": 3026.0,
+      "max": 105168.0,
+      "std": 24631.11,
+      "p25": 5178.0,
+      "p50": 8112.0,
+      "p75": 51817.0,
+      "p90": 60508.0,
+      "iqr": 46639.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 9923,
+      "trimmed_mean": 23053.15,
+      "trimmed_median": 8112.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3141
+        },
+        {
+          "cabin": "Economy",
+          "n": 6887
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4370,
+          "share_pct": 43.58
+        },
+        {
+          "airline": "Air India",
+          "n": 2026,
+          "share_pct": 20.2
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1637,
+          "share_pct": 16.32
+        },
+        {
+          "airline": "Go First",
+          "n": 873,
+          "share_pct": 8.71
+        },
+        {
+          "airline": "AirAsia",
+          "n": 848,
+          "share_pct": 8.46
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 274,
+          "share_pct": 2.73
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 17096.5,
+          "p25": 13474.0,
+          "p75": 55234.25,
+          "n": 358
+        },
+        {
+          "bucket": "4-7",
+          "median": 14150.0,
+          "p25": 11205.0,
+          "p75": 60508.0,
+          "n": 734
+        },
+        {
+          "bucket": "8-14",
+          "median": 13054.0,
+          "p25": 9798.0,
+          "p75": 51817.0,
+          "n": 1455
+        },
+        {
+          "bucket": "15-21",
+          "median": 7721.0,
+          "p25": 5177.0,
+          "p75": 51817.0,
+          "n": 1504
+        },
+        {
+          "bucket": "22-30",
+          "median": 7004.0,
+          "p25": 5177.0,
+          "p75": 51817.0,
+          "n": 1938
+        },
+        {
+          "bucket": "31-45",
+          "median": 7004.0,
+          "p25": 4429.0,
+          "p75": 51817.0,
+          "n": 3221
+        },
+        {
+          "bucket": "46-60",
+          "median": 7055.0,
+          "p25": 3595.5,
+          "p75": 51817.0,
+          "n": 818
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1937.5452,
+        "bias": -351.8519,
+        "coverage_pct": 81.15,
+        "evaluation_n": 870,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Bangalore-Mumbai",
+      "source_city": "Bangalore",
+      "destination_city": "Mumbai",
+      "n": 12939,
+      "mean": 23128.62,
+      "median": 7113.0,
+      "min": 2150.0,
+      "max": 103819.0,
+      "std": 25887.68,
+      "p25": 5177.0,
+      "p50": 7113.0,
+      "p75": 54684.0,
+      "p90": 67004.0,
+      "iqr": 49507.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 12814,
+      "trimmed_mean": 22510.29,
+      "trimmed_median": 6980.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 4196
+        },
+        {
+          "cabin": "Economy",
+          "n": 8743
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 5380,
+          "share_pct": 41.58
+        },
+        {
+          "airline": "Air India",
+          "n": 3555,
+          "share_pct": 27.48
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1882,
+          "share_pct": 14.55
+        },
+        {
+          "airline": "Go First",
+          "n": 1337,
+          "share_pct": 10.33
+        },
+        {
+          "airline": "AirAsia",
+          "n": 628,
+          "share_pct": 4.85
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 157,
+          "share_pct": 1.21
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 17510.0,
+          "p25": 10743.0,
+          "p75": 59265.0,
+          "n": 531
+        },
+        {
+          "bucket": "4-7",
+          "median": 11205.0,
+          "p25": 8832.0,
+          "p75": 54684.0,
+          "n": 943
+        },
+        {
+          "bucket": "8-14",
+          "median": 11205.0,
+          "p25": 7462.0,
+          "p75": 54684.0,
+          "n": 1847
+        },
+        {
+          "bucket": "15-21",
+          "median": 6578.0,
+          "p25": 5177.0,
+          "p75": 54684.0,
+          "n": 1964
+        },
+        {
+          "bucket": "22-30",
+          "median": 6568.0,
+          "p25": 4792.0,
+          "p75": 54684.0,
+          "n": 2513
+        },
+        {
+          "bucket": "31-45",
+          "median": 6568.0,
+          "p25": 4234.0,
+          "p75": 54684.0,
+          "n": 4095
+        },
+        {
+          "bucket": "46-60",
+          "median": 6568.0,
+          "p25": 3153.0,
+          "p75": 48289.0,
+          "n": 1046
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1543.2454,
+        "bias": 518.7597,
+        "coverage_pct": 86.07,
+        "evaluation_n": 1443,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Chennai-Bangalore",
+      "source_city": "Chennai",
+      "destination_city": "Bangalore",
+      "n": 6493,
+      "mean": 25081.85,
+      "median": 10469.0,
+      "min": 1443.0,
+      "max": 107597.0,
+      "std": 23405.42,
+      "p25": 4755.0,
+      "p50": 10469.0,
+      "p75": 44144.0,
+      "p90": 60260.0,
+      "iqr": 39389.0,
+      "outlier_count": 2,
+      "outlier_pct": 0.03,
+      "trimmed_n": 6428,
+      "trimmed_mean": 24555.87,
+      "trimmed_median": 10222.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2531
+        },
+        {
+          "cabin": "Economy",
+          "n": 3962
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3932,
+          "share_pct": 60.56
+        },
+        {
+          "airline": "Air India",
+          "n": 1638,
+          "share_pct": 25.23
+        },
+        {
+          "airline": "Go First",
+          "n": 382,
+          "share_pct": 5.88
+        },
+        {
+          "airline": "IndiGo",
+          "n": 348,
+          "share_pct": 5.36
+        },
+        {
+          "airline": "AirAsia",
+          "n": 138,
+          "share_pct": 2.13
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 55,
+          "share_pct": 0.85
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 25630.0,
+          "p25": 19008.0,
+          "p75": 64189.0,
+          "n": 190
+        },
+        {
+          "bucket": "4-7",
+          "median": 17013.0,
+          "p25": 11920.5,
+          "p75": 49856.0,
+          "n": 499
+        },
+        {
+          "bucket": "8-14",
+          "median": 15794.0,
+          "p25": 10222.0,
+          "p75": 44144.0,
+          "n": 888
+        },
+        {
+          "bucket": "15-21",
+          "median": 10549.0,
+          "p25": 4755.0,
+          "p75": 44144.0,
+          "n": 981
+        },
+        {
+          "bucket": "22-30",
+          "median": 6623.0,
+          "p25": 4755.0,
+          "p75": 44144.0,
+          "n": 1261
+        },
+        {
+          "bucket": "31-45",
+          "median": 6437.0,
+          "p25": 4755.0,
+          "p75": 44144.0,
+          "n": 2100
+        },
+        {
+          "bucket": "46-60",
+          "median": 6308.0,
+          "p25": 4755.0,
+          "p75": 44144.0,
+          "n": 574
+        }
+      ],
+      "reliability": {
+        "category": "LOW",
+        "status": "weak",
+        "evidence_status": "strong",
+        "mae": 5084.271,
+        "bias": 870.9861,
+        "coverage_pct": 68.37,
+        "evaluation_n": 1135,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Chennai-Delhi",
+      "source_city": "Chennai",
+      "destination_city": "Delhi",
+      "n": 9783,
+      "mean": 18981.86,
+      "median": 7352.0,
+      "min": 2051.0,
+      "max": 103683.0,
+      "std": 21946.88,
+      "p25": 4179.0,
+      "p50": 7352.0,
+      "p75": 27792.0,
+      "p90": 57920.0,
+      "iqr": 23613.0,
+      "outlier_count": 337,
+      "outlier_pct": 3.44,
+      "trimmed_n": 9699,
+      "trimmed_mean": 18462.61,
+      "trimmed_median": 7351.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2723
+        },
+        {
+          "cabin": "Economy",
+          "n": 7060
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4145,
+          "share_pct": 42.37
+        },
+        {
+          "airline": "Air India",
+          "n": 1845,
+          "share_pct": 18.86
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1747,
+          "share_pct": 17.86
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 763,
+          "share_pct": 7.8
+        },
+        {
+          "airline": "AirAsia",
+          "n": 707,
+          "share_pct": 7.23
+        },
+        {
+          "airline": "Go First",
+          "n": 576,
+          "share_pct": 5.89
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 16331.0,
+          "p25": 11705.0,
+          "p75": 50822.0,
+          "n": 223
+        },
+        {
+          "bucket": "4-7",
+          "median": 12288.0,
+          "p25": 8192.0,
+          "p75": 45185.0,
+          "n": 671
+        },
+        {
+          "bucket": "8-14",
+          "median": 11448.0,
+          "p25": 7877.0,
+          "p75": 45185.0,
+          "n": 1402
+        },
+        {
+          "bucket": "15-21",
+          "median": 5911.0,
+          "p25": 4071.0,
+          "p75": 27792.0,
+          "n": 1477
+        },
+        {
+          "bucket": "22-30",
+          "median": 5206.0,
+          "p25": 4048.0,
+          "p75": 27792.0,
+          "n": 1919
+        },
+        {
+          "bucket": "31-45",
+          "median": 5181.0,
+          "p25": 3860.0,
+          "p75": 27792.0,
+          "n": 3253
+        },
+        {
+          "bucket": "46-60",
+          "median": 4971.0,
+          "p25": 3361.0,
+          "p75": 27792.0,
+          "n": 838
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1565.0156,
+        "bias": -384.1014,
+        "coverage_pct": 88.59,
+        "evaluation_n": 1069,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Chennai-Hyderabad",
+      "source_city": "Chennai",
+      "destination_city": "Hyderabad",
+      "n": 6103,
+      "mean": 21591.35,
+      "median": 7373.0,
+      "min": 1105.0,
+      "max": 92752.0,
+      "std": 22866.93,
+      "p25": 4202.0,
+      "p50": 7373.0,
+      "p75": 41064.0,
+      "p90": 51457.0,
+      "iqr": 36862.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 6082,
+      "trimmed_mean": 21363.45,
+      "trimmed_median": 7330.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2092
+        },
+        {
+          "cabin": "Economy",
+          "n": 4011
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3052,
+          "share_pct": 50.01
+        },
+        {
+          "airline": "Air India",
+          "n": 1432,
+          "share_pct": 23.46
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1404,
+          "share_pct": 23.01
+        },
+        {
+          "airline": "AirAsia",
+          "n": 126,
+          "share_pct": 2.06
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 51,
+          "share_pct": 0.84
+        },
+        {
+          "airline": "Go First",
+          "n": 38,
+          "share_pct": 0.62
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 19113.0,
+          "p25": 11867.0,
+          "p75": 56516.75,
+          "n": 190
+        },
+        {
+          "bucket": "4-7",
+          "median": 13105.5,
+          "p25": 8411.25,
+          "p75": 41064.0,
+          "n": 452
+        },
+        {
+          "bucket": "8-14",
+          "median": 12655.5,
+          "p25": 7472.5,
+          "p75": 41064.0,
+          "n": 908
+        },
+        {
+          "bucket": "15-21",
+          "median": 6202.0,
+          "p25": 4202.0,
+          "p75": 41064.0,
+          "n": 933
+        },
+        {
+          "bucket": "22-30",
+          "median": 6032.0,
+          "p25": 4125.0,
+          "p75": 51345.0,
+          "n": 1069
+        },
+        {
+          "bucket": "31-45",
+          "median": 6015.0,
+          "p25": 3563.0,
+          "p75": 41064.0,
+          "n": 2071
+        },
+        {
+          "bucket": "46-60",
+          "median": 6015.0,
+          "p25": 1800.0,
+          "p75": 41064.0,
+          "n": 480
+        }
+      ],
+      "reliability": {
+        "category": "LOW",
+        "status": "weak",
+        "evidence_status": "moderate",
+        "mae": 4173.0527,
+        "bias": 2060.6223,
+        "coverage_pct": 64.95,
+        "evaluation_n": 485,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Chennai-Kolkata",
+      "source_city": "Chennai",
+      "destination_city": "Kolkata",
+      "n": 6983,
+      "mean": 22669.93,
+      "median": 8394.0,
+      "min": 2359.0,
+      "max": 104624.0,
+      "std": 23667.15,
+      "p25": 5095.0,
+      "p50": 8394.0,
+      "p75": 54896.0,
+      "p90": 55377.0,
+      "iqr": 49801.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 6916,
+      "trimmed_mean": 22040.14,
+      "trimmed_median": 8239.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2132
+        },
+        {
+          "cabin": "Economy",
+          "n": 4851
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 2949,
+          "share_pct": 42.23
+        },
+        {
+          "airline": "Air India",
+          "n": 1869,
+          "share_pct": 26.77
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1541,
+          "share_pct": 22.07
+        },
+        {
+          "airline": "AirAsia",
+          "n": 307,
+          "share_pct": 4.4
+        },
+        {
+          "airline": "Go First",
+          "n": 172,
+          "share_pct": 2.46
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 145,
+          "share_pct": 2.08
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 21816.5,
+          "p25": 16145.0,
+          "p75": 60426.0,
+          "n": 212
+        },
+        {
+          "bucket": "4-7",
+          "median": 15123.0,
+          "p25": 11343.0,
+          "p75": 54896.0,
+          "n": 521
+        },
+        {
+          "bucket": "8-14",
+          "median": 13720.0,
+          "p25": 9329.0,
+          "p75": 54896.0,
+          "n": 1057
+        },
+        {
+          "bucket": "15-21",
+          "median": 7738.5,
+          "p25": 5499.0,
+          "p75": 54896.0,
+          "n": 1098
+        },
+        {
+          "bucket": "22-30",
+          "median": 6869.0,
+          "p25": 5042.0,
+          "p75": 54896.0,
+          "n": 1299
+        },
+        {
+          "bucket": "31-45",
+          "median": 6353.0,
+          "p25": 4363.0,
+          "p75": 54896.0,
+          "n": 2235
+        },
+        {
+          "bucket": "46-60",
+          "median": 5937.0,
+          "p25": 4079.0,
+          "p75": 54896.0,
+          "n": 561
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1729.0955,
+        "bias": -170.9747,
+        "coverage_pct": 75.97,
+        "evaluation_n": 874,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Chennai-Mumbai",
+      "source_city": "Chennai",
+      "destination_city": "Mumbai",
+      "n": 9338,
+      "mean": 22765.85,
+      "median": 8233.0,
+      "min": 1830.0,
+      "max": 114704.0,
+      "std": 25118.4,
+      "p25": 4482.0,
+      "p50": 8233.0,
+      "p75": 49553.0,
+      "p90": 61873.0,
+      "iqr": 45071.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 9244,
+      "trimmed_mean": 22046.55,
+      "trimmed_median": 8140.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3051
+        },
+        {
+          "cabin": "Economy",
+          "n": 6287
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3958,
+          "share_pct": 42.39
+        },
+        {
+          "airline": "Air India",
+          "n": 3128,
+          "share_pct": 33.5
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1706,
+          "share_pct": 18.27
+        },
+        {
+          "airline": "AirAsia",
+          "n": 220,
+          "share_pct": 2.36
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 205,
+          "share_pct": 2.2
+        },
+        {
+          "airline": "Go First",
+          "n": 121,
+          "share_pct": 1.3
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 21685.0,
+          "p25": 15647.0,
+          "p75": 56943.0,
+          "n": 279
+        },
+        {
+          "bucket": "4-7",
+          "median": 14014.0,
+          "p25": 9719.0,
+          "p75": 49553.0,
+          "n": 691
+        },
+        {
+          "bucket": "8-14",
+          "median": 11999.0,
+          "p25": 9141.0,
+          "p75": 49553.0,
+          "n": 1386
+        },
+        {
+          "bucket": "15-21",
+          "median": 8048.0,
+          "p25": 4637.0,
+          "p75": 49553.0,
+          "n": 1449
+        },
+        {
+          "bucket": "22-30",
+          "median": 5617.0,
+          "p25": 4357.0,
+          "p75": 49553.0,
+          "n": 1850
+        },
+        {
+          "bucket": "31-45",
+          "median": 5037.0,
+          "p25": 4027.0,
+          "p75": 49553.0,
+          "n": 3021
+        },
+        {
+          "bucket": "46-60",
+          "median": 4637.0,
+          "p25": 3563.0,
+          "p75": 49553.0,
+          "n": 662
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 3406.7648,
+        "bias": -306.3641,
+        "coverage_pct": 83.49,
+        "evaluation_n": 1248,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Delhi-Bangalore",
+      "source_city": "Delhi",
+      "destination_city": "Bangalore",
+      "n": 14012,
+      "mean": 17880.22,
+      "median": 6642.0,
+      "min": 3090.0,
+      "max": 85353.0,
+      "std": 19904.51,
+      "p25": 4272.0,
+      "p50": 6642.0,
+      "p75": 32859.0,
+      "p90": 54777.0,
+      "iqr": 28587.0,
+      "outlier_count": 17,
+      "outlier_pct": 0.12,
+      "trimmed_n": 13912,
+      "trimmed_mean": 17489.66,
+      "trimmed_median": 6427.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3868
+        },
+        {
+          "cabin": "Economy",
+          "n": 10144
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 5379,
+          "share_pct": 38.39
+        },
+        {
+          "airline": "Air India",
+          "n": 3060,
+          "share_pct": 21.84
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1919,
+          "share_pct": 13.7
+        },
+        {
+          "airline": "AirAsia",
+          "n": 1549,
+          "share_pct": 11.05
+        },
+        {
+          "airline": "Go First",
+          "n": 1489,
+          "share_pct": 10.63
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 616,
+          "share_pct": 4.4
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 15038.0,
+          "p25": 10680.0,
+          "p75": 24501.75,
+          "n": 532
+        },
+        {
+          "bucket": "4-7",
+          "median": 10680.0,
+          "p25": 9735.0,
+          "p75": 39783.0,
+          "n": 1020
+        },
+        {
+          "bucket": "8-14",
+          "median": 10680.0,
+          "p25": 7709.0,
+          "p75": 35490.0,
+          "n": 1981
+        },
+        {
+          "bucket": "15-21",
+          "median": 4896.0,
+          "p25": 4230.0,
+          "p75": 32859.0,
+          "n": 2102
+        },
+        {
+          "bucket": "22-30",
+          "median": 4501.0,
+          "p25": 4020.0,
+          "p75": 32859.0,
+          "n": 2718
+        },
+        {
+          "bucket": "31-45",
+          "median": 4500.0,
+          "p25": 4020.0,
+          "p75": 32859.0,
+          "n": 4562
+        },
+        {
+          "bucket": "46-60",
+          "median": 4496.0,
+          "p25": 4019.0,
+          "p75": 6832.0,
+          "n": 1097
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1850.3202,
+        "bias": 640.5438,
+        "coverage_pct": 89.61,
+        "evaluation_n": 1598,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Delhi-Chennai",
+      "source_city": "Delhi",
+      "destination_city": "Chennai",
+      "n": 10780,
+      "mean": 19369.88,
+      "median": 7425.0,
+      "min": 1998.0,
+      "max": 104466.0,
+      "std": 22127.55,
+      "p25": 4316.0,
+      "p50": 7425.0,
+      "p75": 45257.0,
+      "p90": 57992.0,
+      "iqr": 40941.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 10705,
+      "trimmed_mean": 18910.76,
+      "trimmed_median": 7425.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3114
+        },
+        {
+          "cabin": "Economy",
+          "n": 7666
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4144,
+          "share_pct": 38.44
+        },
+        {
+          "airline": "Air India",
+          "n": 2576,
+          "share_pct": 23.9
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1789,
+          "share_pct": 16.6
+        },
+        {
+          "airline": "Go First",
+          "n": 809,
+          "share_pct": 7.5
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 758,
+          "share_pct": 7.03
+        },
+        {
+          "airline": "AirAsia",
+          "n": 704,
+          "share_pct": 6.53
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 16266.5,
+          "p25": 9296.75,
+          "p75": 48718.0,
+          "n": 348
+        },
+        {
+          "bucket": "4-7",
+          "median": 12570.0,
+          "p25": 7950.0,
+          "p75": 45672.0,
+          "n": 702
+        },
+        {
+          "bucket": "8-14",
+          "median": 11520.0,
+          "p25": 7950.0,
+          "p75": 45257.0,
+          "n": 1530
+        },
+        {
+          "bucket": "15-21",
+          "median": 5204.0,
+          "p25": 4149.0,
+          "p75": 27864.0,
+          "n": 1634
+        },
+        {
+          "bucket": "22-30",
+          "median": 4979.0,
+          "p25": 3988.0,
+          "p75": 27864.0,
+          "n": 2135
+        },
+        {
+          "bucket": "31-45",
+          "median": 4979.0,
+          "p25": 3988.0,
+          "p75": 27864.0,
+          "n": 3551
+        },
+        {
+          "bucket": "46-60",
+          "median": 5098.0,
+          "p25": 3389.0,
+          "p75": 45257.0,
+          "n": 880
+        }
+      ],
+      "reliability": {
+        "category": "MODERATE",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 2191.7556,
+        "bias": -1184.6047,
+        "coverage_pct": 86.52,
+        "evaluation_n": 1432,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Delhi-Hyderabad",
+      "source_city": "Delhi",
+      "destination_city": "Hyderabad",
+      "n": 9328,
+      "mean": 17347.29,
+      "median": 6109.0,
+      "min": 2022.0,
+      "max": 114507.0,
+      "std": 18768.24,
+      "p25": 5228.0,
+      "p50": 6109.0,
+      "p75": 26388.5,
+      "p90": 51697.0,
+      "iqr": 21160.5,
+      "outlier_count": 250,
+      "outlier_pct": 2.68,
+      "trimmed_n": 9184,
+      "trimmed_mean": 17137.95,
+      "trimmed_median": 6137.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2747
+        },
+        {
+          "cabin": "Economy",
+          "n": 6581
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4032,
+          "share_pct": 43.22
+        },
+        {
+          "airline": "Air India",
+          "n": 2883,
+          "share_pct": 30.91
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1036,
+          "share_pct": 11.11
+        },
+        {
+          "airline": "AirAsia",
+          "n": 728,
+          "share_pct": 7.8
+        },
+        {
+          "airline": "Go First",
+          "n": 497,
+          "share_pct": 5.33
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 152,
+          "share_pct": 1.63
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 14381.5,
+          "p25": 10050.0,
+          "p75": 44462.0,
+          "n": 334
+        },
+        {
+          "bucket": "4-7",
+          "median": 11310.0,
+          "p25": 9840.0,
+          "p75": 39321.0,
+          "n": 666
+        },
+        {
+          "bucket": "8-14",
+          "median": 11310.0,
+          "p25": 9170.0,
+          "p75": 39321.0,
+          "n": 1264
+        },
+        {
+          "bucket": "15-21",
+          "median": 5939.0,
+          "p25": 4584.5,
+          "p75": 24056.0,
+          "n": 1363
+        },
+        {
+          "bucket": "22-30",
+          "median": 5772.0,
+          "p25": 4209.0,
+          "p75": 24056.0,
+          "n": 1833
+        },
+        {
+          "bucket": "31-45",
+          "median": 5772.0,
+          "p25": 4186.0,
+          "p75": 24056.0,
+          "n": 3041
+        },
+        {
+          "bucket": "46-60",
+          "median": 5761.0,
+          "p25": 3709.0,
+          "p75": 38494.5,
+          "n": 827
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 3274.2245,
+        "bias": 1043.2527,
+        "coverage_pct": 87.45,
+        "evaluation_n": 1179,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Delhi-Kolkata",
+      "source_city": "Delhi",
+      "destination_city": "Kolkata",
+      "n": 11934,
+      "mean": 20566.41,
+      "median": 7084.0,
+      "min": 2480.0,
+      "max": 117307.0,
+      "std": 23655.84,
+      "p25": 5418.0,
+      "p50": 7084.0,
+      "p75": 27976.0,
+      "p90": 65529.0,
+      "iqr": 22558.0,
+      "outlier_count": 1303,
+      "outlier_pct": 10.92,
+      "trimmed_n": 11864,
+      "trimmed_mean": 20134.75,
+      "trimmed_median": 7072.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3280
+        },
+        {
+          "cabin": "Economy",
+          "n": 8654
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3973,
+          "share_pct": 33.29
+        },
+        {
+          "airline": "Air India",
+          "n": 3537,
+          "share_pct": 29.64
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1877,
+          "share_pct": 15.73
+        },
+        {
+          "airline": "Go First",
+          "n": 1279,
+          "share_pct": 10.72
+        },
+        {
+          "airline": "AirAsia",
+          "n": 774,
+          "share_pct": 6.49
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 494,
+          "share_pct": 4.14
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 14224.0,
+          "p25": 11322.0,
+          "p75": 29096.0,
+          "n": 496
+        },
+        {
+          "bucket": "4-7",
+          "median": 14204.0,
+          "p25": 7420.0,
+          "p75": 42631.25,
+          "n": 914
+        },
+        {
+          "bucket": "8-14",
+          "median": 12990.0,
+          "p25": 6443.0,
+          "p75": 32347.0,
+          "n": 1717
+        },
+        {
+          "bucket": "15-21",
+          "median": 6626.0,
+          "p25": 5556.5,
+          "p75": 27976.0,
+          "n": 1807
+        },
+        {
+          "bucket": "22-30",
+          "median": 6395.0,
+          "p25": 4773.25,
+          "p75": 27976.0,
+          "n": 2196
+        },
+        {
+          "bucket": "31-45",
+          "median": 6578.0,
+          "p25": 4426.0,
+          "p75": 27976.0,
+          "n": 3817
+        },
+        {
+          "bucket": "46-60",
+          "median": 6578.0,
+          "p25": 4000.0,
+          "p75": 28424.0,
+          "n": 987
+        }
+      ],
+      "reliability": {
+        "category": "LOW",
+        "status": "weak",
+        "evidence_status": "strong",
+        "mae": 4038.6331,
+        "bias": 30.0801,
+        "coverage_pct": 69.07,
+        "evaluation_n": 1804,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Delhi-Mumbai",
+      "source_city": "Delhi",
+      "destination_city": "Mumbai",
+      "n": 15289,
+      "mean": 19355.83,
+      "median": 7262.0,
+      "min": 2281.0,
+      "max": 95657.0,
+      "std": 19777.25,
+      "p25": 4381.0,
+      "p50": 7262.0,
+      "p75": 36712.0,
+      "p90": 53164.0,
+      "iqr": 32331.0,
+      "outlier_count": 15,
+      "outlier_pct": 0.1,
+      "trimmed_n": 15123,
+      "trimmed_mean": 18822.82,
+      "trimmed_median": 6933.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 5307
+        },
+        {
+          "cabin": "Economy",
+          "n": 9982
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 5840,
+          "share_pct": 38.2
+        },
+        {
+          "airline": "Air India",
+          "n": 5007,
+          "share_pct": 32.75
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1656,
+          "share_pct": 10.83
+        },
+        {
+          "airline": "Go First",
+          "n": 1650,
+          "share_pct": 10.79
+        },
+        {
+          "airline": "AirAsia",
+          "n": 632,
+          "share_pct": 4.13
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 504,
+          "share_pct": 3.3
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 16035.0,
+          "p25": 12027.5,
+          "p75": 45145.0,
+          "n": 611
+        },
+        {
+          "bucket": "4-7",
+          "median": 12990.0,
+          "p25": 8869.0,
+          "p75": 41113.0,
+          "n": 1135
+        },
+        {
+          "bucket": "8-14",
+          "median": 12298.0,
+          "p25": 6585.0,
+          "p75": 37900.0,
+          "n": 2162
+        },
+        {
+          "bucket": "15-21",
+          "median": 6296.0,
+          "p25": 3855.0,
+          "p75": 36712.0,
+          "n": 2275
+        },
+        {
+          "bucket": "22-30",
+          "median": 5927.0,
+          "p25": 3519.0,
+          "p75": 36577.0,
+          "n": 2960
+        },
+        {
+          "bucket": "31-45",
+          "median": 5857.0,
+          "p25": 3549.0,
+          "p75": 36712.0,
+          "n": 4898
+        },
+        {
+          "bucket": "46-60",
+          "median": 5806.0,
+          "p25": 3531.5,
+          "p75": 36712.0,
+          "n": 1248
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 2451.9195,
+        "bias": 738.5051,
+        "coverage_pct": 86.71,
+        "evaluation_n": 1716,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Hyderabad-Bangalore",
+      "source_city": "Hyderabad",
+      "destination_city": "Bangalore",
+      "n": 7854,
+      "mean": 21347.18,
+      "median": 7091.0,
+      "min": 1755.0,
+      "max": 97767.0,
+      "std": 22195.17,
+      "p25": 5220.75,
+      "p50": 7091.0,
+      "p75": 38099.0,
+      "p90": 56702.0,
+      "iqr": 32878.25,
+      "outlier_count": 11,
+      "outlier_pct": 0.14,
+      "trimmed_n": 7797,
+      "trimmed_mean": 20915.12,
+      "trimmed_median": 6776.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2690
+        },
+        {
+          "cabin": "Economy",
+          "n": 5164
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4372,
+          "share_pct": 55.67
+        },
+        {
+          "airline": "Air India",
+          "n": 1670,
+          "share_pct": 21.26
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1159,
+          "share_pct": 14.76
+        },
+        {
+          "airline": "Go First",
+          "n": 331,
+          "share_pct": 4.21
+        },
+        {
+          "airline": "AirAsia",
+          "n": 322,
+          "share_pct": 4.1
+        }
+      ],
+      "airline_count": 5,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 19048.0,
+          "p25": 12118.0,
+          "p75": 59367.0,
+          "n": 203
+        },
+        {
+          "bucket": "4-7",
+          "median": 12658.0,
+          "p25": 7927.0,
+          "p75": 38099.0,
+          "n": 529
+        },
+        {
+          "bucket": "8-14",
+          "median": 13168.0,
+          "p25": 7927.0,
+          "p75": 38099.0,
+          "n": 1123
+        },
+        {
+          "bucket": "15-21",
+          "median": 6734.0,
+          "p25": 5126.0,
+          "p75": 38099.0,
+          "n": 1176
+        },
+        {
+          "bucket": "22-30",
+          "median": 6461.0,
+          "p25": 5072.0,
+          "p75": 38099.0,
+          "n": 1527
+        },
+        {
+          "bucket": "31-45",
+          "median": 6461.0,
+          "p25": 5126.0,
+          "p75": 38099.0,
+          "n": 2570
+        },
+        {
+          "bucket": "46-60",
+          "median": 6314.0,
+          "p25": 2738.0,
+          "p75": 38099.0,
+          "n": 726
+        }
+      ],
+      "reliability": {
+        "category": "LOW",
+        "status": "weak",
+        "evidence_status": "strong",
+        "mae": 10503.1901,
+        "bias": 10170.1763,
+        "coverage_pct": 32.76,
+        "evaluation_n": 1450,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Hyderabad-Chennai",
+      "source_city": "Hyderabad",
+      "destination_city": "Chennai",
+      "n": 6395,
+      "mean": 21848.07,
+      "median": 7702.0,
+      "min": 1543.0,
+      "max": 95208.0,
+      "std": 22527.95,
+      "p25": 4374.5,
+      "p50": 7702.0,
+      "p75": 41314.0,
+      "p90": 51707.0,
+      "iqr": 36939.5,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 6356,
+      "trimmed_mean": 21454.03,
+      "trimmed_median": 7677.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2241
+        },
+        {
+          "cabin": "Economy",
+          "n": 4154
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3091,
+          "share_pct": 48.33
+        },
+        {
+          "airline": "Air India",
+          "n": 1667,
+          "share_pct": 26.07
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1436,
+          "share_pct": 22.46
+        },
+        {
+          "airline": "AirAsia",
+          "n": 148,
+          "share_pct": 2.31
+        },
+        {
+          "airline": "Go First",
+          "n": 38,
+          "share_pct": 0.59
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 15,
+          "share_pct": 0.23
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 18175.0,
+          "p25": 12118.0,
+          "p75": 53425.75,
+          "n": 196
+        },
+        {
+          "bucket": "4-7",
+          "median": 13168.0,
+          "p25": 8641.0,
+          "p75": 45189.0,
+          "n": 482
+        },
+        {
+          "bucket": "8-14",
+          "median": 13446.0,
+          "p25": 8641.0,
+          "p75": 45189.0,
+          "n": 823
+        },
+        {
+          "bucket": "15-21",
+          "median": 6747.0,
+          "p25": 4453.0,
+          "p75": 41314.0,
+          "n": 945
+        },
+        {
+          "bucket": "22-30",
+          "median": 6287.0,
+          "p25": 4359.0,
+          "p75": 50956.75,
+          "n": 1314
+        },
+        {
+          "bucket": "31-45",
+          "median": 6287.0,
+          "p25": 4009.0,
+          "p75": 41314.0,
+          "n": 2129
+        },
+        {
+          "bucket": "46-60",
+          "median": 6287.0,
+          "p25": 3825.75,
+          "p75": 41314.0,
+          "n": 506
+        }
+      ],
+      "reliability": {
+        "category": "MODERATE",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 2247.4647,
+        "bias": 1492.2867,
+        "coverage_pct": 73.73,
+        "evaluation_n": 769,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Hyderabad-Delhi",
+      "source_city": "Hyderabad",
+      "destination_city": "Delhi",
+      "n": 8506,
+      "mean": 17243.95,
+      "median": 6138.0,
+      "min": 2200.0,
+      "max": 86203.0,
+      "std": 18548.64,
+      "p25": 5336.25,
+      "p50": 6138.0,
+      "p75": 25778.0,
+      "p90": 51875.0,
+      "iqr": 20441.75,
+      "outlier_count": 166,
+      "outlier_pct": 1.95,
+      "trimmed_n": 8410,
+      "trimmed_mean": 16967.04,
+      "trimmed_median": 6134.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2489
+        },
+        {
+          "cabin": "Economy",
+          "n": 6017
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3632,
+          "share_pct": 42.7
+        },
+        {
+          "airline": "Air India",
+          "n": 2385,
+          "share_pct": 28.04
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1095,
+          "share_pct": 12.87
+        },
+        {
+          "airline": "Go First",
+          "n": 649,
+          "share_pct": 7.63
+        },
+        {
+          "airline": "AirAsia",
+          "n": 596,
+          "share_pct": 7.01
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 149,
+          "share_pct": 1.75
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 15609.5,
+          "p25": 11488.0,
+          "p75": 30808.0,
+          "n": 188
+        },
+        {
+          "bucket": "4-7",
+          "median": 11488.0,
+          "p25": 10018.0,
+          "p75": 39555.0,
+          "n": 616
+        },
+        {
+          "bucket": "8-14",
+          "median": 11488.0,
+          "p25": 9073.0,
+          "p75": 39499.0,
+          "n": 1227
+        },
+        {
+          "bucket": "15-21",
+          "median": 6132.0,
+          "p25": 5520.75,
+          "p75": 30808.0,
+          "n": 1230
+        },
+        {
+          "bucket": "22-30",
+          "median": 5892.0,
+          "p25": 4387.0,
+          "p75": 24234.0,
+          "n": 1704
+        },
+        {
+          "bucket": "31-45",
+          "median": 5823.0,
+          "p25": 4172.0,
+          "p75": 24234.0,
+          "n": 2804
+        },
+        {
+          "bucket": "46-60",
+          "median": 5823.0,
+          "p25": 3397.0,
+          "p75": 24234.0,
+          "n": 737
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 828.4562,
+        "bias": 15.0966,
+        "coverage_pct": 94.2,
+        "evaluation_n": 1173,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Hyderabad-Kolkata",
+      "source_city": "Hyderabad",
+      "destination_city": "Kolkata",
+      "n": 7987,
+      "mean": 20823.89,
+      "median": 7767.0,
+      "min": 2056.0,
+      "max": 97381.0,
+      "std": 22237.61,
+      "p25": 5293.0,
+      "p50": 7767.0,
+      "p75": 48851.0,
+      "p90": 51819.0,
+      "iqr": 43558.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 7951,
+      "trimmed_mean": 20525.26,
+      "trimmed_median": 7767.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2377
+        },
+        {
+          "cabin": "Economy",
+          "n": 5610
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3277,
+          "share_pct": 41.03
+        },
+        {
+          "airline": "Air India",
+          "n": 2133,
+          "share_pct": 26.71
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1692,
+          "share_pct": 21.18
+        },
+        {
+          "airline": "AirAsia",
+          "n": 397,
+          "share_pct": 4.97
+        },
+        {
+          "airline": "Go First",
+          "n": 320,
+          "share_pct": 4.01
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 168,
+          "share_pct": 2.1
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 17788.0,
+          "p25": 11231.0,
+          "p75": 53364.0,
+          "n": 241
+        },
+        {
+          "bucket": "4-7",
+          "median": 12130.5,
+          "p25": 8034.0,
+          "p75": 49565.0,
+          "n": 552
+        },
+        {
+          "bucket": "8-14",
+          "median": 11854.0,
+          "p25": 6663.0,
+          "p75": 48851.0,
+          "n": 1134
+        },
+        {
+          "bucket": "15-21",
+          "median": 7071.0,
+          "p25": 5293.0,
+          "p75": 48851.0,
+          "n": 1167
+        },
+        {
+          "bucket": "22-30",
+          "median": 6275.0,
+          "p25": 5293.0,
+          "p75": 48851.0,
+          "n": 1617
+        },
+        {
+          "bucket": "31-45",
+          "median": 6312.0,
+          "p25": 4600.0,
+          "p75": 48851.0,
+          "n": 2605
+        },
+        {
+          "bucket": "46-60",
+          "median": 5960.0,
+          "p25": 4390.0,
+          "p75": 48851.0,
+          "n": 671
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1938.3476,
+        "bias": 809.1104,
+        "coverage_pct": 83.21,
+        "evaluation_n": 1316,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Hyderabad-Mumbai",
+      "source_city": "Hyderabad",
+      "destination_city": "Mumbai",
+      "n": 10064,
+      "mean": 20080.87,
+      "median": 6633.0,
+      "min": 2250.0,
+      "max": 115211.0,
+      "std": 22638.1,
+      "p25": 4363.0,
+      "p50": 6633.0,
+      "p75": 45883.0,
+      "p90": 58315.0,
+      "iqr": 41520.0,
+      "outlier_count": 1,
+      "outlier_pct": 0.01,
+      "trimmed_n": 9969,
+      "trimmed_mean": 19520.32,
+      "trimmed_median": 6481.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3073
+        },
+        {
+          "cabin": "Economy",
+          "n": 6991
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4451,
+          "share_pct": 44.23
+        },
+        {
+          "airline": "Air India",
+          "n": 3233,
+          "share_pct": 32.12
+        },
+        {
+          "airline": "Go First",
+          "n": 1166,
+          "share_pct": 11.59
+        },
+        {
+          "airline": "IndiGo",
+          "n": 833,
+          "share_pct": 8.28
+        },
+        {
+          "airline": "AirAsia",
+          "n": 381,
+          "share_pct": 3.79
+        }
+      ],
+      "airline_count": 5,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 18515.0,
+          "p25": 15001.5,
+          "p75": 56040.0,
+          "n": 263
+        },
+        {
+          "bucket": "4-7",
+          "median": 11319.0,
+          "p25": 7971.0,
+          "p75": 45883.0,
+          "n": 741
+        },
+        {
+          "bucket": "8-14",
+          "median": 10783.0,
+          "p25": 7774.0,
+          "p75": 45883.0,
+          "n": 1434
+        },
+        {
+          "bucket": "15-21",
+          "median": 5916.5,
+          "p25": 4436.0,
+          "p75": 45883.0,
+          "n": 1540
+        },
+        {
+          "bucket": "22-30",
+          "median": 4836.0,
+          "p25": 4165.0,
+          "p75": 45883.0,
+          "n": 2002
+        },
+        {
+          "bucket": "31-45",
+          "median": 4857.0,
+          "p25": 4165.0,
+          "p75": 45883.0,
+          "n": 3325
+        },
+        {
+          "bucket": "46-60",
+          "median": 4660.0,
+          "p25": 3891.0,
+          "p75": 45883.0,
+          "n": 759
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 3250.296,
+        "bias": -290.1073,
+        "coverage_pct": 80.24,
+        "evaluation_n": 1635,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Kolkata-Bangalore",
+      "source_city": "Kolkata",
+      "destination_city": "Bangalore",
+      "n": 9824,
+      "mean": 22744.81,
+      "median": 8111.0,
+      "min": 3465.0,
+      "max": 105638.0,
+      "std": 24130.76,
+      "p25": 6195.0,
+      "p50": 8111.0,
+      "p75": 52287.0,
+      "p90": 60978.0,
+      "iqr": 46092.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 9661,
+      "trimmed_mean": 22364.38,
+      "trimmed_median": 8111.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2930
+        },
+        {
+          "cabin": "Economy",
+          "n": 6894
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4404,
+          "share_pct": 44.83
+        },
+        {
+          "airline": "Air India",
+          "n": 1959,
+          "share_pct": 19.94
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1487,
+          "share_pct": 15.14
+        },
+        {
+          "airline": "AirAsia",
+          "n": 898,
+          "share_pct": 9.14
+        },
+        {
+          "airline": "Go First",
+          "n": 801,
+          "share_pct": 8.15
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 275,
+          "share_pct": 2.8
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 16858.5,
+          "p25": 13432.25,
+          "p75": 36174.0,
+          "n": 290
+        },
+        {
+          "bucket": "4-7",
+          "median": 13524.5,
+          "p25": 10961.0,
+          "p75": 52287.0,
+          "n": 714
+        },
+        {
+          "bucket": "8-14",
+          "median": 13014.0,
+          "p25": 7954.0,
+          "p75": 52287.0,
+          "n": 1410
+        },
+        {
+          "bucket": "15-21",
+          "median": 7999.0,
+          "p25": 6195.0,
+          "p75": 52287.0,
+          "n": 1481
+        },
+        {
+          "bucket": "22-30",
+          "median": 7053.0,
+          "p25": 6109.0,
+          "p75": 52287.0,
+          "n": 1924
+        },
+        {
+          "bucket": "31-45",
+          "median": 7053.0,
+          "p25": 4648.0,
+          "p75": 52287.0,
+          "n": 3177
+        },
+        {
+          "bucket": "46-60",
+          "median": 6999.5,
+          "p25": 3862.0,
+          "p75": 52287.0,
+          "n": 828
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 3182.6432,
+        "bias": -1040.2796,
+        "coverage_pct": 86.37,
+        "evaluation_n": 2355,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Kolkata-Chennai",
+      "source_city": "Kolkata",
+      "destination_city": "Chennai",
+      "n": 6653,
+      "mean": 23660.36,
+      "median": 8589.0,
+      "min": 2966.0,
+      "max": 95183.0,
+      "std": 23371.42,
+      "p25": 5910.0,
+      "p50": 8589.0,
+      "p75": 55502.0,
+      "p90": 55983.0,
+      "iqr": 49592.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 6589,
+      "trimmed_mean": 23133.8,
+      "trimmed_median": 8589.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2147
+        },
+        {
+          "cabin": "Economy",
+          "n": 4506
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 2800,
+          "share_pct": 42.09
+        },
+        {
+          "airline": "Air India",
+          "n": 2096,
+          "share_pct": 31.5
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1155,
+          "share_pct": 17.36
+        },
+        {
+          "airline": "AirAsia",
+          "n": 304,
+          "share_pct": 4.57
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 175,
+          "share_pct": 2.63
+        },
+        {
+          "airline": "Go First",
+          "n": 123,
+          "share_pct": 1.85
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 18669.0,
+          "p25": 13728.0,
+          "p75": 56207.0,
+          "n": 209
+        },
+        {
+          "bucket": "4-7",
+          "median": 14620.0,
+          "p25": 12792.0,
+          "p75": 55502.0,
+          "n": 510
+        },
+        {
+          "bucket": "8-14",
+          "median": 14620.0,
+          "p25": 11675.0,
+          "p75": 55502.0,
+          "n": 970
+        },
+        {
+          "bucket": "15-21",
+          "median": 7687.0,
+          "p25": 5975.0,
+          "p75": 55502.0,
+          "n": 1010
+        },
+        {
+          "bucket": "22-30",
+          "median": 7021.0,
+          "p25": 5563.25,
+          "p75": 55502.0,
+          "n": 1332
+        },
+        {
+          "bucket": "31-45",
+          "median": 6495.0,
+          "p25": 4960.0,
+          "p75": 55502.0,
+          "n": 2171
+        },
+        {
+          "bucket": "46-60",
+          "median": 7021.0,
+          "p25": 4893.0,
+          "p75": 55502.0,
+          "n": 451
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1338.9156,
+        "bias": -256.2441,
+        "coverage_pct": 93.67,
+        "evaluation_n": 1263,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Kolkata-Delhi",
+      "source_city": "Kolkata",
+      "destination_city": "Delhi",
+      "n": 10506,
+      "mean": 19422.35,
+      "median": 6723.0,
+      "min": 2994.0,
+      "max": 123071.0,
+      "std": 22693.24,
+      "p25": 5467.0,
+      "p50": 6723.0,
+      "p75": 28510.0,
+      "p90": 61583.0,
+      "iqr": 23043.0,
+      "outlier_count": 900,
+      "outlier_pct": 8.57,
+      "trimmed_n": 10443,
+      "trimmed_mean": 18970.48,
+      "trimmed_median": 6723.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2690
+        },
+        {
+          "cabin": "Economy",
+          "n": 7816
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3182,
+          "share_pct": 30.29
+        },
+        {
+          "airline": "Air India",
+          "n": 3037,
+          "share_pct": 28.91
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1865,
+          "share_pct": 17.75
+        },
+        {
+          "airline": "Go First",
+          "n": 1154,
+          "share_pct": 10.98
+        },
+        {
+          "airline": "AirAsia",
+          "n": 827,
+          "share_pct": 7.87
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 441,
+          "share_pct": 4.2
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 18656.5,
+          "p25": 12206.25,
+          "p75": 50752.0,
+          "n": 306
+        },
+        {
+          "bucket": "4-7",
+          "median": 14259.0,
+          "p25": 8305.5,
+          "p75": 42746.0,
+          "n": 791
+        },
+        {
+          "bucket": "8-14",
+          "median": 13524.0,
+          "p25": 6594.0,
+          "p75": 28510.0,
+          "n": 1519
+        },
+        {
+          "bucket": "15-21",
+          "median": 6654.0,
+          "p25": 5810.0,
+          "p75": 28510.0,
+          "n": 1597
+        },
+        {
+          "bucket": "22-30",
+          "median": 6461.0,
+          "p25": 5093.0,
+          "p75": 13386.0,
+          "n": 2048
+        },
+        {
+          "bucket": "31-45",
+          "median": 6324.0,
+          "p25": 4439.0,
+          "p75": 13725.0,
+          "n": 3362
+        },
+        {
+          "bucket": "46-60",
+          "median": 6324.0,
+          "p25": 4001.0,
+          "p75": 10243.0,
+          "n": 883
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1383.0388,
+        "bias": 51.9064,
+        "coverage_pct": 81.47,
+        "evaluation_n": 1376,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Kolkata-Hyderabad",
+      "source_city": "Kolkata",
+      "destination_city": "Hyderabad",
+      "n": 7897,
+      "mean": 21500.01,
+      "median": 8467.0,
+      "min": 2436.0,
+      "max": 114705.0,
+      "std": 22690.67,
+      "p25": 5655.0,
+      "p50": 8467.0,
+      "p75": 49207.0,
+      "p90": 52175.0,
+      "iqr": 43552.0,
+      "outlier_count": 1,
+      "outlier_pct": 0.01,
+      "trimmed_n": 7864,
+      "trimmed_mean": 21177.56,
+      "trimmed_median": 8382.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 2342
+        },
+        {
+          "cabin": "Economy",
+          "n": 5555
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 3346,
+          "share_pct": 42.37
+        },
+        {
+          "airline": "Air India",
+          "n": 2054,
+          "share_pct": 26.01
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1684,
+          "share_pct": 21.32
+        },
+        {
+          "airline": "Go First",
+          "n": 366,
+          "share_pct": 4.63
+        },
+        {
+          "airline": "AirAsia",
+          "n": 298,
+          "share_pct": 3.77
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 149,
+          "share_pct": 1.89
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 16333.0,
+          "p25": 12684.0,
+          "p75": 21176.0,
+          "n": 266
+        },
+        {
+          "bucket": "4-7",
+          "median": 12605.0,
+          "p25": 11318.0,
+          "p75": 52063.0,
+          "n": 601
+        },
+        {
+          "bucket": "8-14",
+          "median": 12210.0,
+          "p25": 10425.0,
+          "p75": 49921.0,
+          "n": 1120
+        },
+        {
+          "bucket": "15-21",
+          "median": 7572.0,
+          "p25": 6063.5,
+          "p75": 49207.0,
+          "n": 1180
+        },
+        {
+          "bucket": "22-30",
+          "median": 6752.0,
+          "p25": 5632.0,
+          "p75": 49207.0,
+          "n": 1532
+        },
+        {
+          "bucket": "31-45",
+          "median": 6115.0,
+          "p25": 4968.0,
+          "p75": 49207.0,
+          "n": 2561
+        },
+        {
+          "bucket": "46-60",
+          "median": 5760.0,
+          "p25": 4589.0,
+          "p75": 49207.0,
+          "n": 637
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1793.2485,
+        "bias": -371.0266,
+        "coverage_pct": 88.76,
+        "evaluation_n": 1584,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Kolkata-Mumbai",
+      "source_city": "Kolkata",
+      "destination_city": "Mumbai",
+      "n": 11467,
+      "mean": 22078.88,
+      "median": 7958.0,
+      "min": 3379.0,
+      "max": 110936.0,
+      "std": 23887.6,
+      "p25": 5888.0,
+      "p50": 7958.0,
+      "p75": 50271.0,
+      "p90": 62591.0,
+      "iqr": 44383.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 11370,
+      "trimmed_mean": 21513.03,
+      "trimmed_median": 7958.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3364
+        },
+        {
+          "cabin": "Economy",
+          "n": 8103
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4553,
+          "share_pct": 39.71
+        },
+        {
+          "airline": "Air India",
+          "n": 3254,
+          "share_pct": 28.38
+        },
+        {
+          "airline": "Go First",
+          "n": 1146,
+          "share_pct": 9.99
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1105,
+          "share_pct": 9.64
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 907,
+          "share_pct": 7.91
+        },
+        {
+          "airline": "AirAsia",
+          "n": 502,
+          "share_pct": 4.38
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 16044.0,
+          "p25": 12054.0,
+          "p75": 27752.0,
+          "n": 345
+        },
+        {
+          "bucket": "4-7",
+          "median": 13103.0,
+          "p25": 10425.0,
+          "p75": 50271.0,
+          "n": 821
+        },
+        {
+          "bucket": "8-14",
+          "median": 12210.0,
+          "p25": 8671.75,
+          "p75": 50271.0,
+          "n": 1660
+        },
+        {
+          "bucket": "15-21",
+          "median": 7571.0,
+          "p25": 5888.0,
+          "p75": 50271.0,
+          "n": 1723
+        },
+        {
+          "bucket": "22-30",
+          "median": 6572.0,
+          "p25": 5523.0,
+          "p75": 48023.5,
+          "n": 2251
+        },
+        {
+          "bucket": "31-45",
+          "median": 6067.0,
+          "p25": 5520.0,
+          "p75": 45776.0,
+          "n": 3739
+        },
+        {
+          "bucket": "46-60",
+          "median": 6067.0,
+          "p25": 5372.0,
+          "p75": 37526.0,
+          "n": 928
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1912.3092,
+        "bias": 542.7349,
+        "coverage_pct": 80.87,
+        "evaluation_n": 1328,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Mumbai-Bangalore",
+      "source_city": "Mumbai",
+      "destination_city": "Bangalore",
+      "n": 12885,
+      "mean": 23147.87,
+      "median": 7192.0,
+      "min": 2074.0,
+      "max": 114523.0,
+      "std": 25900.49,
+      "p25": 5102.0,
+      "p50": 7192.0,
+      "p75": 54608.0,
+      "p90": 66928.0,
+      "iqr": 49506.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 12768,
+      "trimmed_mean": 22514.68,
+      "trimmed_median": 7135.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 4179
+        },
+        {
+          "cabin": "Economy",
+          "n": 8706
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 5339,
+          "share_pct": 41.44
+        },
+        {
+          "airline": "Air India",
+          "n": 3632,
+          "share_pct": 28.19
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1859,
+          "share_pct": 14.43
+        },
+        {
+          "airline": "Go First",
+          "n": 1383,
+          "share_pct": 10.73
+        },
+        {
+          "airline": "AirAsia",
+          "n": 530,
+          "share_pct": 4.11
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 142,
+          "share_pct": 1.1
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 14238.0,
+          "p25": 11129.0,
+          "p75": 59189.0,
+          "n": 523
+        },
+        {
+          "bucket": "4-7",
+          "median": 11617.0,
+          "p25": 8262.0,
+          "p75": 54608.0,
+          "n": 952
+        },
+        {
+          "bucket": "8-14",
+          "median": 11129.0,
+          "p25": 6473.0,
+          "p75": 54608.0,
+          "n": 1851
+        },
+        {
+          "bucket": "15-21",
+          "median": 6502.0,
+          "p25": 5102.0,
+          "p75": 54608.0,
+          "n": 1948
+        },
+        {
+          "bucket": "22-30",
+          "median": 6450.0,
+          "p25": 4706.0,
+          "p75": 54608.0,
+          "n": 2494
+        },
+        {
+          "bucket": "31-45",
+          "median": 6450.0,
+          "p25": 4402.0,
+          "p75": 54608.0,
+          "n": 4081
+        },
+        {
+          "bucket": "46-60",
+          "median": 6450.0,
+          "p25": 3175.0,
+          "p75": 54608.0,
+          "n": 1036
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1748.8399,
+        "bias": 621.2902,
+        "coverage_pct": 81.56,
+        "evaluation_n": 2262,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Mumbai-Chennai",
+      "source_city": "Mumbai",
+      "destination_city": "Chennai",
+      "n": 10130,
+      "mean": 22781.9,
+      "median": 8148.0,
+      "min": 1890.0,
+      "max": 111964.0,
+      "std": 24690.49,
+      "p25": 4363.0,
+      "p50": 8148.0,
+      "p75": 49613.0,
+      "p90": 61933.0,
+      "iqr": 45250.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 10068,
+      "trimmed_mean": 22384.89,
+      "trimmed_median": 8130.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3363
+        },
+        {
+          "cabin": "Economy",
+          "n": 6767
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4614,
+          "share_pct": 45.55
+        },
+        {
+          "airline": "Air India",
+          "n": 3192,
+          "share_pct": 31.51
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1787,
+          "share_pct": 17.64
+        },
+        {
+          "airline": "AirAsia",
+          "n": 222,
+          "share_pct": 2.19
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 166,
+          "share_pct": 1.64
+        },
+        {
+          "airline": "Go First",
+          "n": 149,
+          "share_pct": 1.47
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 15078.0,
+          "p25": 11129.0,
+          "p75": 53074.0,
+          "n": 425
+        },
+        {
+          "bucket": "4-7",
+          "median": 11843.0,
+          "p25": 9201.0,
+          "p75": 49613.0,
+          "n": 787
+        },
+        {
+          "bucket": "8-14",
+          "median": 12468.0,
+          "p25": 9201.0,
+          "p75": 49613.0,
+          "n": 1473
+        },
+        {
+          "bucket": "15-21",
+          "median": 7597.0,
+          "p25": 4348.0,
+          "p75": 49613.0,
+          "n": 1514
+        },
+        {
+          "bucket": "22-30",
+          "median": 5299.0,
+          "p25": 4313.0,
+          "p75": 49613.0,
+          "n": 1964
+        },
+        {
+          "bucket": "31-45",
+          "median": 4683.0,
+          "p25": 3998.0,
+          "p75": 49613.0,
+          "n": 3236
+        },
+        {
+          "bucket": "46-60",
+          "median": 4417.0,
+          "p25": 3000.0,
+          "p75": 32297.5,
+          "n": 731
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 2027.5567,
+        "bias": -589.7073,
+        "coverage_pct": 84.19,
+        "evaluation_n": 1904,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Mumbai-Delhi",
+      "source_city": "Mumbai",
+      "destination_city": "Delhi",
+      "n": 14809,
+      "mean": 18725.32,
+      "median": 6300.0,
+      "min": 2336.0,
+      "max": 111437.0,
+      "std": 19493.52,
+      "p25": 4221.0,
+      "p50": 6300.0,
+      "p75": 36565.0,
+      "p90": 51372.0,
+      "iqr": 32344.0,
+      "outlier_count": 11,
+      "outlier_pct": 0.07,
+      "trimmed_n": 14673,
+      "trimmed_mean": 18214.01,
+      "trimmed_median": 6219.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 5008
+        },
+        {
+          "cabin": "Economy",
+          "n": 9801
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 5812,
+          "share_pct": 39.25
+        },
+        {
+          "airline": "Air India",
+          "n": 4650,
+          "share_pct": 31.4
+        },
+        {
+          "airline": "Go First",
+          "n": 1684,
+          "share_pct": 11.37
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1465,
+          "share_pct": 9.89
+        },
+        {
+          "airline": "AirAsia",
+          "n": 745,
+          "share_pct": 5.03
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 453,
+          "share_pct": 3.06
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 16010.0,
+          "p25": 10484.25,
+          "p75": 44438.0,
+          "n": 526
+        },
+        {
+          "bucket": "4-7",
+          "median": 12978.0,
+          "p25": 7675.5,
+          "p75": 41101.0,
+          "n": 1080
+        },
+        {
+          "bucket": "8-14",
+          "median": 12138.0,
+          "p25": 5943.0,
+          "p75": 36700.0,
+          "n": 2079
+        },
+        {
+          "bucket": "15-21",
+          "median": 6001.5,
+          "p25": 3512.0,
+          "p75": 36565.0,
+          "n": 2200
+        },
+        {
+          "bucket": "22-30",
+          "median": 5942.0,
+          "p25": 3108.0,
+          "p75": 35520.0,
+          "n": 2897
+        },
+        {
+          "bucket": "31-45",
+          "median": 5915.0,
+          "p25": 3324.0,
+          "p75": 36565.0,
+          "n": 4784
+        },
+        {
+          "bucket": "46-60",
+          "median": 5547.0,
+          "p25": 2738.0,
+          "p75": 35520.0,
+          "n": 1243
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 2310.7156,
+        "bias": -486.0981,
+        "coverage_pct": 82.53,
+        "evaluation_n": 2204,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Mumbai-Hyderabad",
+      "source_city": "Mumbai",
+      "destination_city": "Hyderabad",
+      "n": 10470,
+      "mean": 21004.05,
+      "median": 7584.0,
+      "min": 2105.0,
+      "max": 99677.0,
+      "std": 22810.1,
+      "p25": 4173.0,
+      "p50": 7584.0,
+      "p75": 45693.0,
+      "p90": 58125.0,
+      "iqr": 41520.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 10374,
+      "trimmed_mean": 20500.71,
+      "trimmed_median": 7548.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3480
+        },
+        {
+          "cabin": "Economy",
+          "n": 6990
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4922,
+          "share_pct": 47.01
+        },
+        {
+          "airline": "Air India",
+          "n": 3425,
+          "share_pct": 32.71
+        },
+        {
+          "airline": "Go First",
+          "n": 1202,
+          "share_pct": 11.48
+        },
+        {
+          "airline": "IndiGo",
+          "n": 705,
+          "share_pct": 6.73
+        },
+        {
+          "airline": "AirAsia",
+          "n": 216,
+          "share_pct": 2.06
+        }
+      ],
+      "airline_count": 5,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 12557.0,
+          "p25": 9879.0,
+          "p75": 50810.0,
+          "n": 428
+        },
+        {
+          "bucket": "4-7",
+          "median": 10593.0,
+          "p25": 7676.0,
+          "p75": 45693.0,
+          "n": 752
+        },
+        {
+          "bucket": "8-14",
+          "median": 10058.0,
+          "p25": 7584.0,
+          "p75": 45693.0,
+          "n": 1511
+        },
+        {
+          "bucket": "15-21",
+          "median": 6277.0,
+          "p25": 4173.0,
+          "p75": 45693.0,
+          "n": 1562
+        },
+        {
+          "bucket": "22-30",
+          "median": 4689.0,
+          "p25": 3971.0,
+          "p75": 45693.0,
+          "n": 2039
+        },
+        {
+          "bucket": "31-45",
+          "median": 4779.0,
+          "p25": 3971.0,
+          "p75": 45693.0,
+          "n": 3372
+        },
+        {
+          "bucket": "46-60",
+          "median": 4414.0,
+          "p25": 3916.0,
+          "p75": 45693.0,
+          "n": 806
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1365.5808,
+        "bias": 386.0492,
+        "coverage_pct": 92.0,
+        "evaluation_n": 1338,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "route_id": "Mumbai-Kolkata",
+      "source_city": "Mumbai",
+      "destination_city": "Kolkata",
+      "n": 12602,
+      "mean": 22379.15,
+      "median": 7518.0,
+      "min": 2835.0,
+      "max": 100909.0,
+      "std": 23998.18,
+      "p25": 5817.0,
+      "p50": 7518.0,
+      "p75": 49725.0,
+      "p90": 62045.0,
+      "iqr": 43908.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 12487,
+      "trimmed_mean": 21800.67,
+      "trimmed_median": 7434.0,
+      "insufficient": false,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 3828
+        },
+        {
+          "cabin": "Economy",
+          "n": 8774
+        }
+      ],
+      "airlines": [
+        {
+          "airline": "Vistara",
+          "n": 4848,
+          "share_pct": 38.47
+        },
+        {
+          "airline": "Air India",
+          "n": 3478,
+          "share_pct": 27.6
+        },
+        {
+          "airline": "IndiGo",
+          "n": 1690,
+          "share_pct": 13.41
+        },
+        {
+          "airline": "Go First",
+          "n": 1150,
+          "share_pct": 9.13
+        },
+        {
+          "airline": "SpiceJet",
+          "n": 973,
+          "share_pct": 7.72
+        },
+        {
+          "airline": "AirAsia",
+          "n": 463,
+          "share_pct": 3.67
+        }
+      ],
+      "airline_count": 6,
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 15134.0,
+          "p25": 11928.0,
+          "p75": 40172.0,
+          "n": 452
+        },
+        {
+          "bucket": "4-7",
+          "median": 12557.0,
+          "p25": 10058.0,
+          "p75": 49725.0,
+          "n": 924
+        },
+        {
+          "bucket": "8-14",
+          "median": 11664.0,
+          "p25": 9879.0,
+          "p75": 49725.0,
+          "n": 1823
+        },
+        {
+          "bucket": "15-21",
+          "median": 7412.0,
+          "p25": 5817.0,
+          "p75": 49725.0,
+          "n": 1921
+        },
+        {
+          "bucket": "22-30",
+          "median": 5949.0,
+          "p25": 5415.0,
+          "p75": 49725.0,
+          "n": 2451
+        },
+        {
+          "bucket": "31-45",
+          "median": 5949.0,
+          "p25": 4977.0,
+          "p75": 49725.0,
+          "n": 4014
+        },
+        {
+          "bucket": "46-60",
+          "median": 5949.0,
+          "p25": 4914.0,
+          "p75": 49725.0,
+          "n": 1017
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "evidence_status": "strong",
+        "mae": 1734.3658,
+        "bias": -350.2373,
+        "coverage_pct": 87.61,
+        "evaluation_n": 2623,
+        "source": "Phase 25 test-split evaluation"
+      }
+    }
+  ],
+  "note": "Recorded fares by directional route, with the Phase 25 reliability evidence and the booking-window medians for that route. Historical medians are not current prices."
+}

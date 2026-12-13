@@ -74,6 +74,13 @@ export PYTHONPATH="." PYTHONIOENCODING=utf-8
 - `selection.json` records `test_split_used: false` and was written before the test slice was read.
 - Re-running `03 --resume` after training skips completed candidates in 0.5 s.
 
+## CI fixture bundle
+
+The backend CI workflow restores the reviewed test inputs from
+`.github/fixtures/phase20-test-evidence.tar.gz`. It contains the dataset, isolated experimental
+candidate models and only the metadata needed by Phase 20/21 tests. It does not contain or replace
+the active Phase 3 model, and CI does not retrain candidates.
+
 ## Known failure evidence
 
 `test_model_info_has_no_paths_or_secrets` fails because `reports/phase3/bias_by_cabin.csv` and

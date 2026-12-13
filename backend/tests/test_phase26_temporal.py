@@ -24,7 +24,7 @@ from backend.app.services.temporal_intelligence_service import (
 from backend.tests.conftest import VALID_PAYLOAD, make_settings
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-REAL_EVIDENCE = REPO_ROOT / "artifacts" / "phase_26"
+REAL_EVIDENCE = REPO_ROOT / ".github" / "fixtures" / "phase26"
 
 
 # --------------------------------------------------------------------------- statistics
@@ -301,6 +301,26 @@ def test_service_raises_when_evidence_is_absent(tmp_path: Path):
         service.overview()
 
 
+def test_service_redacts_build_machine_paths(evidence_dir: Path):
+    overview_path = evidence_dir / "overview.json"
+    overview = json.loads(overview_path.read_text(encoding="utf-8"))
+    overview["active_model"]["model_path"] = "C:/private/models/model.joblib"
+    overview["dataset"]["path"] = "C:/private/data/flights.csv"
+    overview_path.write_text(json.dumps(overview), encoding="utf-8")
+
+    for name in ("forecast_research", "experiments"):
+        artifact_path = evidence_dir / f"{name}.json"
+        payload = json.loads(artifact_path.read_text(encoding="utf-8"))
+        payload["experiments"] = [{"artifact": {"path": "C:/private/model.joblib"}}]
+        artifact_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    service = TemporalIntelligenceService(evidence_dir)
+    assert service.overview()["active_model"]["model_path"] == "[redacted]"
+    assert service.overview()["dataset"]["path"] == "[redacted]"
+    assert service.forecast_research()["experiments"][0]["artifact"]["path"] == "[redacted]"
+    assert service.experiments()["items"][0]["artifact"]["path"] == "[redacted]"
+
+
 def test_service_paginates_and_sorts_routes(evidence_dir: Path):
     service = TemporalIntelligenceService(evidence_dir)
     page = service.routes(sort="median", order="asc", limit=1, offset=0)
@@ -442,6 +462,44 @@ def test_real_evidence_matches_the_recorded_corpus():
         "TRUE_TIME_SERIES_FORECASTING_NOT_SUPPORTED_BY_CURRENT_DATA")
     windows = json.loads((REAL_EVIDENCE / "booking_windows.json").read_text(encoding="utf-8"))
     assert sum(row["n"] for row in windows["buckets"]) == 300_153
+
+
+@pytest.mark.skipif(not (REAL_EVIDENCE / "overview.json").exists(),
+                    reason="Phase 26 evidence not built")
+def test_real_evidence_endpoints_load_and_redact_paths(tmp_path: Path):
+    settings = make_settings(tmp_path, phase26_artifacts_dir=REAL_EVIDENCE)
+    with TestClient(create_app(settings)) as client:
+        responses = {
+            "overview": client.get("/api/v1/temporal-intelligence/overview"),
+            "booking_windows": client.get("/api/v1/temporal-intelligence/booking-windows"),
+            "route": client.get("/api/v1/temporal-intelligence/routes/Delhi/Mumbai"),
+            "forecast": client.get("/api/v1/temporal-intelligence/forecast-research"),
+            "experiments": client.get("/api/v1/temporal-intelligence/experiments"),
+        }
+    assert {name: response.status_code for name, response in responses.items()} == {
+        "overview": 200,
+        "booking_windows": 200,
+        "route": 200,
+        "forecast": 200,
+        "experiments": 200,
+    }
+
+    def path_values(value):
+        if isinstance(value, dict):
+            return [
+                child if key.lower().endswith("path") else nested
+                for key, child in value.items()
+                for nested in ([child] if key.lower().endswith("path") else path_values(child))
+            ]
+        if isinstance(value, list):
+            return [nested for child in value for nested in path_values(child)]
+        return []
+
+    assert all(
+        path == "[redacted]"
+        for response in responses.values()
+        for path in path_values(response.json())
+    )
 
 
 @pytest.mark.skipif(not (REAL_EVIDENCE / "experiments.json").exists(),

@@ -1,0 +1,766 @@
+{
+  "total": 6,
+  "items": [
+    {
+      "airline": "Vistara",
+      "n": 127859,
+      "mean": 30396.54,
+      "median": 15543.0,
+      "min": 1714.0,
+      "max": 123071.0,
+      "std": 25637.16,
+      "p25": 6412.0,
+      "p50": 15543.0,
+      "p75": 55377.0,
+      "p90": 64285.0,
+      "iqr": 48965.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 125677,
+      "trimmed_mean": 29999.19,
+      "trimmed_median": 15384.0,
+      "insufficient": false,
+      "routes_served": 30,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 60589,
+          "mean": 55477.03,
+          "median": 56588.0,
+          "min": 17604.0,
+          "max": 123071.0,
+          "std": 13225.35,
+          "p25": 49207.0,
+          "p50": 56588.0,
+          "p75": 62591.0,
+          "p90": 70049.0,
+          "iqr": 13384.0,
+          "outlier_count": 3947,
+          "outlier_pct": 6.51,
+          "trimmed_n": 59421,
+          "trimmed_mean": 55418.52,
+          "trimmed_median": 56588.0,
+          "insufficient": false,
+          "comparison": "similar_historical_distribution"
+        },
+        {
+          "cabin": "Economy",
+          "n": 67270,
+          "mean": 7806.94,
+          "median": 6461.0,
+          "min": 1714.0,
+          "max": 37646.0,
+          "std": 3854.57,
+          "p25": 5206.0,
+          "p50": 6461.0,
+          "p75": 9945.0,
+          "p90": 13014.0,
+          "iqr": 4739.0,
+          "outlier_count": 1917,
+          "outlier_pct": 2.85,
+          "trimmed_n": 66113,
+          "trimmed_mean": 7691.84,
+          "trimmed_median": 6461.0,
+          "insufficient": false,
+          "comparison": "higher_historical_median"
+        }
+      ],
+      "comparison": "mixed_by_cabin",
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 20614.0,
+          "p25": 14150.0,
+          "p75": 64397.0,
+          "n": 3885
+        },
+        {
+          "bucket": "4-7",
+          "median": 17131.0,
+          "p25": 11319.0,
+          "p75": 57505.0,
+          "n": 10179
+        },
+        {
+          "bucket": "8-14",
+          "median": 17507.5,
+          "p25": 11205.0,
+          "p75": 55983.0,
+          "n": 18786
+        },
+        {
+          "bucket": "15-21",
+          "median": 12660.0,
+          "p25": 6133.0,
+          "p75": 54896.0,
+          "n": 18957
+        },
+        {
+          "bucket": "22-30",
+          "median": 10802.0,
+          "p25": 5949.0,
+          "p75": 54896.0,
+          "n": 24521
+        },
+        {
+          "bucket": "31-45",
+          "median": 9371.0,
+          "p25": 5892.0,
+          "p75": 54841.0,
+          "n": 40795
+        },
+        {
+          "bucket": "46-60",
+          "median": 8838.0,
+          "p25": 5823.0,
+          "p75": 54777.0,
+          "n": 10736
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "mae": 3861.2069,
+        "bias": 536.6304,
+        "coverage_pct": 79.88,
+        "evaluation_n": 17286,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "airline": "Air India",
+      "n": 80892,
+      "mean": 23507.02,
+      "median": 11520.0,
+      "min": 1526.0,
+      "max": 90970.0,
+      "std": 20905.12,
+      "p25": 5623.0,
+      "p50": 11520.0,
+      "p75": 45693.0,
+      "p90": 54608.0,
+      "iqr": 40070.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "trimmed_n": 79327,
+      "trimmed_mean": 23268.76,
+      "trimmed_median": 11520.0,
+      "insufficient": false,
+      "routes_served": 30,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 32898,
+          "mean": 47131.04,
+          "median": 49613.0,
+          "min": 12000.0,
+          "max": 90970.0,
+          "std": 10521.93,
+          "p25": 42457.0,
+          "p50": 49613.0,
+          "p75": 54608.0,
+          "p90": 59033.0,
+          "iqr": 12151.0,
+          "outlier_count": 1933,
+          "outlier_pct": 5.88,
+          "trimmed_n": 32274,
+          "trimmed_mean": 47156.69,
+          "trimmed_median": 49613.0,
+          "insufficient": false,
+          "comparison": "similar_historical_distribution"
+        },
+        {
+          "cabin": "Economy",
+          "n": 47994,
+          "mean": 7313.68,
+          "median": 6082.0,
+          "min": 1526.0,
+          "max": 42349.0,
+          "std": 3989.52,
+          "p25": 4556.0,
+          "p50": 6082.0,
+          "p75": 9135.0,
+          "p90": 13054.0,
+          "iqr": 4579.0,
+          "outlier_count": 1682,
+          "outlier_pct": 3.5,
+          "trimmed_n": 47065,
+          "trimmed_mean": 7189.71,
+          "trimmed_median": 6082.0,
+          "insufficient": false,
+          "comparison": "similar_historical_distribution"
+        }
+      ],
+      "comparison": "similar_historical_distribution",
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 20583.0,
+          "p25": 12990.0,
+          "p75": 54128.0,
+          "n": 3511
+        },
+        {
+          "bucket": "4-7",
+          "median": 14388.0,
+          "p25": 11488.0,
+          "p75": 47205.0,
+          "n": 6405
+        },
+        {
+          "bucket": "8-14",
+          "median": 14670.0,
+          "p25": 11469.0,
+          "p75": 45883.0,
+          "n": 11545
+        },
+        {
+          "bucket": "15-21",
+          "median": 8617.0,
+          "p25": 5771.0,
+          "p75": 45883.0,
+          "n": 11901
+        },
+        {
+          "bucket": "22-30",
+          "median": 6883.0,
+          "p25": 5092.0,
+          "p75": 45693.0,
+          "n": 15446
+        },
+        {
+          "bucket": "31-45",
+          "median": 6502.0,
+          "p25": 4689.0,
+          "p75": 45693.0,
+          "n": 26046
+        },
+        {
+          "bucket": "46-60",
+          "median": 6314.0,
+          "p25": 4427.0,
+          "p75": 43627.25,
+          "n": 6038
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "mae": 2616.5119,
+        "bias": 278.624,
+        "coverage_pct": 83.66,
+        "evaluation_n": 12436,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "airline": "IndiGo",
+      "n": 43120,
+      "mean": 5324.22,
+      "median": 4453.0,
+      "min": 1105.0,
+      "max": 31952.0,
+      "std": 3268.89,
+      "p25": 3219.0,
+      "p50": 4453.0,
+      "p75": 6489.0,
+      "p90": 9672.2,
+      "iqr": 3270.0,
+      "outlier_count": 2463,
+      "outlier_pct": 5.71,
+      "trimmed_n": 42339,
+      "trimmed_mean": 5202.43,
+      "trimmed_median": 4453.0,
+      "insufficient": false,
+      "routes_served": 30,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "std": null,
+          "p25": null,
+          "p50": null,
+          "p75": null,
+          "p90": null,
+          "iqr": null,
+          "outlier_count": 0,
+          "outlier_pct": null,
+          "trimmed_n": 0,
+          "trimmed_mean": null,
+          "trimmed_median": null,
+          "insufficient": true,
+          "comparison": "insufficient_evidence"
+        },
+        {
+          "cabin": "Economy",
+          "n": 43120,
+          "mean": 5324.22,
+          "median": 4453.0,
+          "min": 1105.0,
+          "max": 31952.0,
+          "std": 3268.89,
+          "p25": 3219.0,
+          "p50": 4453.0,
+          "p75": 6489.0,
+          "p90": 9672.2,
+          "iqr": 3270.0,
+          "outlier_count": 2463,
+          "outlier_pct": 5.71,
+          "trimmed_n": 42339,
+          "trimmed_mean": 5202.43,
+          "trimmed_median": 4453.0,
+          "insufficient": false,
+          "comparison": "lower_historical_median"
+        }
+      ],
+      "comparison": "mixed_by_cabin",
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 11867.0,
+          "p25": 8463.0,
+          "p75": 15309.0,
+          "n": 1685
+        },
+        {
+          "bucket": "4-7",
+          "median": 7950.0,
+          "p25": 6092.0,
+          "p75": 10353.5,
+          "n": 3003
+        },
+        {
+          "bucket": "8-14",
+          "median": 7593.0,
+          "p25": 5955.0,
+          "p75": 9798.0,
+          "n": 5920
+        },
+        {
+          "bucket": "15-21",
+          "median": 4784.0,
+          "p25": 3671.0,
+          "p75": 6306.0,
+          "n": 6275
+        },
+        {
+          "bucket": "22-30",
+          "median": 4349.0,
+          "p25": 3288.0,
+          "p75": 5577.0,
+          "n": 8367
+        },
+        {
+          "bucket": "31-45",
+          "median": 3434.0,
+          "p25": 2436.0,
+          "p75": 4440.0,
+          "n": 14035
+        },
+        {
+          "bucket": "46-60",
+          "median": 3191.0,
+          "p25": 2201.0,
+          "p75": 3999.0,
+          "n": 3835
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "mae": 1205.3267,
+        "bias": -69.595,
+        "coverage_pct": 82.51,
+        "evaluation_n": 7696,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "airline": "Go First",
+      "n": 23173,
+      "mean": 5652.01,
+      "median": 5336.0,
+      "min": 1105.0,
+      "max": 32803.0,
+      "std": 2513.87,
+      "p25": 4205.0,
+      "p50": 5336.0,
+      "p75": 6324.0,
+      "p90": 7613.0,
+      "iqr": 2119.0,
+      "outlier_count": 1415,
+      "outlier_pct": 6.11,
+      "trimmed_n": 22741,
+      "trimmed_mean": 5551.26,
+      "trimmed_median": 5324.0,
+      "insufficient": false,
+      "routes_served": 30,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "std": null,
+          "p25": null,
+          "p50": null,
+          "p75": null,
+          "p90": null,
+          "iqr": null,
+          "outlier_count": 0,
+          "outlier_pct": null,
+          "trimmed_n": 0,
+          "trimmed_mean": null,
+          "trimmed_median": null,
+          "insufficient": true,
+          "comparison": "insufficient_evidence"
+        },
+        {
+          "cabin": "Economy",
+          "n": 23173,
+          "mean": 5652.01,
+          "median": 5336.0,
+          "min": 1105.0,
+          "max": 32803.0,
+          "std": 2513.87,
+          "p25": 4205.0,
+          "p50": 5336.0,
+          "p75": 6324.0,
+          "p90": 7613.0,
+          "iqr": 2119.0,
+          "outlier_count": 1415,
+          "outlier_pct": 6.11,
+          "trimmed_n": 22741,
+          "trimmed_mean": 5551.26,
+          "trimmed_median": 5324.0,
+          "insufficient": false,
+          "comparison": "similar_historical_distribution"
+        }
+      ],
+      "comparison": "mixed_by_cabin",
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 10575.0,
+          "p25": 5954.0,
+          "p75": 14579.0,
+          "n": 388
+        },
+        {
+          "bucket": "4-7",
+          "median": 6488.0,
+          "p25": 5942.0,
+          "p75": 7617.75,
+          "n": 854
+        },
+        {
+          "bucket": "8-14",
+          "median": 6488.0,
+          "p25": 5177.0,
+          "p75": 7487.0,
+          "n": 2959
+        },
+        {
+          "bucket": "15-21",
+          "median": 5102.0,
+          "p25": 4165.0,
+          "p75": 6079.0,
+          "n": 3987
+        },
+        {
+          "bucket": "22-30",
+          "median": 5087.0,
+          "p25": 4020.0,
+          "p75": 5954.0,
+          "n": 5155
+        },
+        {
+          "bucket": "31-45",
+          "median": 5186.0,
+          "p25": 4020.0,
+          "p75": 6287.0,
+          "n": 8083
+        },
+        {
+          "bucket": "46-60",
+          "median": 4979.0,
+          "p25": 4020.0,
+          "p75": 6196.0,
+          "n": 1747
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "mae": 1253.9183,
+        "bias": 194.2437,
+        "coverage_pct": 82.59,
+        "evaluation_n": 3314,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "airline": "AirAsia",
+      "n": 16098,
+      "mean": 4091.07,
+      "median": 3276.0,
+      "min": 1105.0,
+      "max": 31917.0,
+      "std": 2824.06,
+      "p25": 2361.0,
+      "p50": 3276.0,
+      "p75": 4589.0,
+      "p90": 7411.0,
+      "iqr": 2228.0,
+      "outlier_count": 965,
+      "outlier_pct": 5.99,
+      "trimmed_n": 15839,
+      "trimmed_mean": 3976.12,
+      "trimmed_median": 3276.0,
+      "insufficient": false,
+      "routes_served": 30,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "std": null,
+          "p25": null,
+          "p50": null,
+          "p75": null,
+          "p90": null,
+          "iqr": null,
+          "outlier_count": 0,
+          "outlier_pct": null,
+          "trimmed_n": 0,
+          "trimmed_mean": null,
+          "trimmed_median": null,
+          "insufficient": true,
+          "comparison": "insufficient_evidence"
+        },
+        {
+          "cabin": "Economy",
+          "n": 16098,
+          "mean": 4091.07,
+          "median": 3276.0,
+          "min": 1105.0,
+          "max": 31917.0,
+          "std": 2824.06,
+          "p25": 2361.0,
+          "p50": 3276.0,
+          "p75": 4589.0,
+          "p90": 7411.0,
+          "iqr": 2228.0,
+          "outlier_count": 965,
+          "outlier_pct": 5.99,
+          "trimmed_n": 15839,
+          "trimmed_mean": 3976.12,
+          "trimmed_median": 3276.0,
+          "insufficient": false,
+          "comparison": "lower_historical_median"
+        }
+      ],
+      "comparison": "mixed_by_cabin",
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 7803.0,
+          "p25": 6131.0,
+          "p75": 11855.0,
+          "n": 347
+        },
+        {
+          "bucket": "4-7",
+          "median": 7302.0,
+          "p25": 5784.5,
+          "p75": 8566.0,
+          "n": 626
+        },
+        {
+          "bucket": "8-14",
+          "median": 6487.0,
+          "p25": 5179.0,
+          "p75": 7484.0,
+          "n": 2078
+        },
+        {
+          "bucket": "15-21",
+          "median": 3379.0,
+          "p25": 2336.0,
+          "p75": 4648.0,
+          "n": 2607
+        },
+        {
+          "bucket": "22-30",
+          "median": 2767.0,
+          "p25": 2228.0,
+          "p75": 3733.0,
+          "n": 3319
+        },
+        {
+          "bucket": "31-45",
+          "median": 2836.0,
+          "p25": 2250.0,
+          "p75": 3763.0,
+          "n": 5587
+        },
+        {
+          "bucket": "46-60",
+          "median": 2723.0,
+          "p25": 2228.0,
+          "p75": 3379.0,
+          "n": 1534
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "mae": 1074.4098,
+        "bias": 226.2784,
+        "coverage_pct": 85.1,
+        "evaluation_n": 2920,
+        "source": "Phase 25 test-split evaluation"
+      }
+    },
+    {
+      "airline": "SpiceJet",
+      "n": 9011,
+      "mean": 6179.28,
+      "median": 5654.0,
+      "min": 1106.0,
+      "max": 34158.0,
+      "std": 2999.63,
+      "p25": 4197.0,
+      "p50": 5654.0,
+      "p75": 7412.0,
+      "p90": 9206.0,
+      "iqr": 3215.0,
+      "outlier_count": 459,
+      "outlier_pct": 5.09,
+      "trimmed_n": 8838,
+      "trimmed_mean": 6074.19,
+      "trimmed_median": 5654.0,
+      "insufficient": false,
+      "routes_served": 27,
+      "cabins": [
+        {
+          "cabin": "Business",
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "std": null,
+          "p25": null,
+          "p50": null,
+          "p75": null,
+          "p90": null,
+          "iqr": null,
+          "outlier_count": 0,
+          "outlier_pct": null,
+          "trimmed_n": 0,
+          "trimmed_mean": null,
+          "trimmed_median": null,
+          "insufficient": true,
+          "comparison": "insufficient_evidence"
+        },
+        {
+          "cabin": "Economy",
+          "n": 9011,
+          "mean": 6179.28,
+          "median": 5654.0,
+          "min": 1106.0,
+          "max": 34158.0,
+          "std": 2999.63,
+          "p25": 4197.0,
+          "p50": 5654.0,
+          "p75": 7412.0,
+          "p90": 9206.0,
+          "iqr": 3215.0,
+          "outlier_count": 459,
+          "outlier_pct": 5.09,
+          "trimmed_n": 8838,
+          "trimmed_mean": 6074.19,
+          "trimmed_median": 5654.0,
+          "insufficient": false,
+          "comparison": "similar_historical_distribution"
+        }
+      ],
+      "comparison": "mixed_by_cabin",
+      "booking_window": [
+        {
+          "bucket": "0-3",
+          "median": 8064.0,
+          "p25": 7352.0,
+          "p75": 14211.0,
+          "n": 385
+        },
+        {
+          "bucket": "4-7",
+          "median": 7412.0,
+          "p25": 5955.0,
+          "p75": 7728.0,
+          "n": 845
+        },
+        {
+          "bucket": "8-14",
+          "median": 7352.0,
+          "p25": 5955.0,
+          "p75": 7593.0,
+          "n": 1517
+        },
+        {
+          "bucket": "15-21",
+          "median": 4721.0,
+          "p25": 3824.5,
+          "p75": 5654.0,
+          "n": 1424
+        },
+        {
+          "bucket": "22-30",
+          "median": 4721.0,
+          "p25": 4000.0,
+          "p75": 5619.0,
+          "n": 1615
+        },
+        {
+          "bucket": "31-45",
+          "median": 5181.0,
+          "p25": 4000.0,
+          "p75": 6423.0,
+          "n": 2654
+        },
+        {
+          "bucket": "46-60",
+          "median": 5162.0,
+          "p25": 4029.0,
+          "p75": 6093.0,
+          "n": 571
+        }
+      ],
+      "reliability": {
+        "category": "HIGH",
+        "status": "acceptable",
+        "mae": 1325.8928,
+        "bias": -72.4303,
+        "coverage_pct": 80.09,
+        "evaluation_n": 1381,
+        "source": "Phase 25 test-split evaluation"
+      }
+    }
+  ],
+  "comparison_note": "Comparison labels describe the recorded fare distribution within the same cabin, never service quality and never a claim that an airline is cheaper in general: route and cabin mix differ between carriers.",
+  "reference_median_by_cabin": {
+    "Business": 53164.0,
+    "Economy": 5772.0
+  }
+}
